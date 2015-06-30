@@ -34,7 +34,7 @@ First we need to fetch the IMA.js application stack using git. So open up a
 terminal and run this command:
 
 ```
-git clone https://github.com/seznam/IMA.js-skeleton.wiki.git
+git clone https://github.com/seznam/IMA.js-skeleton.git
 ```
 
 Now switch to the new directory:
