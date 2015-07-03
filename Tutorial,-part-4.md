@@ -253,7 +253,7 @@ return {
 };
 ```
 
-Finally, we can make use of our new post entites in the controller's view.
+Finally, we can make use of our new post entites in the home controller's view.
 Let's modify the `_renderPosts()` method to look like this:
 
 ```
