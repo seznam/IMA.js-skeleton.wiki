@@ -15,7 +15,7 @@ section of this chapter. You don't have to worry about the namespaces right
 now however, you can stick to the good old ES6 modules, as we will in this
 tutorial.
 
-So let's replace the contents of the file with a blank ES6-only view:
+So let's replace the contents of the file with a blank ES6-only view (this will **break** the application temporarily, but we'll fix that in a moment):
 
 ```
 import ns from 'imajs/client/core/namespace.js';
@@ -46,8 +46,54 @@ The `render()` method creates and returns a React element that represents the
 view in the UI. Our `render()` method returns `null` because our component does
 not have a UI yet.
 
-To fix that, let's replace the contents of the `render()` method with the
+Before we add some UI, let's fix our application first. We just need to adjust
+the configuration a little bit.
+
+Open the `app/build.js` file (this file specified how the application files are
+built together) and replace the initialization of the `js` variable with the
 following code:
+
+```
+var js = [
+  './app/component/**/*.js',
+  './app/component/**/*.jsx',
+  './app/page/**/*.jsx',
+  './app/base/*.js',
+  './app/page/*.js',
+  './app/page/*.jsx',
+  './app/page/**/*.js',
+  './app/config/*.js'
+];
+```
+
+This will ensure that our classes will be linked in the right order.
+
+Next, we need to wire our ES6-only view with the routing. To do that, open
+the `app/config/routes.js` file which is used to configure the mapping of
+routes to controllers and views. Add the following line to the beginning of
+the file:
+
+```
+import HomeView from 'app/page/home/view.js';
+```
+
+To finish up, replace the
+
+```
+.add('home', '/', ns.App.Page.Home.Controller, ns.App.Page.Home.View)
+```
+
+line with the following one:
+
+```
+.add('home', '/', ns.App.Page.Home.Controller, HomeView)
+```
+
+After these changes you will need to restart the dev server by hitting the
+`Ctrl+C` shortcut and re-running the `gulp dev` command.
+
+Now that our application is working again, let's replace the contents of
+the `render()` method with the following code:
 
 ```
 return (
@@ -197,7 +243,7 @@ bower install --save bootstrap-material-design
 Next we need to include a few files in our page. Open the document component
 `app/component/document/view.jsx` - this is the UI component that renders the
 basic structure of the HTML document. You'll find more details about it in the
-**Rendering the whole document** section of this chapter.
+[Rendering the whole document](#rendering-the-whole-document) section of this chapter.
 
 Insert the following code before the
 `<link rel="stylesheet" ...` line to include
@@ -257,54 +303,10 @@ with the following code:
 
 ```
 
-So, now you would surely like to check out the fruits of your efforts so far.
-Remember how we state at the beggining of the chapter that we will rely on ES6
-modules and won't use namespace? Well, we need to adjust the configuration a
-little bit because of this.
-
-Open the `app/build.js` file (this file specified how the application files are
-built together) and replace the initialization of the `js` variable with the
-following code:
-
-```
-var js = [
-  './app/component/**/*.js',
-  './app/component/**/*.jsx',
-  './app/page/**/*.jsx',
-  './app/base/*.js',
-  './app/page/*.js',
-  './app/page/*.jsx',
-  './app/page/**/*.js',
-  './app/config/*.js'
-];
-```
-
-Finally, we need to wire our ES6-only view with the routing. To do that, open
-the `app/config/routes.js` file which is used to configure the mapping of
-routes to controllers and views. Add the following line to the beginning of
-the file:
-
-```
-import HomeView from 'app/page/home/view.js';
-```
-
-To finish up, replace the
-
-```
-.add('home', '/', ns.App.Page.Home.Controller, ns.App.Page.Home.View)
-```
-
-line with the following one:
-
-```
-.add('home', '/', ns.App.Page.Home.Controller, HomeView)
-```
-
-After these changes you will need to restart the dev server by hitting the
-`Ctrl+C` shortcut and re-running the `gulp dev` command.
-
 Go ahead and check the result in the browser. It sure does look a little
-better.
+better (you will have to restart the dev server by hitting Ctrl+C and then
+re-running the `gulp dev` command so that you browser may access the newly
+installed bower resources).
 
 ## Rendering the whole document
 
