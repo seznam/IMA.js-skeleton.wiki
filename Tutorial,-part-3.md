@@ -10,7 +10,9 @@ Open the `app/page/home/controller.js` file, you'll see a class declaration.
 Notice again that the controller class is registered to the application
 namespace using the `ns.App.Page.Home.Controller = Controller;` line at the
 bottom of the file, but since we are using the ES6 modules in this tutorial
-instead, replace the contents of the file with an empty controller:
+instead, replace the contents of the file with an empty controller (again,
+this will **break** our application temporarily, which we'll fix right
+away):
 
 ```
 import AbstractController from 'imajs/client/core/abstract/controller.js';
@@ -411,8 +413,8 @@ import PostingForm from 'app/component/postingForm/view.js';
 Now that our view looks much better, we can look into fetching the guestbook
 posts from the server. However, if you'd like to linger a little longer and
 learn more how the controller and view communicate by passing state, check out
-the following optional section **Notes on communication between controllers and
-views**.
+the following optional section [Notes on communication between controllers and
+views](#notes-on-communication-between-controllers-and-views).
 
 ## Notes on communication between controllers and views
 
