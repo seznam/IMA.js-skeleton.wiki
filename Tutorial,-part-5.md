@@ -133,7 +133,7 @@ Now add the following method for creating new posts to the post resource
 createPost(postData) {
   return this._http
     .post('http://localhost:3001/static/api/posts.json', postData)
-    .then(createdPostData => this._factory.createEntity(createdPostData));
+    .then(response => this._factory.createEntity(response.body));
 }
 ```
 
