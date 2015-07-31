@@ -8,7 +8,7 @@ We'll start by creating the `app/assets/static/api` directory and the
 `app/assets/static/api/posts.json` file with the following content (copied from
 our home controller):
 
-```
+```json
 [
   {
     "id": 4,
@@ -48,7 +48,7 @@ to modify our API backend.
 Let's create the `app/model` and `app/model/post` directories and then a new
 file `app/model/post/entity.js` with the following content:
 
-```
+```javascript
 export default class Entity {
   constructor(data) {
     this.id = data.id;
@@ -71,7 +71,7 @@ of data objects - but in our case, the latter will suffice for now.
 
 Create a new `app/model/post/factory.js` file with the following content:
 
-```
+```javascript
 import Entity from "./entity.js"
 
 export default class Factory {
@@ -91,7 +91,7 @@ class represents our single point of access to a single REST API resource
 provide a relatively low-level API for accessing the REST API resource. Create
 a new `app/model/post/resource.js` file with the following contents:
 
-```
+```javascript
 export default class Resource {
   constructor(http, factory) {
     this._http = http;
@@ -140,7 +140,7 @@ resolve to the constructed sequence of post entities.
 In our case, however, the service is very plain. Create a new
 `app/model/post/service.js` file with the following content:
 
-```
+```javascript
 export default class Service {
   constructor(resource) {
     this._resource = resource;
@@ -166,7 +166,7 @@ So how do we actually start using our post service? First we need to wire
 everything up. Open the `app/build.js` file and add the following line below
 `'./app/base/*.js',`:
 
-```
+```javascript
 './app/model/**/*.js',
 ```
 
@@ -177,7 +177,7 @@ will match any future models too.
 Open now the `app/config/bind.js` file and add the following imports to the
 beginning of the file:
 
-```
+```javascript
 import PostFactory from 'app/model/post/factory.js';
 import PostResource from 'app/model/post/resource.js';
 import PostService from 'app/model/post/service.js';
@@ -186,7 +186,7 @@ import PostService from 'app/model/post/service.js';
 Now add the following declaration at the first line of the exported `init`
 callback:
 
-```
+```javascript
 oc.inject(PostFactory, []);
 oc.inject(PostResource, ['$Http', PostFactory]);
 oc.inject(PostService, [PostResource]);
@@ -227,7 +227,7 @@ Next we modify the configuration of the `HomeController` alias by adding the
 `PostService` dependency to the dependency list. The resulting code line looks
 as follows:
 
-```
+```javascript
 oc.inject(HomeController, [PostService]);
 ```
 
@@ -236,7 +236,7 @@ constructor of our home page controller. To make a use of it, open the
 controller file (`app/page/home/controller.js`) and modify the constructor to
 look like this:
 
-```
+```javascript
 constructor(postService) {
   super();
 
@@ -247,7 +247,7 @@ constructor(postService) {
 With the post service safely in our `_postService` field, we can use it to
 fetch the posts from the server in our `load()` method:
 
-```
+```javascript
 return {
   posts: this._postService.getPosts()
 };
@@ -256,7 +256,7 @@ return {
 Finally, we can make use of our new post entites in the home controller's view.
 Let's modify the `_renderPosts()` method to look like this:
 
-```
+```javascript
 return this.props.posts.map((post) => {
   return (
     <Post key={post.id} content={post.content} author={post.author}/>
