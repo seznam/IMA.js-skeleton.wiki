@@ -24,13 +24,13 @@ event system, built on top of DOM events, used for communication like this.
 First update the `<form ...` markup in the view of our `postingForm` component
 (`app/component/postingForm/view.jsx`) by adding an `onSubmit` event listener:
 
-```
+```xml
 <form action='' method='post' onSubmit={this._onSubmit.bind(this)}>
 ```
 
 Next we need references to our form inputs:
 
-```
+```xml
 <input
     id='postForm-name'
     className='form-control'
@@ -50,7 +50,7 @@ Next we need references to our form inputs:
 
 Now create the `_onSubmit()` method in the view component:
 
-```
+```javascript
 _onSubmit(event) {
   var authorInput = this.findDOMNode(this.refs.author);
   var contentInput = this.findDOMNode(this.refs.content);
@@ -82,7 +82,7 @@ Unfortunately, the view utils cannot be easily propagated through the tree of
 your UI components before they are rendered, so it needs to be done manually.
 Open the `app/page/home/view.jsx` view file and update the `PostingForm` line:
 
-```
+```xml
 <PostingForm $Utils={this.utils}/>
 ```
 
@@ -93,7 +93,7 @@ Now we need a way to capture the event in our home page controller, so open up
 the home controller (the `app/page/home/controller.js` file) and add the
 following method:
 
-```
+```javascript
 onPostSubmitted(eventData) {
   // TODO
 }
@@ -113,7 +113,7 @@ we need to update our post model classes first.
 Open the post factory class (`app/model/post/factory.js`) and add the
 following method for creating a single post:
 
-```
+```javascript
 createEntity(entityData) {
   return new Entity(entityData);
 }
@@ -122,14 +122,14 @@ createEntity(entityData) {
 Since we don't like to repeat ourselves, update the `return` statement in the
 `createList()` method as well:
 
-```
+```javascript
 return entities.map(entityData => this.createEntity(entityData));
 ```
 
 Now add the following method for creating new posts to the post resource
 (`app/model/post/resource.js`):
 
-```
+```javascript
 createPost(postData) {
   return this._http
     .post('http://localhost:3001/static/api/posts.json', postData)
@@ -146,7 +146,7 @@ create a post entity.
 Next we need to create a method for creating posts in our post service
 (`app/model/post/service.js`):
 
-```
+```javascript
 createPost(postData) {
   postData.id = null;
   return this._resource.createPost(postData);
@@ -161,7 +161,7 @@ the post entity representing the created post.
 With that in place, we can now fill in the contents of the `onPostSubmitted()`
 event listener in the home page controller (`app/page/home/controller.js`):
 
-```
+```javascript
 this._postService.createPost(eventData)
   .then(() => this._postService.getPosts())
   .then(posts => this.patchState({ posts }));
@@ -188,7 +188,7 @@ the server. This approach is usefull for both tests and our simple tutorial.
 To create our HTTP mock create the `app/mock` directory and the
 `app/mock/http.js` file with the following content:
 
-```
+```javascript
 import HttpAgent from 'imajs/client/core/http/agent.js';
 
 const GET_DELAY = 70; // milliseconds
@@ -278,26 +278,26 @@ With our mock implemented, next we need to add our mock to our application
 build, so open the `app/build.js` and add the following line after the
 `'./app/model/**/*.js',` line:
 
-```
+```javascript
 './app/mock/**/*.js',
 ```
 
 To plug our HTTP mock into our application, we need to update the
 `app/config/bind.js` a little more. First import the mock:
 
-```
+```javascript
 import MockHttp from 'app/mock/http.js';
 ```
 
 Next add the following line at the beginning of the exported `init` callback:
 
-```
+```javascript
 oc.inject(MockHttp, ['$HttpProxy', '$Cache', '$CookieStorage', '$HTTP_CONFIG']);
 ```
 
 And update the dependencies of the `PostResource`:
 
-```
+```javascript
 [MockHttp, PostFactory]
 ```
 
