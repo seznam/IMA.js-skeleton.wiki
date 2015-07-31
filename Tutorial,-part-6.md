@@ -779,18 +779,20 @@ stale.
 ## Animations
 
 We can further improve the UX using animations. Modify the
-`app/component/post/post.less` file by adding the following declaration after
-the `padding` declaration:
+`app/component/post/view.less` file by adding the following declaration at the
+end of the file:
 
-```
-transition: 0.3s background;
+```less
+.post .panel-body {
+  transition: 0.3s background;
+}
 ```
 
 This adds a soft transition of the post's background color. Or does it? The
 transition does not seem to work, because we change the ID (remeber the `key`
 attribute we set to `post.id` in `app/page/home/view.jsx`?) of the post in the
 DOM once we receive it from the server. Because of this the React considers it
-to be a different post and removes the old once while adding a new one to the
+to be a different post and removes the old one while adding a new one to the
 DOM instead of modifying the original post DOM, so no transition takes place.
 
 What we need is for the post to retain the ID we provided it with even after we
@@ -801,25 +803,26 @@ Rename the `_lastPendingPostId` field declared in the constructor to
 `_lastLocalPostId` as it better suits our new use. After that create the
 `_localPostIds` in the constructor:
 
-```
+```javascript
 this._localPostIds = new Map();
 ```
 
 Next update the `onPostSubmitted()` method:
 
-```
+```javascript
 var pendingPost = this._postFactory.createEntity(Object.assign({
   id: `local-${++this._lastLocalPostId}`,
   isSaved: false
-}, data));
+}, eventData));
 
 var state = this.getState();
-state.pendingPosts.unshift(pendingPost);
+var pendingPosts = state.pendingPosts.slice();
+pendingPosts.unshift(pendingPost);
 this.patchState({
-  pendingPosts: state.pendingPosts
+  pendingPosts
 });
 
-this._postService.createPost(data)
+this._postService.createPost(eventData)
   .then((createdPost) => {
     this._localPostIds.set(createdPost.id, pendingPost.id);
     return this._postService.getPosts()
@@ -844,9 +847,9 @@ this._postService.createPost(data)
   });
 ```
 
-Finally, update the `refresh()` method:
+Finally, update the `_refresh()` method:
 
-```
+```javascript
 this
   ._postService.getPosts()
   .then((posts) => {
@@ -863,7 +866,7 @@ this
 
     this.patchState({ posts });
     this._refreshTimeoutId = setTimeout(
-      this.refresh.bind(this),
+      this._refresh.bind(this),
       REFRESH_DELAY
     );
   });
@@ -874,16 +877,15 @@ see a soft transition of the post's background once the post is saved at the
 backend.
 
 Let's add some animation to the newly added posts as well. Add the following
-declaration after the `transition` declaration we added to the
-`app/component/post/post.less` file:
+snippet of code to the end of the `app/component/post/view.less` file:
 
-```
-box-sizing: border-box;
-```
+```less
+.post {
+  overflow: hidden;
+  animation: new-post 0.3s;
+  -webkit-animation: new-post 0.3s;
+}
 
-Then add the following animation declaration at the end of the `.post` rule:
-
-```
 @keyframes new-post {
   from {
     max-height: 0;
@@ -909,20 +911,12 @@ Then add the following animation declaration at the end of the `.post` rule:
 }
 ```
 
-To use the declared animation, simply add the following declarations after the
-`box-sizing` declaration:
-
-```
-animation: new-post 0.3s;
--webkit-animation: new-post 0.3s;
-```
-
 To put some final touches on the posts we'll add a progress indicator to the
 pending posts. Add the following snippet to the post component's view
-(`app/component/post/view.jsx`) at the end of the `<div className='author'>`
-element's content:
+(`app/component/post/view.jsx`) at the end of the
+`<div className='post-author panel-footer'>` element's content:
 
-```
+```xml
 <div className="spinner">
   <div className="bounce1"></div>
   <div className="bounce2"></div>
@@ -931,16 +925,16 @@ element's content:
 ```
 
 Then add the following declaration to the post componet's
-`app/componet/post/post.less` file to the `.author` rule:
+`app/componet/post/view.less` file to the `.post-author` rule:
 
-```
+```less
 position: relative;
 ```
 
-Then add the following snippet to the `.author` rule (code snippet obtained
+Then add the following snippet to the `.post-author` rule (code snippet obtained
 from http://tobiasahlin.com/spinkit/ and subsequently modified):
 
-```
+```less
 .spinner {
   position: absolute;
   top: 0.5em;
@@ -991,13 +985,23 @@ from http://tobiasahlin.com/spinkit/ and subsequently modified):
 }
 ```
 
-And finally add the following snippet to the `&.pending` rule:
+And finally add the following snippet at the end of the file:
 
-```
-.author .spinner {
+```less
+.post-pending .post-author .spinner {
   opacity: 1;
 }
 ```
 
 Try writing new posts. The pending posts will have a progress indicator in the
 lower left corner.
+
+# Conclusion
+
+If all went well, you are currently in front of a finished application. I hope
+you liked the journey and are happy with what you've learned here.
+
+If you see any improvements that could be made to this tutorial, or have found
+any mistakes, please let us know.
+
+I bid you farewell!
