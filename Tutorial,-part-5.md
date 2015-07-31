@@ -304,13 +304,3 @@ And update the dependencies of the `PostResource`:
 Go ahead and check the result in the browser, you will now be able to write new
 posts to our guestbook (which will disappear once you reload the page, since we
 keep the posts only in our HTTP mock).
-
-# Conclusion
-
-If all went well, you are currently in front of a finished application. I hope
-you liked the journey and are happy with what you've learned here.
-
-If you see any improvements that could be made to this tutorial, or have found
-any mistakes, please let us know.
-
-I bid you farewell!
