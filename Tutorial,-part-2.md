@@ -17,7 +17,7 @@ tutorial.
 
 So let's replace the contents of the file with a blank ES6-only view (this will **break** the application temporarily, but we'll fix that in a moment):
 
-```
+```javascript
 import ns from 'imajs/client/core/namespace.js';
 import AbstractComponent from 'imajs/client/core/abstract/component.js';
 
@@ -53,7 +53,7 @@ Open the `app/build.js` file (this file specified how the application files are
 built together) and replace the initialization of the `js` variable with the
 following code:
 
-```
+```javascript
 var js = [
   './app/component/**/*.js',
   './app/component/**/*.jsx',
@@ -73,19 +73,19 @@ the `app/config/routes.js` file which is used to configure the mapping of
 routes to controllers and views. Add the following line to the beginning of
 the file:
 
-```
+```javascript
 import HomeView from 'app/page/home/view.js';
 ```
 
 To finish up, replace the
 
-```
+```javascript
 .add('home', '/', ns.App.Page.Home.Controller, ns.App.Page.Home.View)
 ```
 
 line with the following one:
 
-```
+```javascript
 .add('home', '/', ns.App.Page.Home.Controller, HomeView)
 ```
 
@@ -95,7 +95,7 @@ After these changes you will need to restart the dev server by hitting the
 Now that our application is working again, let's replace the contents of
 the `render()` method with the following code:
 
-```
+```javascript
 return (
   <div className='l-home container'>
     Hello {'World'}!
@@ -123,7 +123,7 @@ next re-render of the page's UI.
 Let's replace the inside of the `<div className='l-home>` element with the
 following code:
 
-```
+```xml
 <h1>Guestbook</h1>
 
 <div className='posting-form well'>
@@ -226,7 +226,7 @@ So let's make our guestbook look a little better. We start by configuring the
 bower dependency management tool, open the `.bowerrc` file and replace the
 contents with the following:
 
-```
+```json
 {
 	"directory": "./app/assets/static/bower"
 }
@@ -249,7 +249,7 @@ Insert the following code before the
 `<link rel="stylesheet" ...` line to include
 the Bootstrap CSS library and the Material design theme:
 
-```
+```xml
 <link rel='stylesheet' href='/static/bower/bootstrap/dist/css/bootstrap.min.css'/>
 <link rel='stylesheet' href='/static/bower/bootstrap-material-design/dist/css/roboto.min.css'/>
 <link rel='stylesheet' href='/static/bower/bootstrap-material-design/dist/css/ripples.min.css'/>
@@ -266,7 +266,7 @@ So let's write some CSS to make our guestbook look event better. Open the
 `app/assets/less/settings.less` file and add the following code to set up our
 layout configuration:
 
-```
+```less
 @post-author-alignment: right;
 @background-image: 'http://i.imgur.com/vzMkcoz.png';
 
@@ -279,7 +279,7 @@ the image is provided under the
 
 Next open the `app/assets/less/base.less` file and add the following code:
 
-```
+```less
 body {
   background-image: url(@background-image);
   background-repeat: no-repeat;
@@ -292,7 +292,7 @@ body {
 Now let's open the the `app/page/home/view.less` file and replace the contents
 with the following code:
 
-```
+```less
 .l-home {
   .post-author {
     text-align: @post-author-alignment;
@@ -346,7 +346,7 @@ of the IMA.js platform.
 Almost all of the JavaScript files in your IMA.js application have a snippet of
 code like this one near the beginning:
 
-```
+```javascript
 import ns from 'imajs/client/core/namespace.js';
 
 ns.namespace('App.Foo.Bar');
@@ -354,7 +354,7 @@ ns.namespace('App.Foo.Bar');
 
 and end with a line of code like this one:
 
-```
+```javascript
 ns.App.Foo.Bar.Baz = Baz;
 ```
 
