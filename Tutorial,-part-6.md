@@ -130,23 +130,24 @@ has been saved. To further improve the UX, we will mark the post as pending in
 the UI, so that the user will be aware that the post has not been saved yet.
 
 We'll start by adding an extra field to our post entity
-(`app/module/post/entity.js`) by adding the following line to the contructor:
+(`app/model/post/entity.js`) by adding the following line to the constructor:
 
-```
+```javascript
 this.isSaved = data.isSaved;
 ```
 
 We will use the `isSaved` flag to determine whether the post has been saved at
 the server or not.
 
-Next we need to update the `getEntityList()` method in the post resource class:
+Next we need to update the `getEntityList()` method in the post resource class
+(`app/model/post/resource.js`):
 
-```
+```javascript
 return this._http
   .get('http://localhost:3001/static/api/posts.json', {})
-  .then(postsData => {
-    postsData.forEach(post => post.isSaved = true);
-    return postsData;
+  .then(response => {
+    response.body.forEach(post => post.isSaved = true);
+    return response.body;
   })
   .then(postsData => this._factory.createList(postsData));
 ```
@@ -157,7 +158,7 @@ marking them as saved.
 Next we need to update our home page controller (`app/page/home/controller.js`)
 by modifying the body of the `load()` method to the following snippet:
 
-```
+```javascript
 return {
   posts: this._postService.getPosts(),
   pendingPosts: []
@@ -166,14 +167,14 @@ return {
 
 We added the `pendingPosts` field to our state, which we'll use to keep track
 of the posts that are being submitted to the server. We'll need the post
-factory to create the entities representing the pending posts, so let's modify
-the constructor by adding a new parameter and a field for the post factory:
+factory in our controller to create the entities representing the pending
+posts, so let's modify controller's the constructor by adding a new parameter
+and a field for the post factory:
 
-```
-constructor(dispatcher, postService, postFactory) {
+```javascript
+constructor(postService, postFactory) {
   super();
 
-  this._dispatcher = dispatcher;
   this._postService = postService;
   this._postFactory = postFactory;
 }
@@ -183,31 +184,34 @@ And, of course, we need to update the `app/config/bind.js` file to receive our
 post factory as a constructor argument, so modify the dependencies of the home
 page controller to the following:
 
-```
-['$Dispatcher', 'PostService', 'PostFactory']
+```javascript
+[PostService, PostFactory]
 ```
 
 Now we need to display both the pending posts and saved posts. To do that,
 we need to "patch" our controller's state to in the `onPostSubmitted()` event
 listener after submitting the new post to udpate our UI:
 
-```
+```javascript
 var pendingPost = this._postFactory.createEntity(Object.assign({
   id: null,
   isSaved: false
-}, data));
+}, eventData));
 
 var state = this.getState();
-state.pendingPosts.unshift(pendingPost);
+var pendingPosts = state.pendingPosts.slice();
+pendingPosts.unshift(pendingPost);
 this.patchState({
-  pendingPosts: state.pendingPosts
+  pendingPosts
 });
 
-this._postService.createPost(data)
+this._postService.createPost(eventData)
   .then((savedPost) => {
+    // update the state in place
     pendingPost.isSaved = true;
     pendingPost.id = savedPost.id;
 
+    // update the UI
     var state = this.getState();
     this.patchState({
       pendingPosts: state.pendingPosts
@@ -236,7 +240,7 @@ Next we ask the post service to create the post, and, when the post is created,
 we mark the pending post as saved, set its ID, patch the `pendingPosts` field
 in the state and refresh the posts list from the server.
 
-One the updated list of posts is retrieved from the server, we remove the
+Once the updated list of posts is retrieved from the server, we remove the
 pending post from the `pendingPosts` array (since it is saved at the server
 now, it is among the posts fetched from the server) and update the state.
 
@@ -244,10 +248,8 @@ Now that our state contains both the pending and saved posts, we can move to
 the view. Open the controller's view (`app/page/home/view.jsx`) and update the
 `_renderPosts()` method:
 
-```
-var Post = ns.App.Component.Post.View;
-
-var allPosts = this.state.pendingPosts.concat(this.state.posts);
+```javascript
+var allPosts = this.props.pendingPosts.concat(this.props.posts);
 
 return allPosts.map((post) => {
   return (
@@ -260,46 +262,35 @@ return allPosts.map((post) => {
 });
 ```
 
-We concatenate the pending posts and saved posts in a single `allPosts` array
-and then render it using our `Post` component. Notice that we added the
+We concatenate the pending posts and saved posts into a single `allPosts`
+array and then render it using our `Post` component. Notice that we added the
 `isSaved` attribute - we'll use that in a moment.
 
 So let's turn our attention to the post component
 (`app/component/post/view.jsx`). Update the `render()` method to the following
 snippet:
 
-```
+```javascript
 return (
-  <div className={'post' + (this.props.isSaved ? '' : ' pending')}>
-    {this.props.content}
-    <div className='author'>{this.props.author}</div>
+  <div className={'post panel panel-default' + (this.props.isSaved ? '' : ' post-pending')}>
+    <div className='panel-body'>
+      {this.props.content}
+    </div>
+    <div className='post-author panel-footer'>
+      {this.props.author}
+    </div>
   </div>
 );
 ```
 
-Nothing really new here, we're just adding the `pending` CSS class on our post
-root element if the post is not saved yet.
+Nothing really new here, we're just adding the `post-pending` CSS class on our
+post root element if the post is not saved yet.
 
-Open the post's style file (`post.less`) and update the content:
+Open the post's style file (`post.less`) and add the following the content:
 
-```
-.post {
-  padding: 0.75em;
-
-  &.pending {
-    background: #e9e9e9;
-  }
-
-  .author {
-    margin-top: 0.4em;
-    border-top: 1px solid black;
-    padding-top: 0.2em;
-    padding-right: 1em;
-
-    text-align: right;
-    font-style: italic;
-    font-size: 70%;
-  }
+```less
+.post-pending .panel-body {
+  background: #e9e9e9;
 }
 
 ```
@@ -314,18 +305,18 @@ identify the post in the DOM?).
 To fix that we introduce a new field to our home page controller
 (`app/page/home/controller.js`) in the constructor:
 
-```
+```javascript
 this._lastPendingPostId = 0;
 ```
 
 ...and use it in the `onPostSubmitted()` method by replacing the
 `var pendingPost = ...` with the following:
 
-```
+```javascript
 var pendingPost = this._postFactory.createEntity(Object.assign({
   id: `pending-${++this._lastPendingPostId}`,
   isSaved: false
-}, data));
+}, eventData));
 ```
 
 This will ensure that all our pending posts will have unique IDs, which will be
