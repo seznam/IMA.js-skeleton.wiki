@@ -14,22 +14,22 @@ instead, replace the contents of the file with an empty controller (again,
 this will **break** our application temporarily, which we'll fix right
 away):
 
-```
+```javascript
 import AbstractController from 'imajs/client/core/abstract/controller.js';
 
 export default class Controller extends AbstractController {
-	constructor() {
-		super();
-	}
+  constructor() {
+    super();
+  }
 
-	load() {
-		return {
-		};
-	}
+  load() {
+    return {
+    };
+  }
 
-	setMetaParams(loadedResources, metaManager, router, dictionary, settings) {
-		metaManager.setTitle('Guestbook');
-	}
+  setMetaParams(loadedResources, metaManager, router, dictionary, settings) {
+    metaManager.setTitle('Guestbook');
+  }
 }
 
 ```
@@ -38,19 +38,19 @@ Now we need to re-wire our controller with our application since our controller
 is no longer exported to the namespace. So, first open the `app/config/bind.js`
 file and add the following line to the beginning of the file:
 
-```
+```javascript
 import HomeController from 'app/page/home/controller.js';
 ```
 
 Now replace this line:
 
-```
+```javascript
 oc.inject(ns.App.Page.Home.Controller, []);
 ```
 
 With this one:
 
-```
+```javascript
 oc.inject(HomeController, []);
 ```
 
@@ -60,19 +60,19 @@ does later in this tutorial.
 Next open up the `app/config/routes.js` file and add the following line to the
 beginning of the file:
 
-```
+```javascript
 import HomeController from 'app/page/home/controller.js';
 ```
 
 To finish the wiring, replace the following line:
 
-```
+```javascript
 .add('home', '/', ns.App.Page.Home.Controller, HomeView)
 ```
 
 ...with this one:
 
-```
+```javascript
 .add('home', '/', HomeController, HomeView)
 ```
 
@@ -98,7 +98,7 @@ allows you to specify the HTTP status code representing the error type,
 resulting in the appropriate error page being displayed. An example usage
 within the `load()` method is show below:
 
-```
+```javascript
 return {
 	ourPageData: fetchUsefullData(params).catch((error) => {
 		// Note: the fetchUsefullData() should already return a promise
@@ -134,7 +134,7 @@ For now, we'll specify our data statically and take care of fetching the data
 from the server in a later point in this tutorial. Replace the contents of the
 `load()` method with the following code:
 
-```
+```javascript
 return {
   posts: [
     {
@@ -164,7 +164,7 @@ server and move the structure to an external JSON file.
 Let's return to our view in the `app/page/home/view.jsx` file. Replace the
 `render()` method with the following code snippet:
 
-```
+```javascript
 render() {
   return (
     <div className='l-home container'>
@@ -270,7 +270,7 @@ and `app/component/post/view.less` files.
 
 Put the following code into the `view.jsx` file:
 
-```
+```javascript
 import ns from 'imajs/client/core/namespace.js';
 import AbstractComponent from 'imajs/client/core/abstract/component.js';
 
@@ -298,7 +298,7 @@ properties passed to the React component by whatever code is using it.
 To use our new component, we need to update the `_renderPosts()` method in the
 `app/page/home/view.jsx` file to the following code:
 
-```
+```javascript
 return this.props.posts.map((post, index) => {
   return (
     <Post key={index} content={post.content} author={post.author}/>
@@ -309,7 +309,7 @@ return this.props.posts.map((post, index) => {
 ...and import the `Post` component by adding the following import to the
 beginning of the file:
 
-```
+```javascript
 import Post from 'app/component/post/view.js';
 ```
 
@@ -320,7 +320,7 @@ To finish the creation of the post component, we need to move the related
 styles from `app/page/home/view.less` to `app/component/post/view.less`. Move
 the following code to the `view.less` file:
 
-```
+```less
 .post-author {
   text-align: @post-author-alignment;
   font-style: italic;
@@ -335,7 +335,7 @@ directory and the `app/component/postingForm/view.jsx` and
 `app/component/postingForm/view.less` files. Put the following code to the
 `view.jsx` file:
 
-```
+```javascript
 import ns from 'imajs/client/core/namespace.js';
 import AbstractComponent from 'imajs/client/core/abstract/component.js';
 
@@ -388,7 +388,7 @@ put it into a new React component.
 
 Now update the `render()` method in the home controller's view:
 
-```
+```javascript
 return (
   <div className='l-home container'>
     <h1>Guestbook</h1>
@@ -406,7 +406,7 @@ return (
 
 To finish up, import the posting form component:
 
-```
+```javascript
 import PostingForm from 'app/component/postingForm/view.js';
 ```
 
