@@ -339,46 +339,48 @@ beyound to scope of this tutorial.
 So, to start, add a new field in the home page controller's
 (`app/page/home/controller.js`) constructor:
 
-```
+```javascript
 this._refreshTimeoutId = null;
 ```
 
-Next add the following configuration constant below the
-`ns.namespace('App.Page.Home');` declaration at the begginning of the file:
+Next add the following configuration constant below the `import ...`
+declaration at the beginning of the file:
 
-```
+```javascript
 const REFRESH_DELAY = 2000; // milliseconds
 ```
 
-To initialize our refresh cycle, add the following code to the `activate()`
-method:
+To initialize our refresh cycle, create the `activate()` method:
 
-```
-this._refreshTimeoutId = setTimeout(
-  this.refresh.bind(this),
-  REFRESH_DELAY
-);
-```
-
-To clear a pending refresh timeout, add the following code to the `deinit()`
-method:
-
-```
-if (this._refreshTimeoutId) {
-  clearInterval(this._refreshTimeoutId);
+```javascript
+activate() {
+  this._refreshTimeoutId = setTimeout(
+    this._refresh.bind(this),
+    REFRESH_DELAY
+  );
 }
 ```
 
-And, finally, we can implement our `refresh()` method:
+To clear a pending refresh timeout, add the `destroy()` method:
 
+```javascript
+destroy() {
+  if (this._refreshTimeoutId) {
+    clearInterval(this._refreshTimeoutId);
+  }
+}
 ```
-refresh() {
+
+And, finally, we can implement our `_refresh()` method:
+
+```javascript
+_refresh() {
   this
     ._postService.getPosts()
     .then((posts) => {
       this.patchState({ posts });
       this._refreshTimeoutId = setTimeout(
-        this.refresh.bind(this),
+        this._refresh.bind(this),
         REFRESH_DELAY
       );
     });
@@ -392,11 +394,7 @@ something happening, let's build a random post generator real quick.
 To build our random post genrator we'll create several new files. Start by
 creating the `app/mock/textGenerator.js` file with the following content:
 
-```
-import ns from 'imajs/client/core/namespace.js';
-
-ns.namespace('App.Mock');
-
+```javascript
 const WORDS = [
   'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing',
   'elit', 'ut', 'aliquam', 'purus', 'amet', 'luctus', 'venenatis', 'lectus',
@@ -430,7 +428,7 @@ const WORDS = [
   'purus', 'rutrum', 'fermentum', 'pretium', 'elit', 'vehicula'
 ];
 
-class TextGenerator {
+export default class TextGenerator {
   generateSentence(minWords = 3, maxWords = 12, minSubSentences = 1,
       maxSubSentences = 4) {
     var subSentencesCount = this._random(minSubSentences, maxSubSentences);
@@ -468,8 +466,6 @@ class TextGenerator {
   }
 }
 
-ns.App.Mock.TextGenerator = TextGenerator;
-
 ```
 
 This is a very simple [lorem ipsum](http://en.wikipedia.org/wiki/Lorem_ipsum)
@@ -479,16 +475,12 @@ an ordinary text, for example when a webpage layout is being tested.
 Next we need a name generator, so create the `app/mock/nameGenerator.js` file
 with the following content:
 
-```
-import ns from 'imajs/client/core/namespace.js';
-
-ns.namespace('App.Mock');
-
+```javascript
 const CHAINS = [
   'ay', 'ho', 'ri', 'tus', 'ga', 'ni', 'of', 'me', 'ar', 'gorn', 'vas', 'si'
 ];
 
-class NameGenerator {
+export default class NameGenerator {
   generateName() {
     var chainCount = this._random(2, 5);
     var parts = [];
@@ -505,20 +497,14 @@ class NameGenerator {
   }
 }
 
-ns.App.Mock.NameGenerator = NameGenerator;
-
 ```
 
 This script generates random names using short chains of letters it combines
 together. To combine it all up and create the post generator, create the
 `app/mock/postGenerator.js` file with the following content:
 
-```
-import ns from 'imajs/client/core/namespace.js';
-
-ns.namespace('App.Mock');
-
-class PostGenerator {
+```javascript
+export default class PostGenerator {
   constructor(textGenerator, nameGenerator) {
     this._textGenerator = textGenerator;
     this._nameGenerator = nameGenerator;
@@ -532,8 +518,6 @@ class PostGenerator {
   }
 }
 
-ns.App.Mock.PostGenerator = PostGenerator;
-
 ```
 
 This script uses our text and name generator to generate post data similar to
@@ -544,7 +528,7 @@ other users writing new posts to our guestbook. Open our Http mock
 (`app/mock/http.js`) and add the following constants after the `POST_DELAY`
 constant:
 
-```
+```javascript
 const AUTO_POST_DELAY_MIN = 1500; // milliseconds
 
 const AUTO_POST_DELAY_MAX = 6500; // milliseconds
@@ -552,11 +536,9 @@ const AUTO_POST_DELAY_MAX = 6500; // milliseconds
 
 Next we need to update the constructor:
 
-```
-constructor(proxy, cache, cookie, Promise, config, window, postGenerator) {
-  super(proxy, cache, cookie, Promise, config);
-
-  this._Promise = Promise;
+```javascript
+constructor(proxy, cache, cookie, config, window, postGenerator) {
+  super(proxy, cache, cookie, config);
 
   this._postGenerator = postGenerator;
 
@@ -577,7 +559,7 @@ generated only the client side.
 
 Now we need to actually implement our new post generator logic:
 
-```
+```javascript
 _generateRandomPost() {
   this
     .post('', this._postGenerator.generatePost())
@@ -595,22 +577,31 @@ _random(min, max) {
 ```
 
 With our application logic ready, we need to wire everything to genether. Open
-the `app/config/bind.js` file and add the following code after the first line:
+the `app/config/bind.js` file and add the following code to the beginning of
+the file:
 
-```
-oc.bind('TextGenerator', ns.App.Mock.TextGenerator);
-oc.bind('NameGenerator', ns.App.Mock.NameGenerator);
-oc.bind('PostGenerator', ns.App.Mock.PostGenerator, ['TextGenerator', 'NameGenerator']);
+```javascript
+import TextGenerator from 'app/mock/textGenerator.js';
+import NameGenerator from 'app/mock/nameGenerator.js';
+import PostGenerator from 'app/mock/postGenerator.js';
 ```
 
+Now provide the dependencies of the `TextGenerator` by adding the following
+line after the start of the exported `init` callback:
+
+```javascript
+oc.inject(TextGenerator, []);
+oc.inject(NameGenerator, []);
+oc.inject(PostGenerator, [TextGenerator, NameGenerator]);
+```
 And to finish up, update the dependencies of our `MockHttp` to the following:
 
-```
-['$HttpProxy', '$Cache', '$CookieStorage', '$BindPromise', '$HTTP_CONFIG', '$Window', 'PostGenerator']
+```javascript
+['$HttpProxy', '$Cache', '$CookieStorage', '$HTTP_CONFIG', '$Window', PostGenerator]
 ```
 
 Refresh your browser and we'll see a new post being added every few seconds
-with random delay. What a lively discussion!
+with a random delay. What a lively discussion!
 
 ## Handling race conditions
 
