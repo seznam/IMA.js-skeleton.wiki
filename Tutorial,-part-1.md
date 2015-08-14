@@ -24,7 +24,7 @@ Knowledge of a SPA framework like [Angular](https://angularjs.org/) or
 We also assume that you have Node.js with NPM and a Git client installed on
 your computer.
 
-This tutorial has been written for IMA.js version 0.6.0. If there is a newer
+This tutorial has been written for IMA.js version 0.7.0. If there is a newer
 version available, some things may be slightly different, but we'll do our best
 to update this tutorial ASAP.
 
