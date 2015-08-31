@@ -18,8 +18,8 @@ tutorial.
 So let's replace the contents of the file with a blank ES6-only view (this will **break** the application temporarily, but we'll fix that in a moment):
 
 ```javascript
-import ns from 'imajs/client/core/namespace.js';
-import AbstractComponent from 'imajs/client/core/abstract/component.js';
+import ns from 'imajs/client/core/namespace';
+import AbstractComponent from 'imajs/client/core/abstract/component';
 
 export default class View extends AbstractComponent {
 	render() {
@@ -74,7 +74,7 @@ routes to controllers and views. Add the following line to the beginning of
 the file:
 
 ```javascript
-import HomeView from 'app/page/home/view.js';
+import HomeView from 'app/page/home/view';
 ```
 
 To finish up, replace the
@@ -347,7 +347,7 @@ Almost all of the JavaScript files in your IMA.js application have a snippet of
 code like this one near the beginning:
 
 ```javascript
-import ns from 'imajs/client/core/namespace.js';
+import ns from 'imajs/client/core/namespace';
 
 ns.namespace('App.Foo.Bar');
 ```
