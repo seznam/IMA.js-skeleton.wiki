@@ -72,7 +72,7 @@ of data objects - but in our case, the latter will suffice for now.
 Create a new `app/model/post/factory.js` file with the following content:
 
 ```javascript
-import Entity from "./entity.js"
+import Entity from './entity'
 
 export default class Factory {
   createList(entities) {
@@ -178,9 +178,9 @@ Open now the `app/config/bind.js` file and add the following imports to the
 beginning of the file:
 
 ```javascript
-import PostFactory from 'app/model/post/factory.js';
-import PostResource from 'app/model/post/resource.js';
-import PostService from 'app/model/post/service.js';
+import PostFactory from 'app/model/post/factory';
+import PostResource from 'app/model/post/resource';
+import PostService from 'app/model/post/service';
 ```
 
 Now add the following declaration at the first line of the exported `init`
