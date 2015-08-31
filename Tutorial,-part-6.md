@@ -581,9 +581,9 @@ the `app/config/bind.js` file and add the following code to the beginning of
 the file:
 
 ```javascript
-import TextGenerator from 'app/mock/textGenerator.js';
-import NameGenerator from 'app/mock/nameGenerator.js';
-import PostGenerator from 'app/mock/postGenerator.js';
+import TextGenerator from 'app/mock/textGenerator';
+import NameGenerator from 'app/mock/nameGenerator';
+import PostGenerator from 'app/mock/postGenerator';
 ```
 
 Now provide the dependencies of the `TextGenerator` by adding the following
