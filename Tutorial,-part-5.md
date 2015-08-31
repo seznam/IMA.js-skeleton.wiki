@@ -189,7 +189,7 @@ To create our HTTP mock create the `app/mock` directory and the
 `app/mock/http.js` file with the following content:
 
 ```javascript
-import HttpAgent from 'imajs/client/core/http/agent.js';
+import HttpAgent from 'imajs/client/core/http/agent';
 
 const GET_DELAY = 70; // milliseconds
 
