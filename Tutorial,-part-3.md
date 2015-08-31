@@ -15,7 +15,7 @@ this will **break** our application temporarily, which we'll fix right
 away):
 
 ```javascript
-import AbstractController from 'imajs/client/core/abstract/controller.js';
+import AbstractController from 'imajs/client/core/abstract/controller';
 
 export default class Controller extends AbstractController {
   constructor() {
@@ -39,7 +39,7 @@ is no longer exported to the namespace. So, first open the `app/config/bind.js`
 file and add the following line to the beginning of the file:
 
 ```javascript
-import HomeController from 'app/page/home/controller.js';
+import HomeController from 'app/page/home/controller';
 ```
 
 Now replace this line:
@@ -61,7 +61,7 @@ Next open up the `app/config/routes.js` file and add the following line to the
 beginning of the file:
 
 ```javascript
-import HomeController from 'app/page/home/controller.js';
+import HomeController from 'app/page/home/controller';
 ```
 
 To finish the wiring, replace the following line:
@@ -271,8 +271,8 @@ and `app/component/post/view.less` files.
 Put the following code into the `view.jsx` file:
 
 ```javascript
-import ns from 'imajs/client/core/namespace.js';
-import AbstractComponent from 'imajs/client/core/abstract/component.js';
+import ns from 'imajs/client/core/namespace';
+import AbstractComponent from 'imajs/client/core/abstract/component';
 
 export default class View extends AbstractComponent {
   render() {
@@ -310,7 +310,7 @@ return this.props.posts.map((post, index) => {
 beginning of the file:
 
 ```javascript
-import Post from 'app/component/post/view.js';
+import Post from 'app/component/post/view';
 ```
 
 Notice that the module name ends with `.js`, even though the source file name
@@ -336,8 +336,8 @@ directory and the `app/component/postingForm/view.jsx` and
 `view.jsx` file:
 
 ```javascript
-import ns from 'imajs/client/core/namespace.js';
-import AbstractComponent from 'imajs/client/core/abstract/component.js';
+import ns from 'imajs/client/core/namespace';
+import AbstractComponent from 'imajs/client/core/abstract/component';
 
 export default class View extends AbstractComponent {
   render() {
@@ -407,7 +407,7 @@ return (
 To finish up, import the posting form component:
 
 ```javascript
-import PostingForm from 'app/component/postingForm/view.js';
+import PostingForm from 'app/component/postingForm/view';
 ```
 
 Now that our view looks much better, we can look into fetching the guestbook
