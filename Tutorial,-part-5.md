@@ -286,7 +286,7 @@ To plug our HTTP mock into our application, we need to update the
 `app/config/bind.js` a little more. First import the mock:
 
 ```javascript
-import MockHttp from 'app/mock/http.js';
+import MockHttp from 'app/mock/http';
 ```
 
 Next add the following line at the beginning of the exported `init` callback:
