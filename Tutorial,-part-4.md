@@ -72,7 +72,7 @@ of data objects - but in our case, the latter will suffice for now.
 Create a new `app/model/post/factory.js` file with the following content:
 
 ```javascript
-import Entity from './entity'
+import Entity from 'app/model/post/entity';
 
 export default class Factory {
   createList(entities) {
