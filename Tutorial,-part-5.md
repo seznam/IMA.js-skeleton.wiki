@@ -292,7 +292,7 @@ import MockHttp from 'app/mock/http';
 Next add the following line at the beginning of the exported `init` callback:
 
 ```javascript
-oc.inject(MockHttp, ['$HttpProxy', '$Cache', '$CookieStorage', '$HTTP_CONFIG']);
+oc.inject(MockHttp, ['$HttpProxy', '$Cache', '$CookieStorage', config.$Http]);
 ```
 
 And update the dependencies of the `PostResource`:
