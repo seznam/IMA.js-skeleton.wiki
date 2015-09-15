@@ -18,7 +18,7 @@ tutorial.
 So let's replace the contents of the file with a blank ES6-only view (this will **break** the application temporarily, but we'll fix that in a moment):
 
 ```javascript
-import ns from 'imajs/client/core/namespace';
+import {React} from 'app/vendor';
 import AbstractComponent from 'imajs/client/core/abstract/component';
 
 export default class View extends AbstractComponent {
