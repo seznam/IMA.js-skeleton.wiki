@@ -271,7 +271,7 @@ and `app/component/post/view.less` files.
 Put the following code into the `view.jsx` file:
 
 ```javascript
-import ns from 'imajs/client/core/namespace';
+import {React} from 'app/vendor';
 import AbstractComponent from 'imajs/client/core/abstract/component';
 
 export default class View extends AbstractComponent {
@@ -336,7 +336,7 @@ directory and the `app/component/postingForm/view.jsx` and
 `view.jsx` file:
 
 ```javascript
-import ns from 'imajs/client/core/namespace';
+import {React} from 'app/vendor';
 import AbstractComponent from 'imajs/client/core/abstract/component';
 
 export default class View extends AbstractComponent {
