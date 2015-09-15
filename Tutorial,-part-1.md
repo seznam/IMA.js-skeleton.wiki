@@ -78,7 +78,7 @@ window. The karma test runner would attempt to re-open the browser window, and
 if you keep closing it, the tests will be considered failed and the development
 server will terminate.
 
-If you do now have Google Chrome or the Chromium Browser (IMA.js will
+If you do not have Google Chrome or the Chromium Browser (IMA.js will
 automatically pick one of these) installed, you can get it from
 [here](https://www.google.com/chrome/browser/desktop/index.html). We recognize
 that this may be limiting in certain setups and plan to move our tests to a
