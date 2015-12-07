@@ -246,9 +246,8 @@ the Bootstrap CSS library and the Material design theme:
 
 ```xml
 <link rel='stylesheet' href='/static/bower/bootstrap/dist/css/bootstrap.min.css'/>
-<link rel='stylesheet' href='/static/bower/bootstrap-material-design/dist/css/roboto.min.css'/>
 <link rel='stylesheet' href='/static/bower/bootstrap-material-design/dist/css/ripples.min.css'/>
-<link rel='stylesheet' href='/static/bower/bootstrap-material-design/dist/css/material.min.css'/>
+<link rel='stylesheet' href='/static/bower/bootstrap-material-design/dist/css/bootstrap-material-design.min.css'/>
 <script src='/static/bower/jquery/dist/jquery.min.js'></script>
 <script src='/static/bower/bootstrap/dist/js/bootstrap.min.js'></script>
 <script src='/static/bower/bootstrap-material-design/dist/js/material.min.js'></script>
