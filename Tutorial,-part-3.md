@@ -500,4 +500,4 @@ are no listeners registered for the fired event in order to notify you of
 possible typos in event names.
 
 That is all for this part of the tutorial, you will find more in the
-[4rt part](Tutorial,-part-4).
+[4th part](Tutorial,-part-4).
