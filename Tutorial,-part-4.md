@@ -1,12 +1,12 @@
 # Fetching the data from the server
 
-We wont go into building a REST API server with an actual database storing the
+We won't go into building a REST API server with an actual database storing the
 guestbook posts - that is beyond this tutorial and IMA.js. To give you the idea
 of fetching data from the server, we'll create a simpler alternative.
 
 We'll start by creating the `app/assets/static/api` directory and the
 `app/assets/static/api/posts.json` file with the following content (copied from
-our home controller):
+our home controller and modified):
 
 ```json
 [
@@ -38,8 +38,8 @@ application, you should rely on the primary keys provided to you by your
 backend instead of generating them yourself.
 
 Now that we have our data ready, we just need some way to actually fetch it
-from the server. To do that, we'll introduce 4 new classes into our project: an
-entity class, a factory class, a resource class, and a service class.
+from the server. To do that, we'll introduce 4 new classes into our project:
+an entity class, a factory class, a resource class, and a service class.
 
 The entity class represents a typed data holder for our data (which is useful
 for debugging) and allows us to add various computed properties without having
@@ -116,8 +116,7 @@ this, but that is beyond the scope of this tutorial.
 The `_http.get()` method returns a new promise that resolves to the response
 object of a GET HTTP request sent to the specified URL, with the provided query
 parameters (the second parameter currently set to an empty object). The method
-also automatically parses the JSON in our response and resolves to the parsed
-data.
+also automatically parses the JSON in our response body.
 
 We then post-process the parsed response data using the Promise `then` callback
 which uses our factory to create an array of post entities.
@@ -128,16 +127,16 @@ by IMA.js, and our post entity factory. We'll take a look at how to do this
 properly in a moment.
 
 You now may be wondering what is the point of the service class. Why, the
-service class is not that useful in our tutorial, but it would be essencial in
-a bigger application. The resourse should handle only sending requests and
-processing responsing without any high-level operations. The service class is
+service class is not that useful in our tutorial, but it would be essential in
+a bigger application. The resource should handle only sending requests and
+processing responses without any high-level operations. The service class is
 there to take care of the high-level stuff. For example, should we have a REST
 API that provides us with paged access to posts and we would want to fetch all
 posts since a specific one, this would be handled by the service. The service
-would fetch the neccessary pages from the REST API, construct the result and
+would fetch the necessary pages from the REST API, construct the result and
 resolve to the constructed sequence of post entities.
 
-In our case, however, the service is very plain. Create a new
+In our case, however, the service will be very plain. Create a new
 `app/model/post/service.js` file with the following content:
 
 ```javascript
@@ -170,7 +169,7 @@ everything up. Open the `app/build.js` file and add the following line below
 './app/model/**/*.js',
 ```
 
-This will ensure that our post model classes will be included into the build
+This will ensure that our post model classes will be included into the built
 application in the correct order. We only need to do this once, the pattern
 will match any future models too.
 
@@ -193,8 +192,10 @@ oc.inject(PostService, [PostResource]);
 ```
 
 This configures our object container (the dependency injector provided by
-IMA.js). The object container serves mostly the following purposes: creating
-aliases for classes, global registry of values and instance factory.
+IMA.js). The object container serves mostly the following purposes:
+configuring class constructor dependencies, setting default implementing
+classes of interfaces, creating aliases for classes, global registry of
+values and an instance factory and registry.
 
 Just like an ordinary dependency injector, the Object Container is used to
 specify the dependencies of our classes, create and retrieve shared instances
@@ -206,7 +207,7 @@ The object container allows us to:
   dependencies will be passed in the constructor)
 - create string aliases for our classes using the `bind()` method (like the
   `$Http` alias we used to retrieve the HTTP agent provided by IMA.js)
-- create named global constants using the `constant()` method
+- create named object container-global constants using the `constant()` method
 - specify the default implementation of an interface using the `provide()`
   method (this allows us to specify the interface as a dependency and switch
   the implementation everywhere in our application by changing a single
@@ -284,4 +285,5 @@ the client-side, so the request to
 be resolved from the cache, leading to no additional HTTP request being made.
 
 Now that we are fetching posts from the server and fully understand how that
-works, let's dive into writing new posts to our guestbook.
+works, let's dive into writing new posts to our guestbook in the
+[5th part of this tutorial](Tutorial,-part-5).
