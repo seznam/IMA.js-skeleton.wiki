@@ -3,13 +3,13 @@
 Our guestbook may look nice, but it is kind of boring since the posts are static
 and we cannot add new posts. So let's take care of this.
 
-To begin, we'll render posts from data that we'll store as state in our page
+To begin, we'll render posts from data that we'll store as the state of our page
 controller.
 
 Open the `app/page/home/controller.js` file, you'll see a class declaration.
 Notice again that the controller class is registered to the application
 namespace using the `ns.App.Page.Home.Controller = Controller;` line at the
-bottom of the file, but since we are using the ES6 modules in this tutorial
+bottom of the file, but since we are using the ES2015 modules in this tutorial
 instead, replace the contents of the file with an empty controller (again,
 this will **break** our application temporarily, which we'll fix right
 away):
@@ -89,11 +89,11 @@ The IMA.js will wait for all promises to resolve before rendering the page,
 allowing us to fetch any data we may need from the server.
 
 Once all promises are resolved, the IMA.js sets the controller's view state to
-the hash object with promises replaced by their resolved values.
+the hash object with promises replaced by the values the promises resolved to.
 
 In case that a promise gets rejected, we may want to display a specific error
 page. It is recommended to reject the load promises using IMA.js'
-`Core.IMAError` (located in the module `imajs/client/core/imaError.js`), which
+`IMAError` (located in the module `imajs/client/core/imaError.js`), which
 allows you to specify the HTTP status code representing the error type,
 resulting in the appropriate error page being displayed. An example usage
 within the `load()` method is show below:
@@ -103,7 +103,8 @@ return {
 	ourPageData: fetchUsefullData(params).catch((error) => {
 		// Note: the fetchUsefullData() should already return a promise
 		// rejected by Core.IMAError in case an error occurs, so we would not
-		// have to do this in our every constroller using the function
+		// have to do this in our every constroller using a function like
+		// this one.
 
 		if (error.name === 'NotFoundError') {
 			throw new IMAError('No such records exist', {
@@ -237,12 +238,12 @@ We have replaced the old sequence of
 value of our new `_renderPosts()` method.
 
 The `_renderPosts()` method traverses the array of posts available as
-`this.props.posts` (`this.props` reffers to the page controller's state) and
-creates a new array containing the rendered posts. Notice that we are using
-`props` instead of `state` in our view because we are referencing external
-data, not the internal state of our view component.
+`this.props.posts` (`this.props` reffers to the page controller's state in
+page views) and creates a new array containing the rendered posts. Notice
+that we are using `props` instead of `state` in our view because we are
+referencing external data, not the internal state of our view component.
 
-The structure of the UI representing the post has had its static content
+The structure of the UI representing a post has had its static content
 replaced with the `{post.content}` and `{post.author}` expressions injecting
 the content and the author of the post, and we have added a new `key={index}`
 attribute (technically, it is a React element property, but we'll use the XML
@@ -251,14 +252,15 @@ it identify parts of the DOM, therefore its value must be unique within the
 context and represent a relationship between the DOM fragment and the data.
 Here we set it to the index of the current post in the `posts` array.
 
-In practice you should not use array index as key because shifting the contents
-of the array will result in using the same keys for different items in each
-rendering, which will result in a strange and quirky behavior, especially for
-components with their own state. It is best to use unique identifiers, such as
-the primary key of the record provided by the database.
+In practice you should not use array indexes as keys because shifting or
+modifying the contents of the array will result in using the same keys for
+different items in each rendering, which will result in a strange and quirky
+behavior, especially for components with their own state. It is best to use
+unique identifiers, such as the primary key of the record provided by the
+database.
 
 Since we do not have the posts stored in an actual database, we're going to
-help ourselves in a different way, but we'll address this later in this
+help ourselves in a different way, but we'll address that later in this
 tutorial.
 
 Now the view looks better, but it's still not perfect, because the view still
@@ -313,9 +315,6 @@ beginning of the file:
 import Post from 'app/component/post/view';
 ```
 
-Notice that the module name ends with `.js`, even though the source file name
-ends with `.jsx`.
-
 To finish the creation of the post component, we need to move the related
 styles from `app/page/home/view.less` to `app/component/post/view.less`. Move
 the following code to the `view.less` file:
@@ -331,9 +330,8 @@ the following code to the `view.less` file:
 
 We can further improve our page view structure by refactoring-out the
 "new post" form to a separate component. Create the `app/component/postingForm`
-directory and the `app/component/postingForm/view.jsx` and
-`app/component/postingForm/view.less` files. Put the following code to the
-`view.jsx` file:
+directory and the `app/component/postingForm/view.jsx` file. Put the following
+code to the `app/component/postingForm/view.jsx` file:
 
 ```javascript
 import {React} from 'app/vendor';
@@ -422,13 +420,13 @@ There are three ways the controlles and views communicate:
 
 - by passing state from the controller to the view &mdash; this is the most
   common way of passing information
-- by emiting events from the view and listening for them in the controller or
-  parent components (using the `Core.Interface.EventBus`) &mdash; this is the
-  most common way of notifying the controller or a parent UI component of
+- by emiting DOM events from the view and listening for them in the controller
+  or parent components (using the `Core.Interface.EventBus`) &mdash; this is
+  the most common way of notifying the controller or a parent UI component of
   user's actions in the view
 - by emiting "global" events in the controller and / or view and listening for
   them in the controller and / or view (using the `Core.Interface.Dispatcher`)
-  &mdash; this is used only in a very specific situations, like when the UI
+  &mdash; this is used only in very specific situations, like when the UI
   needs to be notified about an external event captured by the controller and
   updating the state is not practical.
 
@@ -437,8 +435,7 @@ There are three ways the controlles and views communicate:
 The controller creates the initial state of the page by returning a hash object
 of values and promises from its `load()` method. The IMA.js then waits for all
 the promises to resolve at the server, pass the resulting values as properties
-to the page view component as properties, and renders the page to send it to
-the client.
+to the page view component, and renders the page to send it to the client.
 
 The situation is a little more complicated at the client-side however. When the
 page is being "re-animated" after being rendered at the server-side, the IMA.js
@@ -498,6 +495,9 @@ The events propagate directly to the registered event listeners with no way to
 stop their propagation.
 
 Note that events distributed using the Dispatcher are useful only in very
-specific use-cases, so the Dispatcher throws an error if there are no listeners
-registered for the fired event in order to notify you of possible typos in
-event names.
+specific use-cases, so the Dispatcher logs a warning to the console if there
+are no listeners registered for the fired event in order to notify you of
+possible typos in event names.
+
+That is all for this part of the tutorial, you will find more in the
+[4rt part](Tutorial,-part-4).
