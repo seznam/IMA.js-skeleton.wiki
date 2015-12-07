@@ -10,16 +10,17 @@ To write new posts, we need to address several issues:
 
 We want the controller to handle submitting posts to the guest book in our
 application instead of the `postingForm` component to maintain a single
-"source of truth" in our application. This should be the case of all
+"source of truth" in our application. This should be the case for all
 information that is related to the page as a whole. Local information (for
 example starting music playback when the user clicks the play button of some
 player component) may remain stored within the component itself, as it is not
-important to the overall state of the page.
+necessarily important to the overall state of the page.
 
 We'll use another IMA.js service to notify the controller that the user
-submitted a new post - the event bus. In case you did not read details about
-communication between the controller and the view, the event bus is an internal
-event system, built on top of DOM events, used for communication like this.
+submitted a new post - the event bus. In case you did not read the details
+about communication between the controller and the view, the event bus is an
+internal event system, built on top of DOM events, used for communication like
+this.
 
 First update the `<form ...` markup in the view of our `postingForm` component
 (`app/component/postingForm/view.jsx`) by adding an `onSubmit` event listener:
@@ -48,7 +49,7 @@ Next we need references to our form inputs:
 </textarea>
 ```
 
-Now create the `_onSubmit()` method in the view component:
+Now create the `_onSubmit()` method in the component:
 
 ```javascript
 _onSubmit(event) {
@@ -72,7 +73,7 @@ the form data as the event data, clear the form, and finally we prevent the
 browser from submitting the form to the server.
 
 The `this.findDOMNode()` method is a short-hand for calling the
-`React.findDOMNode()` method. The `this.utils` property is set to the view
+`ReactDOM.findDOMNode()` method. The `this.utils` property is set to the view
 utils - various objects, data and services that are useful for rendering the
 UI. The value returned by `this.utils` is configurable in the
 `app/config/bind.js` configuration file and is represented by the constant
@@ -138,7 +139,7 @@ createPost(postData) {
 ```
 
 This method accepts a plain object containg the new post data and submits them
-to the server using an HTTP POST request. The `http.post()` method sends the
+to the server using an HTTP POST request. The `_http.post()` method sends the
 HTTP POST request and returns a promise that resolves to the server's response
 with the response body parsed as JSON. We then use the server response to
 create a post entity.
@@ -164,18 +165,19 @@ event listener in the home page controller (`app/page/home/controller.js`):
 ```javascript
 this._postService.createPost(eventData)
   .then(() => this._postService.getPosts())
-  .then(posts => this.patchState({ posts }));
+  .then(posts => this.setState({ posts }));
 ```
 
 This snippet calls the `createPost()` method with our event data, waits for the
 post to be created, then requests the current list of posts from the post
 service and updates the `posts` field in the view's state using the
-`patchState()` method. The `patchState()` method is the preferred way of
+`setState()` method. The `setState()` method is the preferred way of
 updating the state as it sets only the fields of the state that are present in
-the provided state object without modifying the rest.
+the provided state object without modifying the rest, and notifies the view
+about the new state so that the view is re-rendered.
 
 Now that everything is wired up, we can start submitting new posts, right?
-Well, not so fast. Remember, we do not have an acutal REST API backend, so the
+Well, not so fast. Remember, we do not have an actual REST API backend, so the
 HTTP POST request will fail and no new post will be created.
 
 Since we don't want to implement an actual backend, we will work around this
@@ -183,7 +185,7 @@ issue by implementing a [mock](http://en.wikipedia.org/wiki/Mock_object) HTTP
 utility that fetches the posts from the server and then acts as if sending
 subsequent requests to the server while managing our state (the created posts)
 locally and creating responses on spot without any actual communication with
-the server. This approach is usefull for both tests and our simple tutorial.
+the server. This approach is useful for both tests and our simple tutorial.
 
 To create our HTTP mock create the `app/mock` directory and the
 `app/mock/http.js` file with the following content:
@@ -264,7 +266,7 @@ server, and, if we don't, it fetches them using the `get()` method and then
 calls itself again. If we already have the posts fetched, the method clones the
 data passed to it in parameters, generates an ID, stores the new record as the
 first element of the `_posts` array while shifting the rest of the posts and
-resolves the returned promise after the configured delay.
+resolves the returned promise after the configured delay to the stored post.
 
 We included the delays in our `get()` and `post()` methods to simulate the
 latency imposed by a real networking. Also notice how we always clone the data
@@ -304,3 +306,6 @@ And update the dependencies of the `PostResource`:
 Go ahead and check the result in the browser, you will now be able to write new
 posts to our guestbook (which will disappear once you reload the page, since we
 keep the posts only in our HTTP mock).
+
+With our guestbook working, we can turn to adding some final polish to our
+application in the [6th part of the tutorial](Tutorial,-part-6).
