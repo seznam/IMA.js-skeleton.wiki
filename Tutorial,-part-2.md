@@ -1,21 +1,22 @@
 # Static view
 
 Open up the `app/page/home/view.jsx` file in your code editor. You will see a
-single ES6 class named `View`, extending the `ns.Core.Abstract.Component` class
-(which in turn extends the
+single ES2015 class named `View`, extending the `ns.Core.Abstract.Component`
+class (which in turn extends the
 [`React.Component`](https://facebook.github.io/react/docs/component-api.html)
 class).
 
-Notice that the class is not exported like an ES6 module, but bound to the
+Notice that the class is not exported as an ES2015 module, but bound to the
 application namespace using `ns.App.Page.Home.View = View;` at the bottom of
-the file. If you are unfimiliar with namespaces, or wondering why IMA.js
-doesn't rely only on ES6 modules, you can find the explanation in the
-[Notes on ES6 modules and IMA.js namespaces](#notes-on-es6-modules-and-imajs-namespaces)
+the file. If you are unfamiliar with namespaces, or wondering why IMA.js
+doesn't rely only on ES2015 modules, you can find the explanation in the
+[Notes on ES2015 modules and IMA.js namespaces](#notes-on-es2015-modules-and-imajs-namespaces)
 section of this chapter. You don't have to worry about the namespaces right
-now however, you can stick to the good old ES6 modules, as we will in this
+now however, you can stick to the good old ES2015 modules, as we will in this
 tutorial.
 
-So let's replace the contents of the file with a blank ES6-only view (this will **break** the application temporarily, but we'll fix that in a moment):
+So let's replace the contents of the file with a blank ES2015-only view (this
+will **break** the application temporarily, but we'll fix that in a moment):
 
 ```javascript
 import {React} from 'app/vendor';
@@ -33,7 +34,7 @@ export default class View extends AbstractComponent {
 
 The `View` class defines the `render()` method. Notice that our current `View`
 class does not have the `constructor()` method, as the default one provided by
-the `React.Component` class will do in this case.
+the `AbstractComponent` class will do in this case.
 
 The `constructor()` is the class constructor (an object initializer, if you
 will) that sets the component's initial properties (`props`). The `props`
@@ -66,12 +67,14 @@ var js = [
 ];
 ```
 
-This will ensure that our classes will be linked in the right order.
+This will ensure that our classes will be linked in the right order (this is,
+we admit, an unpleasant piece of configuration, that will be removed in an
+upcoming release).
 
-Next, we need to wire our ES6-only view with the routing. To do that, open
-the `app/config/routes.js` file which is used to configure the mapping of
-routes to controllers and views. Add the following line to the beginning of
-the file:
+Next, we need to re-wire our ES2015-only view with the routing. To do that,
+open the `app/config/routes.js` file which is used to configure the mapping
+of routes to controllers and views. Add the following line to the beginning
+of the file:
 
 ```javascript
 import HomeView from 'app/page/home/view';
@@ -90,7 +93,8 @@ line with the following one:
 ```
 
 After these changes you will need to restart the dev server by hitting the
-`Ctrl+C` shortcut and re-running the `gulp dev` command.
+`Ctrl+C` shortcut and re-running the `gulp dev` command - this is caused
+by us editing the `app/build.js` file.
 
 Now that our application is working again, let's replace the contents of
 the `render()` method with the following code:
@@ -104,24 +108,24 @@ return (
 ```
 
 The "HTML" code you see is actually an XML markup with JavaScript expressions
-embedded within curly braces. This markup is processed automatically by React
-into ordinary JavaScript expressions creating React elements (React's virtual
-DOM allowing rendering at both the client and the server side). This
-combination of JavaScript and XML is commonly referred to as JSX and you can
-find out more about it
+embedded within curly braces. This markup is processed automatically by Babel's
+JSX transformer into ordinary JavaScript expressions creating React elements
+(React's virtual DOM allowing rendering at both the client and the server side).
+This combination of JavaScript and XML is commonly referred to as JSX and you
+can find out more about it
 [here](http://facebook.github.io/react/docs/jsx-in-depth.html).
 
-The `render()` method must always return a React element so it can be
-properly rendered at both the client and server. Never attempt to create an
-actual DOM element in your view - your application will break! This is because
-your code is run at the server at first, where no DOM is available, and
-polyfilling it, while possible, would introduce a large overhead. Additionally,
-since the UI is rendered using React which modifies the DOM at the client side,
-any changes to the DOM you would manage to make would be likely lost with the
-next re-render of the page's UI.
+The `render()` method must always return a React element (or a similar plain
+object, or `null`), so it can be properly rendered at both the client and
+server. Never attempt to create an actual DOM element in your view - your
+application will break! This is because your code is run at the server at
+first, where no DOM is available, and polyfilling it, while possible, would
+introduce a large overhead. Additionally, since the UI is rendered using React
+which modifies the DOM at the client side, any changes to the DOM you would
+manage to make would likely be lost with the next re-render of the page's UI.
 
-Let's replace the inside of the `<div className='l-home>` element with the
-following code:
+Let's replace the inside of the `<div className='l-home container'>` element
+with the following code:
 
 ```xml
 <h1>Guestbook</h1>
@@ -208,9 +212,9 @@ controller's name, for example `MyAwesomeComponent` would become
 controller's name with `l-` (think "layout"), leading to `l-home` for our
 `Home` controller's view.
 
-The main point of this practice is that it enables easy scoping of CSS rules to
-affect only the contents of the component and not the rest of the page, thus
-reducing the amount of possible conflicts in CSS declarations.
+The main point of this practice is that it enables easy scoping of CSS rules
+that should affect only the contents of the component and not the rest of the
+page, thus reducing the amount of possible conflicts in CSS declarations.
 
 The `l-` prefix used in the case of controller views is added to prevent
 possible collisions with components that might share the same name, and to
@@ -222,18 +226,9 @@ In general, it is recommended to organize your CSS code according to the
 for CSS). Feel free to read through the page if you are not familiar with
 SMACSS yet, it won't take you long.
 
-So let's make our guestbook look a little better. We start by configuring the
-bower dependency management tool, open the `.bowerrc` file and replace the
-contents with the following:
-
-```json
-{
-	"directory": "./app/assets/static/bower"
-}
-```
-
-Next we install the Bootstrap CSS library and the Material theme by running the
-following commands:
+So let's make our guestbook look a little better. We start by installing
+the Bootstrap CSS library and the Material theme by running the following
+commands:
 
 ```
 bower install --save bootstrap
@@ -304,8 +299,8 @@ with the following code:
 ```
 
 Go ahead and check the result in the browser. It sure does look a little
-better (you will have to restart the dev server by hitting Ctrl+C and then
-re-running the `gulp dev` command so that you browser may access the newly
+better (you may have to restart the dev server by hitting Ctrl+C and then
+re-running the `gulp dev` command if your browser cannot access the newly
 installed bower resources).
 
 ## Rendering the whole document
@@ -335,13 +330,15 @@ concern yourself with this very much.
 
 Note that the document component is only used at the server-side, as the
 application only updates the contents of the `#page` element at the
-client-side (and the page title and meta tags through the meta-manager).
+client-side (and the page title and meta tags through the meta-manager, which
+will not be covered by this tutorial, but you can learn more about it in its
+interface `imajs/client/core/interface/metaManager.js`).
 
 Also note that the document component must be bound to the application
-namespace and cannot be used as a raw ES6 module due to the current limitations
-of the IMA.js platform.
+namespace and cannot be used as a raw ES2015 module due to the current
+limitations of the IMA.js platform.
 
-## Notes on ES6 modules and IMA.js namespaces
+## Notes on ES2015 modules and IMA.js namespaces
 
 Almost all of the JavaScript files in your IMA.js application have a snippet of
 code like this one near the beginning:
@@ -372,22 +369,27 @@ slightly different syntax.
 
 Binding your classes to the namespace is one of the ways to ensure they will be
 easily accessible within your application. After some deliberation, we came to
-the conclusion that namespaces will be more practical for a large application
-than ES6 modules, as they require you to alway specify the full path to the
+the conclusion that namespaces may be more practical for a large application
+than ES2015 modules, as they require you to always specify the full path to the
 referred class, thus making navigation between files slightly easier (the
 namespace hierarchy should copy the directory structure).
 
 The namespace object also represents our global scope, as the server-side and
 the client-side treat the native global scope differently, and this simple tool
 takes care of the differences. Because of this, all vendor libraries are bound
-to the `ns.Vendor.*` namespace and cannot be accessed through global variables.
+to the `ns.Vendor.*` namespace (and accessible via module imports from the
+`app/vendor` module) and cannot be accessed through global variables.
 
-Just like with ES6 modules, we may create any local variables, constants and
+Just like with ES2015 modules, we may create any local variables, constants and
 classes and not export them to the namespace, thus avoiding any conflict. Any
-value, class or constant not bound to the namespace will be private to the
-JavaScript file in which it is declared.
+value, class or constant not bound to the namespace (or exported from the
+module) will be private to the JavaScript file in which it is declared.
 
-Note that you may use ES6 module imports and exports instead of binding your
-classes and values to the namespace. You still however will need to import the
-`ns` namespace object for your view components so the transformed JSX code may
-access the React APIs.
+Note that you may use ES2015 module imports and exports instead of binding your
+classes and values to the namespace. You still however need to avoid circular
+dependencies and maintain the class linking order configured in the
+`app/build.js` file, which is a limitation we aim to remove in the upcoming
+release.
+
+Anyway, that's it for this part of the tutorial, so head over to the
+[part 3](Tutorial,-part-3) to learn about application state.
