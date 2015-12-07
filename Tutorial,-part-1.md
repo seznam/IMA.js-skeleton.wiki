@@ -177,4 +177,4 @@ to organize your files in any way you like (but you will have to update the
 configuration accordingly).
 
 So now that you know your way around the directory structure, let's do some
-coding.
+coding in the [part 2 of this tutorial](Tutorial,-part-2).
