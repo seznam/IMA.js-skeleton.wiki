@@ -239,8 +239,8 @@ the Bootstrap CSS library and the Material theme by first creating the
 With bower configured, run the following commands:
 
 ```
-bower install --save bootstrap
-bower install --save bootstrap-material-design
+bower install bootstrap
+bower install bootstrap-material-design
 ```
 
 Next we need to include a few files in our page. Open the document component
