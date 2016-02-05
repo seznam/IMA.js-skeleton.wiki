@@ -227,8 +227,16 @@ for CSS). Feel free to read through the page if you are not familiar with
 SMACSS yet, it won't take you long.
 
 So let's make our guestbook look a little better. We start by installing
-the Bootstrap CSS library and the Material theme by running the following
-commands:
+the Bootstrap CSS library and the Material theme by first creating the
+`.bowerrc` file with the following content:
+
+```
+{
+	"directory": "app/assets/static/bower/"
+}
+```
+
+With bower configured, run the following commands:
 
 ```
 bower install --save bootstrap
