@@ -1,28 +1,27 @@
 # Static view
 
-Open up the `app/page/home/view.jsx` file in your code editor. You will see a
-single ES2015 class named `View`, extending the `ns.Core.Abstract.Component`
-class (which in turn extends the
+Open up the `app/page/home/HomeView.jsx` file in your code editor. You will see a
+single ES2015 class named `HomeView`, extending the `AbstractComponent` class
+(which in turn extends the
 [`React.Component`](https://facebook.github.io/react/docs/component-api.html)
 class).
 
-Notice that the class is not exported as an ES2015 module, but bound to the
-application namespace using `ns.App.Page.Home.View = View;` at the bottom of
-the file. If you are unfamiliar with namespaces, or wondering why IMA.js
-doesn't rely only on ES2015 modules, you can find the explanation in the
+Notice that the class is not only exported as an ES2015 module, but also bound to
+the application namespace using `ns.app.page.home.HomeView = HomeView;` at the
+bottom of the file. If you are unfamiliar with namespaces, or wondering why
+IMA.js doesn't rely only on ES2015 modules, you can find the explanation in the
 [Notes on ES2015 modules and IMA.js namespaces](#notes-on-es2015-modules-and-imajs-namespaces)
 section of this chapter. You don't have to worry about the namespaces right
 now however, you can stick to the good old ES2015 modules, as we will in this
 tutorial.
 
-So let's replace the contents of the file with a blank ES2015-only view (this
-will **break** the application temporarily, but we'll fix that in a moment):
+So let's replace the contents of the file with a blank ES2015-only view:
 
 ```javascript
-import {React} from 'app/vendor';
-import AbstractComponent from 'imajs/client/core/abstract/component';
+import React from 'react';
+import AbstractComponent from 'ima/page/AbstractComponent';
 
-export default class View extends AbstractComponent {
+export default class HomeView extends AbstractComponent {
 	render() {
 		return (
 			null
@@ -32,71 +31,26 @@ export default class View extends AbstractComponent {
 
 ```
 
-The `View` class defines the `render()` method. Notice that our current `View`
-class does not have the `constructor()` method, as the default one provided by
-the `AbstractComponent` class will do in this case.
+The `HomeView` class defines the `render()` method. Notice that our current
+`HomeView` class does not have the `constructor()` method, as the default
+one provided by the `AbstractComponent` class will do in this case.
 
 The `constructor()` is the class constructor (an object initializer, if you
-will) that sets the component's initial properties (`props`). The `props`
-object represents the properties set on our view component by the code using it
-(the properties are set using the element attributes in JSX, you can find our
-more about this
-[here](http://facebook.github.io/react/docs/getting-started.html)).
+will) that sets the component's initial properties (`props`) and context. The
+`props` object represents the properties set on our view component by the
+code using it (the properties are set using the element attributes in JSX,
+you can find our more about this
+[here](http://facebook.github.io/react/docs/getting-started.html)). The
+context is an object representing the "globals" for the React components in
+the application. IMA.js uses the context to pass view utils to components,
+you can find out more about it
+[here](https://facebook.github.io/react/docs/context.html).
 
 The `render()` method creates and returns a React element that represents the
 view in the UI. Our `render()` method returns `null` because our component does
 not have a UI yet.
 
-Before we add some UI, let's fix our application first. We just need to adjust
-the configuration a little bit.
-
-Open the `app/build.js` file (this file specified how the application files are
-built together) and replace the initialization of the `js` variable with the
-following code:
-
-```javascript
-var js = [
-  './app/component/**/*.js',
-  './app/component/**/*.jsx',
-  './app/page/**/*.jsx',
-  './app/base/*.js',
-  './app/page/*.js',
-  './app/page/*.jsx',
-  './app/page/**/*.js',
-  './app/config/*.js'
-];
-```
-
-This will ensure that our classes will be linked in the right order (this is,
-we admit, an unpleasant piece of configuration, that will be removed in an
-upcoming release).
-
-Next, we need to re-wire our ES2015-only view with the routing. To do that,
-open the `app/config/routes.js` file which is used to configure the mapping
-of routes to controllers and views. Add the following line to the beginning
-of the file:
-
-```javascript
-import HomeView from 'app/page/home/view';
-```
-
-To finish up, replace the
-
-```javascript
-.add('home', '/', ns.App.Page.Home.Controller, ns.App.Page.Home.View)
-```
-
-line with the following one:
-
-```javascript
-.add('home', '/', ns.App.Page.Home.Controller, HomeView)
-```
-
-After these changes you will need to restart the dev server by hitting the
-`Ctrl+C` shortcut and re-running the `gulp dev` command - this is caused
-by us editing the `app/build.js` file.
-
-Now that our application is working again, let's replace the contents of
+Now that we know our way around our component, let's replace the contents of
 the `render()` method with the following code:
 
 ```javascript
@@ -118,11 +72,11 @@ can find out more about it
 The `render()` method must always return a React element (or a similar plain
 object, or `null`), so it can be properly rendered at both the client and
 server. Never attempt to create an actual DOM element in your view - your
-application will break! This is because your code is run at the server at
-first, where no DOM is available, and polyfilling it, while possible, would
-introduce a large overhead. Additionally, since the UI is rendered using React
-which modifies the DOM at the client side, any changes to the DOM you would
-manage to make would likely be lost with the next re-render of the page's UI.
+application will most likely break! This is because your code is run at the
+server at first, where no DOM is available, and polyfilling it, while possible,
+would introduce a large overhead. Additionally, since the UI is rendered using
+React which modifies the DOM at the client side, any changes to the DOM you would
+manage to make would likely be lost with the next update of the page's UI.
 
 Let's replace the inside of the `<div className='l-home container'>` element
 with the following code:
@@ -228,7 +182,8 @@ SMACSS yet, it won't take you long.
 
 So let's make our guestbook look a little better. We start by installing
 the Bootstrap CSS library and the Material theme by first creating the
-`.bowerrc` file with the following content:
+`.bowerrc` file with the following content in the `IMA.js-skeleton`
+directory:
 
 ```
 {
@@ -239,12 +194,12 @@ the Bootstrap CSS library and the Material theme by first creating the
 With bower configured, run the following commands:
 
 ```
-bower install bootstrap
-bower install bootstrap-material-design
+npm install bower
+./node_modules/bower/bin/bower install bootstrap bootstrap-material-design
 ```
 
 Next we need to include a few files in our page. Open the document component
-`app/component/document/view.jsx` - this is the UI component that renders the
+`app/component/document/DocumentView.jsx` - this is the UI component that renders the
 basic structure of the HTML document. You'll find more details about it in the
 [Rendering the whole document](#rendering-the-whole-document) section of this chapter.
 
@@ -291,8 +246,8 @@ body {
 
 ```
 
-Now let's open the the `app/page/home/view.less` file and replace the contents
-with the following code:
+Now let's open the the `app/page/home/homeView.less` file and replace the
+contents with the following code:
 
 ```less
 .l-home {
@@ -306,9 +261,9 @@ with the following code:
 ```
 
 Go ahead and check the result in the browser. It sure does look a little
-better (you may have to restart the dev server by hitting Ctrl+C and then
-re-running the `gulp dev` command if your browser cannot access the newly
-installed bower resources).
+better (you may have to reload the page, or event restart the dev server
+by hitting Ctrl+C and then re-running the `npm run-script dev` command if
+your browser cannot access the newly installed bower resources).
 
 ## Rendering the whole document
 
@@ -318,9 +273,10 @@ did this little piece of magic happen?
 
 As you may recall from the beginning of this tutorial, the `app/component`
 directory contains components that are used in the application UI. There is one
-special component - the document component (`app/component/document/view.jsx`).
-The document component handles rendering the basic structure of the HTML
-document like the `<html>` and `<body>` elements.
+special component - the document component
+(`app/component/document/DocumentView.jsx`). The document component handles
+rendering the basic structure of the HTML document like the `<html>` and
+`<body>` elements.
 
 Finally, the document component must render three `<div>` elements, `#page`,
 `#revivalSettings` and `#scripts`. The first one will contain the current view.
@@ -339,11 +295,12 @@ Note that the document component is only used at the server-side, as the
 application only updates the contents of the `#page` element at the
 client-side (and the page title and meta tags through the meta-manager, which
 will not be covered by this tutorial, but you can learn more about it in its
-interface `imajs/client/core/interface/metaManager.js`).
+interface `node_modules/ima/meta/MetaManager.js`).
 
 Also note that the document component must be bound to the application
 namespace and cannot be used as a raw ES2015 module due to the current
-limitations of the IMA.js platform.
+limitations of the IMA.js platform (which will be most likely removed in the
+future).
 
 ## Notes on ES2015 modules and IMA.js namespaces
 
@@ -351,15 +308,15 @@ Almost all of the JavaScript files in your IMA.js application have a snippet of
 code like this one near the beginning:
 
 ```javascript
-import ns from 'imajs/client/core/namespace';
+import ns from 'ima/namespace';
 
-ns.namespace('App.Foo.Bar');
+ns.namespace('app.foo.bar');
 ```
 
 and end with a line of code like this one:
 
 ```javascript
-ns.App.Foo.Bar.Baz = Baz;
+ns.app.foo.bar.Baz = Baz;
 ```
 
 The first snippet imports the object that represents the root namespace for the
@@ -376,16 +333,19 @@ slightly different syntax.
 
 Binding your classes to the namespace is one of the ways to ensure they will be
 easily accessible within your application. After some deliberation, we came to
-the conclusion that namespaces may be more practical for a large application
+the conclusion that namespaces may be more practical for some large applications
 than ES2015 modules, as they require you to always specify the full path to the
 referred class, thus making navigation between files slightly easier (the
-namespace hierarchy should copy the directory structure).
+namespace hierarchy should copy the directory structure) from a certain point of
+view. On the other hand, they present another maintanance issue to keep in mind
+when refactoring code.
 
 The namespace object also represents our global scope, as the server-side and
 the client-side treat the native global scope differently, and this simple tool
 takes care of the differences. Because of this, all vendor libraries are bound
-to the `ns.Vendor.*` namespace (and accessible via module imports from the
-`app/vendor` module) and cannot be accessed through global variables.
+to the `ns.vendor.*` namespace (but also accessible via module imports from the
+module named as the npm modules which which they were imported) and cannot be
+accessed through global variables.
 
 Just like with ES2015 modules, we may create any local variables, constants and
 classes and not export them to the namespace, thus avoiding any conflict. Any
@@ -393,10 +353,7 @@ value, class or constant not bound to the namespace (or exported from the
 module) will be private to the JavaScript file in which it is declared.
 
 Note that you may use ES2015 module imports and exports instead of binding your
-classes and values to the namespace. You still however need to avoid circular
-dependencies and maintain the class linking order configured in the
-`app/build.js` file, which is a limitation we aim to remove in the upcoming
-release.
+classes and values to the namespace.
 
 Anyway, that's it for this part of the tutorial, so head over to the
 [part 3](Tutorial,-part-3) to learn about application state.
