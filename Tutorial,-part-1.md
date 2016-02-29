@@ -18,13 +18,13 @@ JavaScript (ECMAScript 5.1), the
 [MVC pattern](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller),
 and the
 [Single-page application architecture (SPA)](http://en.wikipedia.org/wiki/Single-page_application).
-Knowledge of an SPA framework like [Angular](https://angularjs.org/) or
+Knowledge of an SPA framework such as [Angular](https://angularjs.org/) or
 [Ember](http://emberjs.com/) is recommended, but not neccessary.
 
 We also assume that you have [Node.js](https://nodejs.org/) with NPM (the
 current version is recommended) and a Git client installed on your computer.
 
-This tutorial has been written for IMA.js version 0.11.0. If there is a newer
+This tutorial has been written for IMA.js version 0.12.0. If there is a newer
 version available, some things may be slightly different, but we'll do our best
 to update this tutorial ASAP.
 
@@ -43,15 +43,9 @@ Now switch to the new directory:
 cd IMA.js-skeleton
 ```
 
-Install the IMA.js core library:
-
-```
-git submodule init
-git submodule update
-```
-
-Before continuing, we'll need to install some tools. Run the following command
-to install [gulp](http://gulpjs.com/) (you may need to use `sudo` on Linux):
+Before continuing, we may want to install some tools globally (this step is
+optional). Run the following command to install [gulp](http://gulpjs.com/)
+(you may need to use `sudo` on Linux):
 
 ```
 npm install --global gulp
@@ -67,7 +61,7 @@ With our dependencies installed, we can now install a "hello world" demo web
 application that will provide us with the basic directory structure:
 
 ```
-gulp app:hello
+npm run-script app:hello
 ```
 
 To finish our setup, we will start a development server that will allow us to
@@ -82,7 +76,7 @@ karma test runner, by editing the `karma.conf.js` configuration file.
 But enough talk, let's start the developlment server:
 
 ```
-gulp dev
+npm run-script dev
 ```
 
 You can view the basic "hello world" application be opening
@@ -95,11 +89,13 @@ result in the browser without having to restart to dev server.
 If you'll happen to not see the changes you've made through this tutorial in
 your browser, check whether the dev server did not crash or freeze (or didn't
 pick up some new files). Should that happen, you can kill the server by
-pressing `Ctrl+C` and restart it by running `gulp dev`. If you see an error
-after you restarted the dev server, check your source code. The error should
-hint you what to look for and where to find the source of the trouble. Finally,
-you may encounter the `ENOSPC` error when working with a large project using a
-*nix OS. This can be fixed using the following code snippet ran from a terminal
+pressing `Ctrl+C` and restart it by running `npm run-script dev`. If you see
+an error after you restarted the dev server, check your source code. The error
+should hint you what to look for and where to find the source of the trouble.
+
+Finally, you may encounter the `ENOSPC` error when working with a large project
+using a *nix OS. This can be fixed using the following code snippet ran from a
+terminal
 ([source of the snippet here](http://stackoverflow.com/questions/16748737/grunt-watch-error-waiting-fatal-error-watch-enospc)):
 
 ```
@@ -125,19 +121,16 @@ So let's take a look at the directories and files in our application and what
 they do.
 
 All files that are specific to our application are located in the `app`,
-directory, while the IMA.js application stack resides in the `imajs` directory.
-The `package.json` file provides the `npm`  tool with information about the
-dependencies of our application, the `bower.json` stores information about
-dependencies of our application that could not be installed via `npm`,
-`karma.conf.js` configures the karma test runner, `gulpConfig.js` configures
-our gulp tasks, and, finally, the `gulpfile.js` defines the tasks we can run
-using the `gulp` tool.
+directory. The `package.json` file provides the `npm`  tool with information
+about the dependencies of our application, `karma.conf.js` configures the
+karma test runner, `gulpConfig.js` configures our gulp tasks, and, finally,
+the `gulpfile.js` loads the tasks we can run using the `gulp` tool.
 
 You may have also noticed the `doc`, `build` and `server` directories. The
 `doc` directory contains the documentation for IMA.js APIs and our application
 rendered to HTML, while the `server` contains the application logic of the HTTP
-server. Finally, the `build` directory is used as an output directory for the
-built application and resources built by `gulp` and IMA.js.
+server serving our application. Finally, the `build` directory is used as an
+output directory for the built application and its resources.
 
 Let's take a closer look at the contents of the `app` directory:
 
