@@ -6,16 +6,14 @@ and we cannot add new posts. So let's take care of this.
 To begin, we'll render posts from data that we'll store as the state of our page
 controller.
 
-Open the `app/page/home/controller.js` file, you'll see a class declaration.
+Open the `app/page/home/HomeController.js` file, you'll see a class declaration.
 Notice again that the controller class is registered to the application
-namespace using the `ns.App.Page.Home.Controller = Controller;` line at the
-bottom of the file, but since we are using the ES2015 modules in this tutorial
-instead, replace the contents of the file with an empty controller (again,
-this will **break** our application temporarily, which we'll fix right
-away):
+namespace using the `ns.app.page.home.HomeController = HomeController;` line at
+the bottom of the file, but since we are using the ES2015 modules in this
+tutorial instead, replace the contents of the file with an empty controller:
 
 ```javascript
-import AbstractController from 'imajs/client/core/abstract/controller';
+import AbstractController from 'ima/controller/AbstractController';
 
 export default class Controller extends AbstractController {
   constructor() {
@@ -34,53 +32,8 @@ export default class Controller extends AbstractController {
 
 ```
 
-Now we need to re-wire our controller with our application since our controller
-is no longer exported to the namespace. So, first open the `app/config/bind.js`
-file and add the following line to the beginning of the file:
-
-```javascript
-import HomeController from 'app/page/home/controller';
-```
-
-Now replace this line:
-
-```javascript
-oc.inject(ns.App.Page.Home.Controller, []);
-```
-
-With this one:
-
-```javascript
-oc.inject(HomeController, []);
-```
-
-Don't worry yourself about the contents of this file yet, we'll cover what it
-does later in this tutorial.
-
-Next open up the `app/config/routes.js` file and add the following line to the
-beginning of the file:
-
-```javascript
-import HomeController from 'app/page/home/controller';
-```
-
-To finish the wiring, replace the following line:
-
-```javascript
-.add('home', '/', ns.App.Page.Home.Controller, HomeView)
-```
-
-...with this one:
-
-```javascript
-.add('home', '/', HomeController, HomeView)
-```
-
-That should do it for now, so let's turn our attention back on the home page
-controller (`app/page/home/controller.js`).
-
 Take a look at the `load()` method. The `load()` method is called automatically
-by IMA.js when the controller is being initialized. The `load()` methods
+by IMA.js when the controller is being initialized. The `load()` method
 returns a hash object - a plain JavaScript object representing a map of keys
 and values - representing the initial state of the page. The values in the
 returned object may be
@@ -88,12 +41,12 @@ returned object may be
 The IMA.js will wait for all promises to resolve before rendering the page,
 allowing us to fetch any data we may need from the server.
 
-Once all promises are resolved, the IMA.js sets the controller's view state to
-the hash object with promises replaced by the values the promises resolved to.
+Once all promises are resolved, IMA.js sets the controller's view state to the
+hash object with promises replaced by the values the promises resolved to.
 
 In case that a promise gets rejected, we may want to display a specific error
 page. It is recommended to reject the load promises using IMA.js'
-`IMAError` (located in the module `imajs/client/core/imaError.js`), which
+`GenericError` (located in the module `ima/error/GenericError`), which
 allows you to specify the HTTP status code representing the error type,
 resulting in the appropriate error page being displayed. An example usage
 within the `load()` method is show below:
@@ -102,18 +55,18 @@ within the `load()` method is show below:
 return {
 	ourPageData: fetchUsefullData(params).catch((error) => {
 		// Note: the fetchUsefullData() should already return a promise
-		// rejected by Core.IMAError in case an error occurs, so we would not
-		// have to do this in our every constroller using a function like
+		// rejected by GenericError in case an error occurs, so we would not
+		// have to do this in our every controller using a function like
 		// this one.
 
 		if (error.name === 'NotFoundError') {
-			throw new IMAError('No such records exist', {
+			throw new GenericError('No such records exist', {
 				cause: error,
 				params: params,
 				status: 404 // The 404 HTTP status stands for "Not Found"
 			});
 		} else {
-			throw new IMAError('Cannot retrieve data', {
+			throw new GenericError('Cannot retrieve data', {
 				cause: error,
 				params: params,
 				status: 500 // The 500 HTTP status stands for "Internal Server Error"
@@ -125,15 +78,16 @@ return {
 
 Now you may be tempted to simply extend the native `Error` class (or one of its
 siblings). The problem with that is that the browsers do not generate stack
-traces for custom errors extending the native ones (unless this was fixed since
-this tutorial has been written). The `IMAError` takes care of this for us with
-a little JavaScript magic, and also allows you to create custom error classes
-by extending the `IMAError` class while still having access to stack traces of
-your errors.
+traces for custom errors extending the native ones (unless you are using a
+browser that has already implemented error sub-classing). The `GenericError`
+takes care of this for us with a little JavaScript magic, and also allows you
+to create custom error classes by extending the `GenericError` class while still
+having access to stack traces of your errors.
 
-For now, we'll specify our data statically and take care of fetching the data
-from the server in a later point in this tutorial. Replace the contents of the
-`load()` method with the following code:
+But let's refocus on the `load()` method in our controller. For now, we'll
+specify our data statically and take care of fetching the data from the server in
+a later point in this tutorial. Replace the contents of the `load()` method with
+the following code:
 
 ```javascript
 return {
@@ -162,7 +116,7 @@ As you may have noticed, we used JSON-compatible code in case of `posts` - this
 will come in handy later when we'll introduce fetching the data from the
 server and move the structure to an external JSON file.
 
-Let's return to our view in the `app/page/home/view.jsx` file. Replace the
+Let's return to our view in the `app/page/home/HomeView.jsx` file. Replace the
 `render()` method with the following code snippet:
 
 ```javascript
@@ -238,7 +192,7 @@ We have replaced the old sequence of
 value of our new `_renderPosts()` method.
 
 The `_renderPosts()` method traverses the array of posts available as
-`this.props.posts` (`this.props` reffers to the page controller's state in
+`this.props.posts` (`this.props` refers to the page controller's state in
 page views) and creates a new array containing the rendered posts. Notice
 that we are using `props` instead of `state` in our view because we are
 referencing external data, not the internal state of our view component.
@@ -267,14 +221,14 @@ Now the view looks better, but it's still not perfect, because the view still
 feels bulky. To fix that, we start by moving the post rendering to a new
 component.
 
-Create the `app/component/post` directory and the `app/component/post/view.jsx`
+Create the `app/component/post` directory and the `app/component/post/View.jsx`
 and `app/component/post/view.less` files.
 
-Put the following code into the `view.jsx` file:
+Put the following code into the `View.jsx` file:
 
 ```javascript
-import {React} from 'app/vendor';
-import AbstractComponent from 'imajs/client/core/abstract/component';
+import React from 'react';
+import AbstractComponent from 'ima/page/AbstractComponent';
 
 export default class View extends AbstractComponent {
   render() {
@@ -298,7 +252,7 @@ method using the `this.props` object, which contains a hash object of
 properties passed to the React component by whatever code is using it.
 
 To use our new component, we need to update the `_renderPosts()` method in the
-`app/page/home/view.jsx` file to the following code:
+`app/page/home/HomeView.jsx` file to the following code:
 
 ```javascript
 return this.props.posts.map((post, index) => {
@@ -316,8 +270,8 @@ import Post from 'app/component/post/view';
 ```
 
 To finish the creation of the post component, we need to move the related
-styles from `app/page/home/view.less` to `app/component/post/view.less`. Move
-the following code to the `view.less` file:
+styles from `app/page/home/homeView.less` to `app/component/post/view.less`.
+Move the following code to the `view.less` file:
 
 ```less
 .post-author {
@@ -330,12 +284,12 @@ the following code to the `view.less` file:
 
 We can further improve our page view structure by refactoring-out the
 "new post" form to a separate component. Create the `app/component/postingForm`
-directory and the `app/component/postingForm/view.jsx` file. Put the following
-code to the `app/component/postingForm/view.jsx` file:
+directory and the `app/component/postingForm/View.jsx` file. Put the following
+code into the `app/component/postingForm/View.jsx` file:
 
 ```javascript
-import {React} from 'app/vendor';
-import AbstractComponent from 'imajs/client/core/abstract/component';
+import React from 'react';
+import AbstractComponent from 'ima/page/AbstractComponent';
 
 export default class View extends AbstractComponent {
   render() {
@@ -405,7 +359,7 @@ return (
 To finish up, import the posting form component:
 
 ```javascript
-import PostingForm from 'app/component/postingForm/view';
+import PostingForm from 'app/component/postingForm/View';
 ```
 
 Now that our view looks much better, we can look into fetching the guestbook
@@ -418,15 +372,15 @@ views](#notes-on-communication-between-controllers-and-views).
 
 There are three ways the controlles and views communicate:
 
-- by passing state from the controller to the view &mdash; this is the most
+- by passing state from the controller to the view &ndash; this is the most
   common way of passing information
-- by emiting DOM events from the view and listening for them in the controller
-  or parent components (using the `Core.Interface.EventBus`) &mdash; this is
+- by emitting DOM events from the view and listening for them in the controller
+  or parent components (using the `ima/event/EventBus`) &ndash; this is
   the most common way of notifying the controller or a parent UI component of
-  user's actions in the view
-- by emiting "global" events in the controller and / or view and listening for
-  them in the controller and / or view (using the `Core.Interface.Dispatcher`)
-  &mdash; this is used only in very specific situations, like when the UI
+  the user's actions in the view
+- by emitting "global" events in the controller and / or view and listening for
+  them in the controller and / or view (using the `ima/event/Dispatcher`)
+  &ndash; this is used only in very specific situations, like when the UI
   needs to be notified about an external event captured by the controller and
   updating the state is not practical.
 
@@ -440,14 +394,13 @@ to the page view component, and renders the page to send it to the client.
 The situation is a little more complicated at the client-side however. When the
 page is being "re-animated" after being rendered at the server-side, the IMA.js
 uses the controller's `load()` method and the returned object in the same way,
-though the promises are usually resolved immediately thanks to the data in the
+though the promises are usually resolved immediately using the data in the
 cache sent to the client along with the rendered page.
 
 When the user navigates between pages, however, the IMA.js does not wait for
 all promises to resolve before rendering the new view. The IMA.js registers
 callbacks on all returned promises, and whenever one of the promises resolves,
-the IMA.js pushes the currently resolved fragment of the initial page state to
-the view.
+IMA.js pushes the currently resolved fragment of the page state to the view.
 
 On one hand, this allows you to display content as it loads (providing it is
 decoupled) while displaying loading indicators where the content is not
@@ -457,7 +410,7 @@ loading indicators where the data is not available yet.
 
 ### Emiting events using the EventBus
 
-The `Core.Interface.EventBus` API allows your UI components to emit custom DOM
+The `ima/event/EventBus` API allows your UI components to emit custom DOM
 events that naturally propagate through the DOM tree representing the tree of
 your UI components.
 
@@ -480,15 +433,15 @@ The first argument passed into the controller's event listener method will be
 the event data, not the event object itself, as manipulating the event object
 once it reaches the controller is pointless.
 
-### Emiting events using the Dispatcher
+### Emitting events using the Dispatcher
 
-The obvious limitation of the `Core.Interface.EventBus` API is that it only
-allows to create events that propagate up the tree of the UI components. The
-common way to propagate event in other directions, or to other parts of the UI,
-or from the controller to the UI is using the `Core.Interface.Dispatcher` API.
+The obvious limitation of the `ima/event/EventBus` API is that it only allows
+to create events that propagate up the tree of the UI components. The common
+way to propagate event in other directions, or to other parts of the UI, or
+from the controller to the UI is using the `app/event/Dispatcher` API.
 
 The Dispatcher allows any UI component and controller to register and
-unregister event listeners for arbitrarily named events and fire these events
+deregister event listeners for arbitrarily named events and fire these events
 with arbitrary data.
 
 The events propagate directly to the registered event listeners with no way to
