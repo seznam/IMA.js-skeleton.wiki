@@ -8,11 +8,11 @@ Let's start by adding validation to the posting form.
 ## Form validation
 
 Start by adding a constructor to our posting form component
-(`app/component/postingForm/view.jsx`):
+(`app/component/postingForm/View.jsx`):
 
 ```javascript
-constructor(props) {
-  super(props);
+constructor(props, context) {
+  super(props, context);
 
   this.state = {
     authorValid: true,
@@ -30,7 +30,10 @@ according to their validity:
 ```xml
 <input
     id='postForm-name'
-    className={'form-control' + (this.state.authorValid ? '' : ' invalid')}
+    className={this.cssClasses({
+      'form-control': true,
+      'invalid': !this.state.authorValid
+    })}
     type='text'
     name='name'
     onChange={this._validateAuthor.bind(this)}
@@ -39,22 +42,24 @@ according to their validity:
 ...
 <textarea
     id='postForm-content'
-    className={'form-control' + (this.state.contentValid ? '' : ' invalid')}
+    className={this.cssClasses({
+      'form-control': true,
+      'invalid': !this.state.contentValid
+    })}
     name='post'
     onChange={this._validateContent.bind(this)}
     ref='content'
-    placeholder='What would you like to tell us?'>
-</textarea>
+    placeholder='What would you like to tell us?'/>
 ```
 
 The expression in the `className` attribute will set the CSS class `invalid` on
 the form element depending on the current state of the `authorValid` or
 `contentValid` flag, while any changes made by the user will trigger the
-validation methods we'll add to the PostingForm component class:
+validation methods we'll add to the component class:
 
 ```javascript
 _validateAuthor() {
-  var isValid = !!this.findDOMNode(this.refs.author).value;
+  var isValid = !!this.refs.author.value;
   if (this.state.authorValid !== isValid) {
     this.setState({
       authorValid: isValid
@@ -65,7 +70,7 @@ _validateAuthor() {
 }
 
 _validateContent() {
-  var isValid = !!this.findDOMNode(this.refs.content).value;
+  var isValid = !!this.refs.content.value;
   if (this.state.contentValid !== isValid) {
     this.setState({
       contentValid: isValid
@@ -105,9 +110,9 @@ if (!authorValid || !contentValid) {
   return;
 }
 
-var authorInput = this.findDOMNode(this.refs.author);
-var contentInput = this.findDOMNode(this.refs.content);
-this.utils.$EventBus.fire(this.findDOMNode(), 'postSubmitted', {
+var authorInput = this.refs.author;
+var contentInput = this.refs.content;
+this.fire('postSubmitted', {
   author: authorInput.value,
   content: contentInput.value
 });
@@ -122,11 +127,11 @@ experience a little bit better.
 ## Optimistic posting
 
 To better illustrate the issue we're addressing, open the Http mock class
-(`app/mock/http.js`) and set the `POST_DELAY` to `4500`. This will introduce a
-4.5 second wait before the submitted post is created in the guest book. The
-delay simulates a client connecting through a narrow bandwidth or using a
-mobile connection with a bad signal. Try adding a new post now and you'll see
-how infuriating this can be.
+(`app/mock/MockHttpAgent.js`) and set the `POST_DELAY` to `4500`. This will
+introduce a 4.5 second wait before the submitted post is created in the guest
+book. The delay simulates a client connecting through a narrow bandwidth or
+using a mobile connection with a bad signal. Try adding a new post now and
+you'll see how infuriating this can be.
 
 We can improve the overall UX using a mechanism called optimistic posting. This
 means that we will display the user's post before the server confirms that it
@@ -134,7 +139,7 @@ has been saved. To further improve the UX, we will mark the post as pending in
 the UI, so that the user will be aware that the post has not been saved yet.
 
 We'll start by adding an extra field to our post entity
-(`app/model/post/entity.js`) by adding the following line to the constructor:
+(`app/model/post/Entity.js`) by adding the following line to the constructor:
 
 ```javascript
 this.isSaved = data.isSaved;
@@ -144,7 +149,7 @@ We will use the `isSaved` flag to determine whether the post has been saved at
 the server or not.
 
 Next we need to update the `getEntityList()` method in the post resource class
-(`app/model/post/resource.js`):
+(`app/model/post/Resource.js`):
 
 ```javascript
 return this._http
@@ -159,8 +164,9 @@ return this._http
 This modification sets the `isSaved` flag on posts retrieved from the server,
 marking them as saved.
 
-Next we need to update our home page controller (`app/page/home/controller.js`)
-by modifying the body of the `load()` method to the following snippet:
+Next we need to update our home page controller
+(`app/page/home/HomeController.js`) by modifying the body of the `load()`
+method to the following snippet:
 
 ```javascript
 return {
@@ -194,7 +200,7 @@ page controller to the following:
 
 Now we need to display both the pending posts and saved posts. To do that,
 we need to "patch" our controller's state to in the `onPostSubmitted()` event
-listener after submitting the new post to udpate our UI:
+listener after submitting the new post to update our UI:
 
 ```javascript
 var pendingPost = this._postFactory.createEntity(Object.assign({
@@ -249,8 +255,8 @@ pending post from the `pendingPosts` array (since it is saved at the server
 now, it is among the posts fetched from the server) and update the state.
 
 Now that our state contains both the pending and saved posts, we can move to
-the view. Open the controller's view (`app/page/home/view.jsx`) and update the
-`_renderPosts()` method:
+the view. Open the controller's view (`app/page/home/HomeView.jsx`) and update
+the `_renderPosts()` method:
 
 ```javascript
 var allPosts = this.props.pendingPosts.concat(this.props.posts);
@@ -271,12 +277,17 @@ array and then render it using our `Post` component. Notice that we added the
 `isSaved` attribute - we'll use that in a moment.
 
 So let's turn our attention to the post component
-(`app/component/post/view.jsx`). Update the `render()` method to the following
+(`app/component/post/View.jsx`). Update the `render()` method to the following
 snippet:
 
 ```javascript
 return (
-  <div className={'post panel panel-default' + (this.props.isSaved ? '' : ' post-pending')}>
+  <div className={this.cssClasses({
+    'post': true,
+    'panel': true,
+    'panel-default': true,
+    'post-pending': !this.props.isSaved
+  })}>
     <div className='panel-body'>
       {this.props.content}
     </div>
@@ -308,7 +319,7 @@ React considers them to be the same post (remember how we use the post ID to
 identify the post in the DOM?).
 
 To fix that we introduce a new field to our home page controller
-(`app/page/home/controller.js`) in the constructor:
+(`app/page/home/HomeController.js`) in the constructor:
 
 ```javascript
 this._lastPendingPostId = 0;
