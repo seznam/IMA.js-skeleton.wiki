@@ -809,14 +809,15 @@ end of the file:
 
 This adds a soft transition of the post's background color. Or does it? The
 transition does not seem to work, because we change the ID (remeber the `key`
-attribute we set to `post.id` in `app/page/home/view.jsx`?) of the post in the
-DOM once we receive it from the server. Because of this the React considers it
-to be a different post and removes the old one while adding a new one to the
-DOM instead of modifying the original post DOM, so no transition takes place.
+attribute we set to `post.id` in `app/page/home/HomeView.jsx`?) of the post in
+the DOM once we receive it from the server. Because of this the React
+considers it to be a different post and removes the old one while adding a new
+one to the DOM instead of modifying the original post DOM, so no transition
+takes place.
 
 What we need is for the post to retain the ID we provided it with even after we
 receive the response from the server. Fortunately, we can fix this easily in
-our home page controller (`app/page/home/controller.js`).
+our home page controller (`app/page/home/HomeController.js`).
 
 Rename the `_lastPendingPostId` field declared in the constructor to
 `_lastLocalPostId` as it better suits our new use. After that, create the
@@ -917,22 +918,11 @@ snippet of code to the end of the `app/component/post/view.less` file:
   }
 }
 
-@-webkit-keyframes new-post {
-  from {
-    max-height: 0;
-    opacity: 0;
-  }
-
-  to {
-    max-height: 5em;
-    opacity: 1;
-  }
-}
 ```
 
 To put some final touches on the posts we'll add a progress indicator to the
 pending posts. Add the following snippet to the post component's view
-(`app/component/post/view.jsx`) at the end of the
+(`app/component/post/View.jsx`) at the end of the
 `<div className='post-author panel-footer'>` element's content:
 
 ```xml
@@ -970,35 +960,24 @@ from http://tobiasahlin.com/spinkit/ and subsequently modified):
 
     border-radius: 100%;
     display: inline-block;
-    -webkit-animation: bouncedelay 1.4s infinite ease-in-out;
     animation: bouncedelay 1.4s infinite ease-in-out;
-    -webkit-animation-fill-mode: both;
     animation-fill-mode: both;
   }
 
   .bounce1 {
-    -webkit-animation-delay: -0.32s;
     animation-delay: -0.32s;
   }
 
   .bounce2 {
-    -webkit-animation-delay: -0.16s;
     animation-delay: -0.16s;
-  }
-
-  @-webkit-keyframes bouncedelay {
-    0%, 80%, 100% { -webkit-transform: scale(0.0) }
-    40% { -webkit-transform: scale(1.0) }
   }
 
   @keyframes bouncedelay {
     0%, 80%, 100% { 
       transform: scale(0.0);
-      -webkit-transform: scale(0.0);
     }
     40% { 
       transform: scale(1.0);
-      -webkit-transform: scale(1.0);
     }
   }
 }
