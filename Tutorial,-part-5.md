@@ -23,7 +23,7 @@ internal event system, built on top of DOM events, used for communication like
 this.
 
 First update the `<form ...` markup in the view of our `postingForm` component
-(`app/component/postingForm/view.jsx`) by adding an `onSubmit` event listener:
+(`app/component/postingForm/View.jsx`) by adding an `onSubmit` event listener:
 
 ```xml
 <form action='' method='post' onSubmit={this._onSubmit.bind(this)}>
@@ -45,18 +45,17 @@ Next we need references to our form inputs:
     className='form-control'
     name='post'
     ref='content'
-    placeholder='What would you like to tell us?'>
-</textarea>
+    placeholder='What would you like to tell us?'/>
 ```
 
 Now create the `_onSubmit()` method in the component:
 
 ```javascript
 _onSubmit(event) {
-  var authorInput = this.findDOMNode(this.refs.author);
-  var contentInput = this.findDOMNode(this.refs.content);
+  var authorInput = this.refs.author;
+  var contentInput = this.refs.content;
   
-  this.utils.$EventBus.fire(this.findDOMNode(), 'postSubmitted', {
+  this.fire('postSubmitted', {
     author: authorInput.value,
     content: contentInput.value
   });
@@ -68,30 +67,21 @@ _onSubmit(event) {
 }
 ```
 
-We get the reference to the event bus and fire the `postSubmitted` event with
-the form data as the event data, clear the form, and finally we prevent the
-browser from submitting the form to the server.
+We fire the `postSubmitted` event using the event bus with the form data as
+the event data, clear the form, and finally we prevent the browser from
+submitting the form to the server.
 
-The `this.findDOMNode()` method is a short-hand for calling the
-`ReactDOM.findDOMNode()` method. The `this.utils` property is set to the view
-utils - various objects, data and services that are useful for rendering the
-UI. The value returned by `this.utils` is configurable in the
+The `this.refs.*` allows us to access DOM nodes we put references on. The
+`fire()` method is a short-hand for `this.utils.$EventBus.fire(this, ...)`
+call, which fires the custom DOM event using the event bus. The `this.utils`
+property is set to the view utils - various objects, data and services that
+are useful for rendering the UI - and is obtained from the React context.
+The value returned by `this.utils` is configurable in the
 `app/config/bind.js` configuration file and is represented by the constant
 `$Utils`.
 
-Unfortunately, the view utils cannot be easily propagated through the tree of
-your UI components before they are rendered, so it needs to be done manually.
-Open the `app/page/home/view.jsx` view file and update the `PostingForm` line:
-
-```xml
-<PostingForm $Utils={this.utils}/>
-```
-
-This will bind the view utils we receive to our page view to the posting form's
-properties (the `this.utils` is actually a short-hand for `this.props.$Utils`).
-
 Now we need a way to capture the event in our home page controller, so open up
-the home controller (the `app/page/home/controller.js` file) and add the
+the home controller (the `app/page/home/HomeController.js` file) and add the
 following method:
 
 ```javascript
@@ -105,13 +95,13 @@ occurs. For details on how this mechanism works, please reffer to the
 **Emiting events using the EventBus** section of the third chapter of this
 tutorial.
 
-Notice that our `onPostSubmitted` event listener is a public method. This is
+Notice that our `onPostSubmitted()` event listener is a public method. This is
 because it represents the (event) interface for the view components.
 
-Before we will fill our `onPostSubmitted` event listener with content however,
+Before we will fill our `onPostSubmitted()` event listener with content however,
 we need to update our post model classes first.
 
-Open the post factory class (`app/model/post/factory.js`) and add the
+Open the post factory class (`app/model/post/Factory.js`) and add the
 following method for creating a single post:
 
 ```javascript
@@ -128,7 +118,7 @@ return entities.map(entityData => this.createEntity(entityData));
 ```
 
 Now add the following method for creating new posts to the post resource
-(`app/model/post/resource.js`):
+(`app/model/post/Resource.js`):
 
 ```javascript
 createPost(postData) {
@@ -138,14 +128,14 @@ createPost(postData) {
 }
 ```
 
-This method accepts a plain object containg the new post data and submits them
-to the server using an HTTP POST request. The `_http.post()` method sends the
-HTTP POST request and returns a promise that resolves to the server's response
-with the response body parsed as JSON. We then use the server response to
-create a post entity.
+This method accepts a plain object containing the new post data and submits
+them to the server using an HTTP POST request. The `_http.post()` method sends
+the HTTP POST request and returns a promise that resolves to the server's
+response with the response body parsed as JSON. We then use the server's
+response to create a post entity representing the saved post.
 
 Next we need to create a method for creating posts in our post service
-(`app/model/post/service.js`):
+(`app/model/post/Service.js`):
 
 ```javascript
 createPost(postData) {
@@ -160,7 +150,7 @@ post resource to create the post. The method returns a promise that resolves to
 the post entity representing the created post.
 
 With that in place, we can now fill in the contents of the `onPostSubmitted()`
-event listener in the home page controller (`app/page/home/controller.js`):
+event listener in the home page controller (`app/page/home/HomeController.js`):
 
 ```javascript
 this._postService.createPost(eventData)
@@ -171,10 +161,9 @@ this._postService.createPost(eventData)
 This snippet calls the `createPost()` method with our event data, waits for the
 post to be created, then requests the current list of posts from the post
 service and updates the `posts` field in the view's state using the
-`setState()` method. The `setState()` method is the preferred way of
-updating the state as it sets only the fields of the state that are present in
-the provided state object without modifying the rest, and notifies the view
-about the new state so that the view is re-rendered.
+`setState()` method. The `setState()` method updated only the fields of the
+state that are present in the provided state object without modifying the rest,
+and notifies the view about the new state so that the view is re-rendered.
 
 Now that everything is wired up, we can start submitting new posts, right?
 Well, not so fast. Remember, we do not have an actual REST API backend, so the
@@ -188,10 +177,10 @@ locally and creating responses on spot without any actual communication with
 the server. This approach is useful for both tests and our simple tutorial.
 
 To create our HTTP mock create the `app/mock` directory and the
-`app/mock/http.js` file with the following content:
+`app/mock/MockHttpAgent.js` file with the following content:
 
 ```javascript
-import HttpAgent from 'imajs/client/core/http/agent';
+import HttpAgent from 'ima/http/HttpAgentImpl';
 
 const GET_DELAY = 70; // milliseconds
 
@@ -204,9 +193,9 @@ export default class MockHttpAgent extends HttpAgent {
     this._posts = null;
   }
 
-  get(url, data) {
+  get(url, data, options = {}) {
     if (!this._posts) {
-      return super.get(url, data).then((response) => {
+      return super.get(url, data, options).then((response) => {
         this._posts = response.body;
 
         return {
@@ -224,7 +213,7 @@ export default class MockHttpAgent extends HttpAgent {
     });
   }
 
-  post(url, data) {
+  post(url, data, options = {}) {
     if (!this._posts) {
       return this
         .get(url, {})
@@ -249,7 +238,7 @@ export default class MockHttpAgent extends HttpAgent {
 ```
 
 Let's take this class apart and take a look at what it does. We extend the
-`Core.Http.Agent` class which is the HTTP agent utility provided by IMA.js,
+`ima/http/HttpAgent` class which is the HTTP agent utility provided by IMA.js,
 so we need to obtain its dependencies in our constructor
 (`proxy, cache, cookie, config`) and pass it to the super-constructor.
 
@@ -276,31 +265,23 @@ that new posts won't modify previously returned post arrays and later
 modifications of data passed to or received from our mock server won't modify
 the internal state or data returned by other calls to our methods.
 
-With our mock implemented, next we need to add our mock to our application
-build, so open the `app/build.js` and add the following line after the
-`'./app/model/**/*.js',` line:
-
-```javascript
-'./app/mock/**/*.js',
-```
-
 To plug our HTTP mock into our application, we need to update the
 `app/config/bind.js` a little more. First import the mock:
 
 ```javascript
-import MockHttp from 'app/mock/http';
+import MockHttpAgent from 'app/mock/MockHttpAgent';
 ```
 
 Next add the following line at the beginning of the exported `init` callback:
 
 ```javascript
-oc.inject(MockHttp, ['$HttpProxy', '$Cache', '$CookieStorage', config.$Http]);
+oc.inject(MockHttpAgent, ['$SuperAgentProxy', '$Cache', '$CookieStorage', config.$Http]);
 ```
 
 And update the dependencies of the `PostResource`:
 
 ```javascript
-[MockHttp, PostFactory]
+[MockHttpAgent, PostFactory]
 ```
 
 Go ahead and check the result in the browser, you will now be able to write new
