@@ -350,10 +350,10 @@ In our case we'll use polling of our REST API. You may want to use a
 [Server-sent events](http://www.w3.org/TR/eventsource/) in a real-world
 application to enable real-time updates. Using either of these technologies
 would require us to write an actual backend for our application, which is
-beyound to scope of this tutorial.
+beyond to scope of this tutorial.
 
 So, to start, add a new field in the home page controller's
-(`app/page/home/controller.js`) constructor:
+(`app/page/home/HomeController.js`) constructor:
 
 ```javascript
 this._refreshTimeoutId = null;
@@ -408,7 +408,7 @@ are now being refreshed every 2 seconds. But since we **do** want to see
 something happening, let's build a random post generator real quick.
 
 To build our random post generator we'll create several new files. Start by
-creating the `app/mock/textGenerator.js` file with the following content:
+creating the `app/mock/TextGenerator.js` file with the following content:
 
 ```javascript
 const WORDS = [
@@ -488,7 +488,7 @@ This is a very simple [lorem ipsum](http://en.wikipedia.org/wiki/Lorem_ipsum)
 generator - generator of random text that is used as a filler that behaves like
 an ordinary text, for example when a webpage layout is being tested.
 
-Next we need a name generator, so create the `app/mock/nameGenerator.js` file
+Next we need a name generator, so create the `app/mock/NameGenerator.js` file
 with the following content:
 
 ```javascript
@@ -517,7 +517,7 @@ export default class NameGenerator {
 
 This script generates random names using short chains of letters the
 script combines together. To combine it all up and create the post
-generator, create the `app/mock/postGenerator.js` file with the
+generator, create the `app/mock/PostGenerator.js` file with the
 following content:
 
 ```javascript
@@ -542,7 +542,7 @@ the data we obtain from our posting form.
 
 Now we just need to integrate the post generator with our mock Http to simulate
 other users writing new posts to our guestbook. Open our Http mock
-(`app/mock/http.js`) and add the following constants after the `POST_DELAY`
+(`app/mock/MockHttpAgent.js`) and add the following constants after the `POST_DELAY`
 constant:
 
 ```javascript
@@ -593,14 +593,14 @@ _random(min, max) {
 }
 ```
 
-With our application logic ready, we need to wire everything to genether. Open
+With our application logic ready, we need to wire everything to together. Open
 the `app/config/bind.js` file and add the following code to the beginning of
 the file:
 
 ```javascript
-import TextGenerator from 'app/mock/textGenerator';
-import NameGenerator from 'app/mock/nameGenerator';
-import PostGenerator from 'app/mock/postGenerator';
+import TextGenerator from 'app/mock/TextGenerator';
+import NameGenerator from 'app/mock/NameGenerator';
+import PostGenerator from 'app/mock/PostGenerator';
 ```
 
 Now provide the dependencies of the `PostGenerator` by adding the following
@@ -611,10 +611,11 @@ oc.inject(TextGenerator, []);
 oc.inject(NameGenerator, []);
 oc.inject(PostGenerator, [TextGenerator, NameGenerator]);
 ```
-And to finish up, update the dependencies of our `MockHttp` to the following:
+And to finish up, update the dependencies of our `MockHttpAgent` to the
+following:
 
 ```javascript
-['$HttpProxy', '$Cache', '$CookieStorage', config.$Http, '$Window', PostGenerator]
+['$SuperAgentProxy', '$Cache', '$CookieStorage', config.$Http, '$Window', PostGenerator]
 ```
 
 Refresh your browser and we'll see a new post being added every few seconds
