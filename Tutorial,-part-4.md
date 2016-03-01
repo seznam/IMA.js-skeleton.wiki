@@ -46,7 +46,7 @@ for debugging) and allows us to add various computed properties without having
 to modify our API backend.
 
 Let's create the `app/model` and `app/model/post` directories and then a new
-file `app/model/post/entity.js` with the following content:
+file `app/model/post/Entity.js` with the following content:
 
 ```javascript
 export default class Entity {
@@ -69,10 +69,10 @@ So, with our entity class ready, let's take a look at the factory class. The
 factory class will be used to create new entities from data objects and arrays
 of data objects - but in our case, the latter will suffice for now.
 
-Create a new `app/model/post/factory.js` file with the following content:
+Create a new `app/model/post/Factory.js` file with the following content:
 
 ```javascript
-import Entity from 'app/model/post/entity';
+import Entity from './Entity';
 
 export default class Factory {
   createList(entities) {
@@ -89,7 +89,7 @@ We have our entity and factory, now we need a resource class. The resource
 class represents our single point of access to a single REST API resource
 (or entity collection, if you will). The sole purpose of a resource class is to
 provide a relatively low-level API for accessing the REST API resource. Create
-a new `app/model/post/resource.js` file with the following contents:
+a new `app/model/post/Resource.js` file with the following contents:
 
 ```javascript
 export default class Resource {
@@ -118,8 +118,8 @@ object of a GET HTTP request sent to the specified URL, with the provided query
 parameters (the second parameter currently set to an empty object). The method
 also automatically parses the JSON in our response body.
 
-We then post-process the parsed response data using the Promise `then` callback
-which uses our factory to create an array of post entities.
+We then post-process the parsed response data using the Promise's `then`
+callback which uses our factory to create an array of post entities.
 
 You may have noticed that we have the `http` and `factory` parameters in our
 constructor. This is how we provide the resource with the HTTP service provided
@@ -137,7 +137,7 @@ would fetch the necessary pages from the REST API, construct the result and
 resolve to the constructed sequence of post entities.
 
 In our case, however, the service will be very plain. Create a new
-`app/model/post/service.js` file with the following content:
+`app/model/post/Service.js` file with the following content:
 
 ```javascript
 export default class Service {
@@ -158,28 +158,19 @@ on many things. If you can expect mostly uniform data from your REST API with
 little modifications required, you may want to use a reflection-powered
 solution that requires you to only specify a single configuration item (API
 root URL) and to create entity classes. The solution shown here is more robust
-and flexibile, allowing you to make slight adjustments to suit every resource
+and flexible, allowing you to make slight adjustments to suit every resource
 you are working with as required.
 
 So how do we actually start using our post service? First we need to wire
-everything up. Open the `app/build.js` file and add the following line below
-`'./app/base/*.js',`:
-
-```javascript
-'./app/model/**/*.js',
-```
-
-This will ensure that our post model classes will be included into the built
-application in the correct order. We only need to do this once, the pattern
-will match any future models too.
+everything up.
 
 Open now the `app/config/bind.js` file and add the following imports to the
 beginning of the file:
 
 ```javascript
-import PostFactory from 'app/model/post/factory';
-import PostResource from 'app/model/post/resource';
-import PostService from 'app/model/post/service';
+import PostFactory from 'app/model/post/Factory';
+import PostResource from 'app/model/post/Resource';
+import PostService from 'app/model/post/Service';
 ```
 
 Now add the following declaration at the first line of the exported `init`
@@ -234,8 +225,8 @@ oc.inject(HomeController, [PostService]);
 
 This will push an instance of our post service as the first argument to the
 constructor of our home page controller. To make a use of it, open the
-controller file (`app/page/home/controller.js`) and modify the constructor to
-look like this:
+controller file (`app/page/home/HomeController.js`) and modify the constructor
+to look like this:
 
 ```javascript
 constructor(postService) {
