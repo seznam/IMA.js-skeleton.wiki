@@ -245,8 +245,9 @@ return {
 };
 ```
 
-Finally, we can make use of our new post entites in the home controller's view.
-Let's modify the `_renderPosts()` method to look like this:
+Finally, we can make use of our new post entities in the home controller's view
+(`app/page/home/HomeView.jsx`). Let's modify the `_renderPosts()` method to look
+like this:
 
 ```javascript
 return this.props.posts.map((post) => {
