@@ -262,8 +262,8 @@ contents with the following code:
 
 Go ahead and check the result in the browser. It sure does look a little
 better (you may have to reload the page, or event restart the dev server
-by hitting Ctrl+C and then re-running the `npm run-script dev` command if
-your browser cannot access the newly installed bower resources).
+by hitting Ctrl+C and then re-running the `npm run dev` command if your
+browser cannot access the newly installed bower resources).
 
 ## Rendering the whole document
 
