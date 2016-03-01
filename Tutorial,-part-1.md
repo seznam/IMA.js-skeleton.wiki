@@ -61,7 +61,7 @@ With our dependencies installed, we can now install a "hello world" demo web
 application that will provide us with the basic directory structure:
 
 ```
-npm run-script app:hello
+npm run app:hello
 ```
 
 To finish our setup, we will start a development server that will allow us to
@@ -76,7 +76,7 @@ karma test runner, by editing the `karma.conf.js` configuration file.
 But enough talk, let's start the developlment server:
 
 ```
-npm run-script dev
+npm run dev
 ```
 
 You can view the basic "hello world" application be opening
@@ -89,8 +89,8 @@ result in the browser without having to restart to dev server.
 If you'll happen to not see the changes you've made through this tutorial in
 your browser, check whether the dev server did not crash or freeze (or didn't
 pick up some new files). Should that happen, you can kill the server by
-pressing `Ctrl+C` and restart it by running `npm run-script dev`. If you see
-an error after you restarted the dev server, check your source code. The error
+pressing `Ctrl+C` and restart it by running `npm run dev`. If you see an
+error after you restarted the dev server, check your source code. The error
 should hint you what to look for and where to find the source of the trouble.
 
 Finally, you may encounter the `ENOSPC` error when working with a large project
