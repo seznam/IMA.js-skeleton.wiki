@@ -149,8 +149,7 @@ render() {
                   id='postForm-content'
                   className='form-control'
                   name='post'
-                  placeholder='What would you like to tell us?'>
-              </textarea>
+                  placeholder='What would you like to tell us?'/>
             </div>
 
             <button type='submit' className='btn btn-primary'>
@@ -318,8 +317,7 @@ export default class PostingForm extends AbstractComponent {
                   id='postForm-content'
                   className='form-control'
                   name='post'
-                  placeholder='What would you like to tell us?'>
-              </textarea>
+                  placeholder='What would you like to tell us?'/>
             </div>
 
             <button type='submit' className='btn btn-primary'>
