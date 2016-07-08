@@ -46,10 +46,10 @@ for debugging) and allows us to add various computed properties without having
 to modify our API backend.
 
 Let's create the `app/model` and `app/model/post` directories and then a new
-file `app/model/post/Entity.js` with the following content:
+file `app/model/post/PostEntity.js` with the following content:
 
 ```javascript
-export default class Entity {
+export default class PostEntity {
   constructor(data) {
     this.id = data.id;
     
@@ -69,14 +69,14 @@ So, with our entity class ready, let's take a look at the factory class. The
 factory class will be used to create new entities from data objects and arrays
 of data objects - but in our case, the latter will suffice for now.
 
-Create a new `app/model/post/Factory.js` file with the following content:
+Create a new `app/model/post/PostFactory.js` file with the following content:
 
 ```javascript
-import Entity from './Entity';
+import PostEntity from './PostEntity';
 
-export default class Factory {
+export default class PostFactory {
   createList(entities) {
-    return entities.map(entityData => new Entity(entityData));
+    return entities.map(entityData => new PostEntity(entityData));
   }
 }
 
@@ -89,10 +89,10 @@ We have our entity and factory, now we need a resource class. The resource
 class represents our single point of access to a single REST API resource
 (or entity collection, if you will). The sole purpose of a resource class is to
 provide a relatively low-level API for accessing the REST API resource. Create
-a new `app/model/post/Resource.js` file with the following contents:
+a new `app/model/post/PostResource.js` file with the following contents:
 
 ```javascript
-export default class Resource {
+export default class PostResource {
   constructor(http, factory) {
     this._http = http;
 
@@ -122,7 +122,7 @@ We then post-process the parsed response data using the Promise's `then`
 callback which uses our factory to create an array of post entities.
 
 You may have noticed that we have the `http` and `factory` parameters in our
-constructor. This is how we provide the resource with the HTTP service provided
+constructor. This is how we provide the resource with the HTTP agent provided
 by IMA.js, and our post entity factory. We'll take a look at how to do this
 properly in a moment.
 
@@ -137,10 +137,10 @@ would fetch the necessary pages from the REST API, construct the result and
 resolve to the constructed sequence of post entities.
 
 In our case, however, the service will be very plain. Create a new
-`app/model/post/Service.js` file with the following content:
+`app/model/post/PostService.js` file with the following content:
 
 ```javascript
-export default class Service {
+export default class PostService {
   constructor(resource) {
     this._resource = resource;
   }
@@ -156,7 +156,7 @@ Now that we have our entity, factory, resource and service, you may be thinking
 that this is a little too much code for something so simple. Well, that depends
 on many things. If you can expect mostly uniform data from your REST API with
 little modifications required, you may want to use a reflection-powered
-solution that requires you to only specify a single configuration item (API
+solution that requires you only to specify a single configuration item (API
 root URL) and to create entity classes. The solution shown here is more robust
 and flexible, allowing you to make slight adjustments to suit every resource
 you are working with as required.
@@ -168,9 +168,9 @@ Open now the `app/config/bind.js` file and add the following imports to the
 beginning of the file:
 
 ```javascript
-import PostFactory from 'app/model/post/Factory';
-import PostResource from 'app/model/post/Resource';
-import PostService from 'app/model/post/Service';
+import PostFactory from 'app/model/post/PostFactory';
+import PostResource from 'app/model/post/PostResource';
+import PostService from 'app/model/post/PostService';
 ```
 
 Now add the following declaration at the first line of the exported `init`
@@ -210,10 +210,12 @@ instances as needed. You can find out more about its API by studying the
 documentation or the source code.
 
 Let's take another look at the `$Http` alias among the dependencies of our post
-resource - as already mentioned, this is an instance of the HTTP utility
-provided by the IMA.js. All utilities and services provided by IMA.js and bound
+resource - as already mentioned, this is an instance of the HTTP agent (client)
+provided by the IMA.js. All utilities and services provided by IMA.js are bound
 to the object container via aliases and have their aliases prefixed with `$` to
-prevent accidental name collisions.
+prevent accidental name collisions, but most can be used without having to use
+aliases as dependency identifiers by specifying the classes and interfaces
+themselves as dependencies.
 
 Next we modify the configuration of the `HomeController` alias by adding the
 `PostService` dependency to the dependency list. The resulting code line looks
