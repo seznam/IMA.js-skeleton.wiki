@@ -223,7 +223,7 @@ export default class MockHttpAgent extends HttpAgent {
 
     return new Promise((resolve) => {
       setTimeout(() => {
-        var clone = Object.assign({}, data);
+        let clone = Object.assign({}, data);
 
         clone.id = this._posts[0].id + 1;
         this._posts.unshift(clone);
