@@ -24,7 +24,7 @@ Knowledge of an SPA framework such as [Angular](https://angularjs.org/) or
 We also assume that you have [Node.js](https://nodejs.org/) with NPM (the
 current version is recommended) and a Git client installed on your computer.
 
-This tutorial has been written for IMA.js version 0.12.0. If there is a newer
+This tutorial has been written for IMA.js version 0.13.0. If there is a newer
 version available, some things may be slightly different, but we'll do our best
 to update this tutorial ASAP.
 
@@ -73,7 +73,7 @@ You may want to switch to using a different browser(s) to run the tests, if you
 require a feature unsupported by PhantomJS and you are familiar enough with the
 karma test runner, by editing the `karma.conf.js` configuration file.
 
-But enough talk, let's start the developlment server:
+But enough talk, let's start the development server:
 
 ```
 npm run dev
@@ -82,7 +82,7 @@ npm run dev
 You can view the basic "hello world" application be opening
 [`http://localhost:3001/`](http://localhost:3001/) in your browser.
 
-The dev server will keep runing in the background, watching for any changes to
+The dev server will keep running in the background, watching for any changes to
 the project files we will do, and reload the app, allowing us the see the
 result in the browser without having to restart to dev server.
 
@@ -150,11 +150,6 @@ Let's take a closer look at the contents of the `app` directory:
   UI.
 - `config` - configuration files. You don't need to worry about those right
   now, but feel free to study them.
-- `locale` - localization files, providing localized phrases used in our
-  application. This directory contains sub-directories for specific languages,
-  each named after the
-  [ISO 639-1](http://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
-  two-character language code for the given language
 - `page` - controllers, main views and page-specific Less CSS files for pages
   in our application. Usage of these is configured via routing.
   - `error` - page shown when the application encounters an error that prevents
@@ -163,11 +158,11 @@ Let's take a closer look at the contents of the `app` directory:
   - `notFound` - page shown when the user navigates to a page that is not
     defined in our application.
 
-The `config` and `locale` directories are required by the IMA.js (unless you
-configure IMA.js to grab the files in these directories from a different
-location). The remaining directories can be renamed or moved and you are free
-to organize your files in any way you like (but you will have to update the
-configuration accordingly).
+The `config` directory is required by the IMA.js (unless you configure IMA.js
+to grab the files in these directories from a different location). The
+remaining directories can be renamed or moved and you are free to organize your
+files in any way you like (but you may have to update the configuration
+accordingly in some cases).
 
 So now that you know your way around the directory structure, let's do some
 coding in the [part 2 of this tutorial](Tutorial,-part-2).
