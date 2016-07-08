@@ -8,7 +8,7 @@ Let's start by adding validation to the posting form.
 ## Form validation
 
 Start by adding a constructor to our posting form component
-(`app/component/postingForm/View.jsx`):
+(`app/component/postingForm/PostingForm.jsx`):
 
 ```javascript
 constructor(props, context) {
@@ -32,7 +32,7 @@ according to their validity:
     id='postForm-name'
     className={this.cssClasses({
       'form-control': true,
-      'invalid': !this.state.authorValid
+      'is-invalid': !this.state.authorValid
     })}
     type='text'
     name='name'
@@ -44,7 +44,7 @@ according to their validity:
     id='postForm-content'
     className={this.cssClasses({
       'form-control': true,
-      'invalid': !this.state.contentValid
+      'is-invalid': !this.state.contentValid
     })}
     name='post'
     onChange={this._validateContent.bind(this)}
@@ -52,8 +52,8 @@ according to their validity:
     placeholder='What would you like to tell us?'/>
 ```
 
-The expression in the `className` attribute will set the CSS class `invalid` on
-the form element depending on the current state of the `authorValid` or
+The expression in the `className` attribute will set the CSS class `is-invalid`
+on the form element depending on the current state of the `authorValid` or
 `contentValid` flag, while any changes made by the user will trigger the
 validation methods we'll add to the component class:
 
@@ -85,13 +85,13 @@ Notice that we return whether we consider the input field valid. The React will
 ignore the returned value, but we will utilize it soon.
 
 Next we'll add some styles so that we'll be able to see whether the form input
-is marked as invalid or not. Create the `app/component/postingForm/view.less` file
-and add the following styles:
+is marked as invalid or not. Create the
+`app/component/postingForm/postingForm.less` file and add the following styles:
 
 ```less
 .posting-form {
-  .invalid,
-  .invalid:focus {
+  .is-invalid,
+  .is-invalid:focus {
     box-shadow: 0 0 5px red;
   }
 }
@@ -126,11 +126,11 @@ experience a little bit better.
 
 ## Optimistic posting
 
-To better illustrate the issue we're addressing, open the Http mock class
-(`app/mock/MockHttpAgent.js`) and set the `POST_DELAY` to `4500`. This will
-introduce a 4.5 second wait before the submitted post is created in the guest
-book. The delay simulates a client connecting through a narrow bandwidth or
-using a mobile connection with a bad signal. Try adding a new post now and
+To better illustrate the issue we're addressing, open the HTTP agent mock
+class (`app/mock/MockHttpAgent.js`) and set the `POST_DELAY` to `4500`. This
+will introduce a 4.5 second wait before the submitted post is created in the
+guest book. The delay simulates a client connecting through a narrow bandwidth
+or using a mobile connection with a bad signal. Try adding a new post now and
 you'll see how infuriating this can be.
 
 We can improve the overall UX using a mechanism called optimistic posting. This
@@ -139,7 +139,8 @@ has been saved. To further improve the UX, we will mark the post as pending in
 the UI, so that the user will be aware that the post has not been saved yet.
 
 We'll start by adding an extra field to our post entity
-(`app/model/post/Entity.js`) by adding the following line to the constructor:
+(`app/model/post/PostEntity.js`) by adding the following line to the
+constructor:
 
 ```javascript
 this.isSaved = data.isSaved;
@@ -149,7 +150,7 @@ We will use the `isSaved` flag to determine whether the post has been saved at
 the server or not.
 
 Next we need to update the `getEntityList()` method in the post resource class
-(`app/model/post/Resource.js`):
+(`app/model/post/PostResource.js`):
 
 ```javascript
 return this._http
@@ -203,13 +204,13 @@ we need to "patch" our controller's state to in the `onPostSubmitted()` event
 listener after submitting the new post to update our UI:
 
 ```javascript
-var pendingPost = this._postFactory.createEntity(Object.assign({
+let pendingPost = this._postFactory.createEntity(Object.assign({
   id: null,
   isSaved: false
 }, eventData));
 
-var state = this.getState();
-var pendingPosts = state.pendingPosts.slice();
+let state = this.getState();
+let pendingPosts = state.pendingPosts.slice();
 pendingPosts.unshift(pendingPost);
 this.setState({
   pendingPosts
@@ -222,7 +223,7 @@ this._postService.createPost(eventData)
     pendingPost.id = savedPost.id;
 
     // update the UI
-    var state = this.getState();
+    let state = this.getState();
     this.setState({
       pendingPosts: state.pendingPosts
     });
@@ -230,7 +231,7 @@ this._postService.createPost(eventData)
     return this._postService.getPosts();
   })
   .then((posts) => {
-    var state = this.getState();
+    let state = this.getState();
 
     this.setState({
       posts: posts,
@@ -259,7 +260,7 @@ the view. Open the controller's view (`app/page/home/HomeView.jsx`) and update
 the `_renderPosts()` method:
 
 ```javascript
-var allPosts = this.props.pendingPosts.concat(this.props.posts);
+let allPosts = this.props.pendingPosts.concat(this.props.posts);
 
 return allPosts.map((post) => {
   return (
@@ -277,7 +278,7 @@ array and then render it using our `Post` component. Notice that we added the
 `isSaved` attribute - we'll use that in a moment.
 
 So let's turn our attention to the post component
-(`app/component/post/View.jsx`). Update the `render()` method to the following
+(`app/component/post/Post.jsx`). Update the `render()` method to the following
 snippet:
 
 ```javascript
@@ -301,7 +302,7 @@ return (
 Nothing really new here, we're just adding the `post-pending` CSS class on our
 post's root element if the post is not saved yet.
 
-Open the post's style file (`app/component/post/view.less`) and add the
+Open the post's style file (`app/component/post/post.less`) and add the
 following the content:
 
 ```less
@@ -326,10 +327,10 @@ this._lastPendingPostId = 0;
 ```
 
 ...and use it in the `onPostSubmitted()` method by replacing the
-`var pendingPost = ...` with the following:
+`let pendingPost = ...` with the following:
 
 ```javascript
-var pendingPost = this._postFactory.createEntity(Object.assign({
+let pendingPost = this._postFactory.createEntity(Object.assign({
   id: `pending-${++this._lastPendingPostId}`,
   isSaved: false
 }, eventData));
@@ -447,30 +448,30 @@ const WORDS = [
 export default class TextGenerator {
   generateSentence(minWords = 3, maxWords = 12, minSubSentences = 1,
       maxSubSentences = 4) {
-    var subSentencesCount = this._random(minSubSentences, maxSubSentences);
-    var subSentences = [];
+    let subSentencesCount = this._random(minSubSentences, maxSubSentences);
+    let subSentences = [];
 
-    for (var i = 0; i < subSentencesCount; i++) {
-      var wordCount = this._random(minWords, maxWords);
-      var words = [];
+    for (let i = 0; i < subSentencesCount; i++) {
+      let wordCount = this._random(minWords, maxWords);
+      let words = [];
 
-      for (var j = 0; j < wordCount; j++) {
+      for (let j = 0; j < wordCount; j++) {
         words.push(WORDS[this._random(0, WORDS.length - 1)]);
       }
 
       subSentences.push(words.join(' '));
     }
 
-    var rawSentence = subSentences.join(', ') + '.';
+    let rawSentence = subSentences.join(', ') + '.';
     return rawSentence.substring(0, 1).toUpperCase() +
         rawSentence.substring(1);
   }
 
   generateParagraph(minSentences = 1, maxSentences = 5) {
-    var sentenceCount = this._random(1, 5);
-    var sentences = [];
+    let sentenceCount = this._random(1, 5);
+    let sentences = [];
 
-    for (var i = 0; i < sentenceCount; i++) {
+    for (let i = 0; i < sentenceCount; i++) {
       sentences.push(this.generateSentence());
     }
 
@@ -498,10 +499,10 @@ const CHAINS = [
 
 export default class NameGenerator {
   generateName() {
-    var chainCount = this._random(2, 5);
-    var parts = [];
+    let chainCount = this._random(2, 5);
+    let parts = [];
 
-    for (var i = 0; i < chainCount; i++) {
+    for (let i = 0; i < chainCount; i++) {
       parts.push(CHAINS[this._random(0, CHAINS.length - 1)]);
     }
 
@@ -572,9 +573,9 @@ constructor(proxy, cache, cookie, config, window, postGenerator) {
 
 Here we use the window utility provided by IMA.js to determine whether the code
 is being executed at the client or the server side, as we want our posts to be
-generated only the client side.
+generated only at the client side.
 
-Now we need to actually implement our new post generator logic:
+Now we need to integrate our new post generator logic:
 
 ```javascript
 _generateRandomPost() {
@@ -635,7 +636,8 @@ even more obvious if we used real-time updates using WebSockets or Server-sent
 events.
 
 One way to handle this is not to fetch the posts after the user submits a new
-post, but this would reduce the UX, so this is not the way we want to go.
+post, but this would reduce the UX in our implementation, so this is not the
+way we want to go.
 
 Also, the fact that we display a post as saved before we reload the posts list
 may result in the post being displayed at the wrong position in the posts list.
@@ -650,7 +652,7 @@ code:
 this._postService.createPost(eventData)
   .then(() => this._postService.getPosts())
   .then((posts) => {
-    var state = this.getState();
+    let state = this.getState();
 
     this.setState({
       posts: posts,
@@ -734,7 +736,7 @@ the server response and generate an object with the `posts` and `generated`
 fields as a response instead of just a plain array of data objects.
 
 Next update the `getEntityList()` method of the post resource
-(`app/model/post/Resource.js`):
+(`app/model/post/PostResource.js`):
 
 ```javascript
 return this._http
@@ -762,7 +764,7 @@ stale. Update the `_refresh()` method:
 this
   ._postService.getPosts()
   .then((posts) => {
-    var state = this.getState();
+    let state = this.getState();
     if (posts.generated < state.posts.generated) {
       return;
     }
@@ -779,7 +781,7 @@ this
 method:
 
 ```javascript
-var state = this.getState();
+let state = this.getState();
 
 if (posts.generated < state.posts.generated) {
   posts = state.posts;
@@ -798,7 +800,7 @@ stale.
 ## Animations
 
 We can further improve the UX using animations. Modify the
-`app/component/post/view.less` file by adding the following declaration at the
+`app/component/post/post.less` file by adding the following declaration at the
 end of the file:
 
 ```less
@@ -830,13 +832,13 @@ this._localPostIds = new Map();
 Next update the `onPostSubmitted()` method:
 
 ```javascript
-var pendingPost = this._postFactory.createEntity(Object.assign({
+let pendingPost = this._postFactory.createEntity(Object.assign({
   id: `local-${++this._lastLocalPostId}`,
   isSaved: false
 }, eventData));
 
-var state = this.getState();
-var pendingPosts = state.pendingPosts.slice();
+let state = this.getState();
+let pendingPosts = state.pendingPosts.slice();
 pendingPosts.unshift(pendingPost);
 this.setState({
   pendingPosts
@@ -848,7 +850,7 @@ this._postService.createPost(eventData)
     return this._postService.getPosts()
   })
   .then((posts) => {
-    var state = this.getState();
+    let state = this.getState();
 
     if (posts.generated < state.posts.generated) {
       posts = state.posts;
@@ -873,7 +875,7 @@ Finally, update the `_refresh()` method:
 this
   ._postService.getPosts()
   .then((posts) => {
-    var state = this.getState();
+    let state = this.getState();
     if (posts.generated < state.posts.generated) {
       return;
     }
@@ -897,13 +899,12 @@ see a soft transition of the post's background once the post is saved at the
 backend.
 
 Let's add some animation to the newly added posts as well. Add the following
-snippet of code to the end of the `app/component/post/view.less` file:
+snippet of code to the end of the `app/component/post/post.less` file:
 
 ```less
 .post {
   overflow: hidden;
   animation: new-post 0.3s;
-  -webkit-animation: new-post 0.3s;
 }
 
 @keyframes new-post {
@@ -922,7 +923,7 @@ snippet of code to the end of the `app/component/post/view.less` file:
 
 To put some final touches on the posts we'll add a progress indicator to the
 pending posts. Add the following snippet to the post component's view
-(`app/component/post/View.jsx`) at the end of the
+(`app/component/post/Post.jsx`) at the end of the
 `<div className='post-author panel-footer'>` element's content:
 
 ```xml
@@ -934,14 +935,14 @@ pending posts. Add the following snippet to the post component's view
 ```
 
 Then add the following declaration to the post componet's
-`app/componet/post/view.less` file to the `.post-author` rule:
+`app/componet/post/post.less` file to the `.post-author` rule:
 
 ```less
 position: relative;
 ```
 
-Then add the following snippet to the `.post-author` rule (code snippet obtained
-from http://tobiasahlin.com/spinkit/ and subsequently modified):
+Then add the following snippet into the `.post-author` rule (code snippet
+obtained from http://tobiasahlin.com/spinkit/ and subsequently modified):
 
 ```less
 .spinner {
