@@ -59,7 +59,7 @@ validation methods we'll add to the component class:
 
 ```javascript
 _validateAuthor() {
-  var isValid = !!this.refs.author.value;
+  let isValid = !!this.refs.author.value;
   if (this.state.authorValid !== isValid) {
     this.setState({
       authorValid: isValid
@@ -70,7 +70,7 @@ _validateAuthor() {
 }
 
 _validateContent() {
-  var isValid = !!this.refs.content.value;
+  let isValid = !!this.refs.content.value;
   if (this.state.contentValid !== isValid) {
     this.setState({
       contentValid: isValid
@@ -104,14 +104,14 @@ inputs is invalid. To do that, update the `onSubmit(event)` method's content:
 ```javascript
 event.preventDefault();
 
-var authorValid = this._validateAuthor();
-var contentValid = this._validateContent();
+let authorValid = this._validateAuthor();
+let contentValid = this._validateContent();
 if (!authorValid || !contentValid) {
   return;
 }
 
-var authorInput = this.refs.author;
-var contentInput = this.refs.content;
+let authorInput = this.refs.author;
+let contentInput = this.refs.content;
 this.fire('postSubmitted', {
   author: authorInput.value,
   content: contentInput.value
@@ -744,7 +744,7 @@ return this._http
   .then(response => {
     response.body.posts.forEach(post => post.isSaved = true);
 
-    var posts = this._factory.createList(response.body.posts);
+    let posts = this._factory.createList(response.body.posts);
     posts.generated = response.body.generated;
 
     return posts;
