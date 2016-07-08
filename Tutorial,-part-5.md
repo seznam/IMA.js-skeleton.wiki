@@ -22,14 +22,15 @@ about communication between the controller and the view, the event bus is an
 internal event system, built on top of DOM events, used for communication like
 this.
 
-First update the `<form ...` markup in the view of our `postingForm` component
-(`app/component/postingForm/View.jsx`) by adding an `onSubmit` event listener:
+First update the `<form ...` markup in the view of our `PostingForm` component
+(`app/component/postingForm/PostingForm.jsx`) by adding an `onSubmit` event
+listener:
 
 ```xml
 <form action='' method='post' onSubmit={this._onSubmit.bind(this)}>
 ```
 
-Next we need references to our form inputs:
+Next we need to add references to our form inputs:
 
 ```xml
 <input
@@ -91,7 +92,7 @@ onPostSubmitted(eventData) {
 ```
 
 The IMA.js will automatically invoke this method when the `postSubmitted` event
-occurs. For details on how this mechanism works, please reffer to the
+bus event occurs. For details on how this mechanism works, please reffer to the
 **Emiting events using the EventBus** section of the third chapter of this
 tutorial.
 
@@ -101,12 +102,12 @@ because it represents the (event) interface for the view components.
 Before we will fill our `onPostSubmitted()` event listener with content however,
 we need to update our post model classes first.
 
-Open the post factory class (`app/model/post/Factory.js`) and add the
+Open the post factory class (`app/model/post/PostFactory.js`) and add the
 following method for creating a single post:
 
 ```javascript
 createEntity(entityData) {
-  return new Entity(entityData);
+  return new PostEntity(entityData);
 }
 ```
 
@@ -118,7 +119,7 @@ return entities.map(entityData => this.createEntity(entityData));
 ```
 
 Now add the following method for creating new posts to the post resource
-(`app/model/post/Resource.js`):
+(`app/model/post/PostResource.js`):
 
 ```javascript
 createPost(postData) {
@@ -135,7 +136,7 @@ response with the response body parsed as JSON. We then use the server's
 response to create a post entity representing the saved post.
 
 Next we need to create a method for creating posts in our post service
-(`app/model/post/Service.js`):
+(`app/model/post/PostService.js`):
 
 ```javascript
 createPost(postData) {
@@ -171,7 +172,7 @@ HTTP POST request will fail and no new post will be created.
 
 Since we don't want to implement an actual backend, we will work around this
 issue by implementing a [mock](http://en.wikipedia.org/wiki/Mock_object) HTTP
-utility that fetches the posts from the server and then acts as if sending
+agent that fetches the posts from the server and then acts as if sending
 subsequent requests to the server while managing our state (the created posts)
 locally and creating responses on spot without any actual communication with
 the server. This approach is useful for both tests and our simple tutorial.
@@ -238,9 +239,9 @@ export default class MockHttpAgent extends HttpAgent {
 ```
 
 Let's take this class apart and take a look at what it does. We extend the
-`ima/http/HttpAgent` class which is the HTTP agent utility provided by IMA.js,
-so we need to obtain its dependencies in our constructor
-(`proxy, cache, cookie, config`) and pass it to the super-constructor.
+`ima/http/HttpAgent` class which is the HTTP agent provided by IMA.js, so
+we need to obtain its dependencies in our constructor
+(`proxy, cache, cookie, config`) and pass them to the super-constructor.
 
 Next we set up the `_posts` field that we'll use to keep track of all posts.
 
