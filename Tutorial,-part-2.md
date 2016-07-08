@@ -297,11 +297,6 @@ client-side (and the page title and meta tags through the meta-manager, which
 will not be covered by this tutorial, but you can learn more about it in its
 interface `node_modules/ima/meta/MetaManager.js`).
 
-Also note that the document component must be bound to the application
-namespace and cannot be used as a raw ES2015 module due to the current
-limitations of the IMA.js platform (which will be most likely removed in the
-future).
-
 ## Notes on ES2015 modules and IMA.js namespaces
 
 Almost all of the JavaScript files in your IMA.js application have a snippet of
