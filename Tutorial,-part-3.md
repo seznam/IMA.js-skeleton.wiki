@@ -77,7 +77,7 @@ return {
 ```
 
 Now you may be tempted to simply extend the native `Error` class (or one of its
-siblings). The problem with that is that the browsers do not generate stack
+siblings). The problem with that is that all browsers do not generate stack
 traces for custom errors extending the native ones (unless you are using a
 browser that has already implemented error sub-classing). The `GenericError`
 takes care of this for us with a little JavaScript magic, and also allows you
@@ -221,16 +221,16 @@ Now the view looks better, but it's still not perfect, because the view still
 feels bulky. To fix that, we start by moving the post rendering to a new
 component.
 
-Create the `app/component/post` directory and the `app/component/post/View.jsx`
-and `app/component/post/view.less` files.
+Create the `app/component/post` directory and the `app/component/post/Post.jsx`
+and `app/component/post/post.less` files.
 
-Put the following code into the `View.jsx` file:
+Put the following code into the `Post.jsx` file:
 
 ```javascript
 import React from 'react';
 import AbstractComponent from 'ima/page/AbstractComponent';
 
-export default class View extends AbstractComponent {
+export default class Post extends AbstractComponent {
   render() {
     return (
       <div className='post panel panel-default'>
@@ -266,12 +266,12 @@ return this.props.posts.map((post, index) => {
 beginning of the file:
 
 ```javascript
-import Post from 'app/component/post/view';
+import Post from 'app/component/post/Post';
 ```
 
 To finish the creation of the post component, we need to move the related
-styles from `app/page/home/homeView.less` to `app/component/post/view.less`.
-Move the following code to the `view.less` file:
+styles from `app/page/home/homeView.less` to `app/component/post/post.less`.
+Move the following code to the `post.less` file:
 
 ```less
 .post-author {
@@ -284,14 +284,14 @@ Move the following code to the `view.less` file:
 
 We can further improve our page view structure by refactoring-out the
 "new post" form to a separate component. Create the `app/component/postingForm`
-directory and the `app/component/postingForm/View.jsx` file. Put the following
-code into the `app/component/postingForm/View.jsx` file:
+directory and the `app/component/postingForm/PostingForm.jsx` file. Put the
+following code into the `app/component/postingForm/PostingForm.jsx` file:
 
 ```javascript
 import React from 'react';
 import AbstractComponent from 'ima/page/AbstractComponent';
 
-export default class View extends AbstractComponent {
+export default class PostingForm extends AbstractComponent {
   render() {
     return (
       <div className='posting-form well'>
@@ -359,7 +359,7 @@ return (
 To finish up, import the posting form component:
 
 ```javascript
-import PostingForm from 'app/component/postingForm/View';
+import PostingForm from 'app/component/postingForm/PostingForm';
 ```
 
 Now that our view looks much better, we can look into fetching the guestbook
