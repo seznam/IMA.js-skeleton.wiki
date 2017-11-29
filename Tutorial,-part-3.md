@@ -16,6 +16,10 @@ tutorial instead, replace the contents of the file with an empty controller:
 import AbstractController from 'ima/controller/AbstractController';
 
 export default class Controller extends AbstractController {
+  static get $dependencies() {
+    return [];
+  }
+
   constructor() {
     super();
   }
