@@ -65,7 +65,7 @@ npm run app:hello
 ```
 
 To finish our setup, we will start a development server that will allow us to
-see our application in action. The dev sever will also start running our tests
+see our application in action. The dev server will also start running our tests
 in the headless [PhantomJS](http://phantomjs.org/) browser, you should see the
 tests passing in the console output.
 
