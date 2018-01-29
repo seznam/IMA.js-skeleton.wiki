@@ -37,7 +37,7 @@ according to their validity:
     type='text'
     name='name'
     onChange={this._validateAuthor.bind(this)}
-    ref='author'
+    ref={input => (this.authorInput = input)}
     placeholder='Your name'/>
 ...
 <textarea
@@ -48,7 +48,7 @@ according to their validity:
     })}
     name='post'
     onChange={this._validateContent.bind(this)}
-    ref='content'
+    ref={input => (this.contentInput = input)}
     placeholder='What would you like to tell us?'/>
 ```
 
@@ -110,15 +110,13 @@ if (!authorValid || !contentValid) {
   return;
 }
 
-let authorInput = this.refs.author;
-let contentInput = this.refs.content;
 this.fire('postSubmitted', {
-  author: authorInput.value,
-  content: contentInput.value
+  author: this.authorInput.value,
+  content: this.contentInput.value
 });
 
-authorInput.value = '';
-contentInput.value = '';
+this.authorInput.value = '';
+this.contentInput.value = '';
 ```
 
 With this, the form validation is complete, so let's make the posting

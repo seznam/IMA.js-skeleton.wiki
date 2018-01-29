@@ -38,14 +38,14 @@ Next we need to add references to our form inputs:
     className='form-control'
     type='text'
     name='name'
-    ref='author'
+    ref={input => (this.authorInput = input)}
     placeholder='Your name'/>
 ...
 <textarea
     id='postForm-content'
     className='form-control'
     name='post'
-    ref='content'
+    ref={input => (this.contentInput = input}
     placeholder='What would you like to tell us?'/>
 ```
 
@@ -53,16 +53,13 @@ Now create the `_onSubmit()` method in the component:
 
 ```javascript
 _onSubmit(event) {
-  var authorInput = this.refs.author;
-  var contentInput = this.refs.content;
-  
   this.fire('postSubmitted', {
-    author: authorInput.value,
-    content: contentInput.value
+    author: this.authorInput.value,
+    content: this.contentInput.value
   });
 
-  authorInput.value = '';
-  contentInput.value = '';
+  this.authorInput.value = '';
+  this.contentInput.value = '';
 
   event.preventDefault();
 }
@@ -72,8 +69,12 @@ We fire the `postSubmitted` event using the event bus with the form data as
 the event data, clear the form, and finally we prevent the browser from
 submitting the form to the server.
 
-The `this.refs.*` allows us to access DOM nodes we put references on. The
-`fire()` method is a short-hand for `this.utils.$EventBus.fire(this, ...)`
+The `ref` callback allows us to assign DOM node reference to a variable
+or a class property. In this case the native element is `<inupt>` and `<textarea>`.
+When the `ref` attribute is applied on a non-native element (component)
+insted of DOM node reference we get instance of the component.
+
+The `fire()` method is a short-hand for `this.utils.$EventBus.fire(this, ...)`
 call, which fires the custom DOM event using the event bus. The `this.utils`
 property is set to the view utils - various objects, data and services that
 are useful for rendering the UI - and is obtained from the React context.
@@ -276,7 +277,7 @@ import MockHttpAgent from 'app/mock/MockHttpAgent';
 Next add the following line at the beginning of the exported `init` callback:
 
 ```javascript
-oc.inject(MockHttpAgent, ['$SuperAgentProxy', '$Cache', '$CookieStorage', config.$Http]);
+oc.inject(MockHttpAgent, ['$HttpAgentProxy', '$Cache', '$CookieStorage', config.$Http]);
 ```
 
 And update the dependencies of the `PostResource`:
