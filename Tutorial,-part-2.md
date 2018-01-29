@@ -6,16 +6,7 @@ single ES2015 class named `HomeView`, extending the `AbstractComponent` class
 [`React.Component`](https://facebook.github.io/react/docs/component-api.html)
 class).
 
-Notice that the class is not only exported as an ES2015 module, but also bound to
-the application namespace using `ns.app.page.home.HomeView = HomeView;` at the
-bottom of the file. If you are unfamiliar with namespaces, or wondering why
-IMA.js doesn't rely only on ES2015 modules, you can find the explanation in the
-[Notes on ES2015 modules and IMA.js namespaces](#notes-on-es2015-modules-and-imajs-namespaces)
-section of this chapter. You don't have to worry about the namespaces right
-now however, you can stick to the good old ES2015 modules, as we will in this
-tutorial.
-
-So let's replace the contents of the file with a blank ES2015-only view:
+Now let's replace the contents of the file with a blank ES2015-only view:
 
 ```javascript
 import React from 'react';
@@ -298,8 +289,12 @@ interface `node_modules/ima/meta/MetaManager.js`).
 
 ## Notes on ES2015 modules and IMA.js namespaces
 
-Almost all of the JavaScript files in your IMA.js application have a snippet of
-code like this one near the beginning:
+Starting with version 15 of IMA.js namespaces were deprecated in favor of ES2015
+modules. Mainly because ES modules are now more widespread and have better support
+in many IDEs thus don't pose such problem when it comes to refactoring.
+
+Previously almost all of the JavaScript files in your IMA.js application included
+a snippet of code like this one near the beginning:
 
 ```javascript
 import ns from 'ima/namespace';
@@ -307,7 +302,7 @@ import ns from 'ima/namespace';
 ns.namespace('app.foo.bar');
 ```
 
-and end with a line of code like this one:
+and ended with a line of code like this one:
 
 ```javascript
 ns.app.foo.bar.Baz = Baz;
@@ -319,35 +314,9 @@ namespace to which the class / constant / value will be bound exists by calling
 `ns.namespace('namespace name goes here')`. The second snippet binds the class,
 constant or value created in the file to the namespace.
 
-If you are unfimiliar with the concept of namespaces, think of them as
-[Java packages](http://en.wikipedia.org/wiki/Java_package), or
-[C# namespaces](https://msdn.microsoft.com/en-us/library/z2kcy19k.aspx), or
-[PHP namespaces](http://php.net/manual/en/language.namespaces.php) with a
-slightly different syntax.
-
-Binding your classes to the namespace is one of the ways to ensure they will be
-easily accessible within your application. After some deliberation, we came to
-the conclusion that namespaces may be more practical for some large applications
-than ES2015 modules, as they require you to always specify the full path to the
-referred class, thus making navigation between files slightly easier (the
-namespace hierarchy should copy the directory structure) from a certain point of
-view. On the other hand, they present another maintanance issue to keep in mind
-when refactoring code.
-
-The namespace object also represents our global scope, as the server-side and
-the client-side treat the native global scope differently, and this simple tool
-takes care of the differences. Because of this, all vendor libraries are bound
-to the `ns.vendor.*` namespace (but also accessible via module imports from the
-module named as the npm modules which which they were imported) and cannot be
-accessed through global variables.
-
-Just like with ES2015 modules, we may create any local variables, constants and
-classes and not export them to the namespace, thus avoiding any conflict. Any
-value, class or constant not bound to the namespace (or exported from the
-module) will be private to the JavaScript file in which it is declared.
-
-Note that you may use ES2015 module imports and exports instead of binding your
-classes and values to the namespace.
+If you're using version 15 and above you can safely remove deprecated namespaces
+and replace them with ES2015 [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+and [`export`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export).
 
 Anyway, that's it for this part of the tutorial, so head over to the
 [part 3](Tutorial,-part-3) to learn about application state.

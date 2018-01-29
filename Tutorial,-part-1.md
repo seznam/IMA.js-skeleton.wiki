@@ -14,7 +14,7 @@ we'll take things slow and assume no prior knowledge of these tools in this
 tutorial.
 
 We do, however, assume that you are familiar with
-JavaScript (ECMAScript 5.1), the
+JavaScript (ECMAScript 2015), the
 [MVC pattern](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller),
 and the
 [Single-page application architecture (SPA)](http://en.wikipedia.org/wiki/Single-page_application).
