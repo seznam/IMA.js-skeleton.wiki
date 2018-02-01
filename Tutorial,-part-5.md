@@ -69,10 +69,11 @@ We fire the `postSubmitted` event using the event bus with the form data as
 the event data, clear the form, and finally we prevent the browser from
 submitting the form to the server.
 
-The `ref` callback allows us to assign DOM node reference to a variable
-or a class property. In this case the native element is `<inupt>` and `<textarea>`.
-When the `ref` attribute is applied on a non-native element (component)
-insted of DOM node reference we get instance of the component.
+The `ref` property on a native element accepts a callback that allows us to
+assign DOM node reference to a variable or a class property. In this case
+the native element is `<inupt>` and `<textarea>`. When the `ref` attribute
+is applied on a non-native element (component) insted of DOM node reference
+we get instance of the component.
 
 The `fire()` method is a short-hand for `this.utils.$EventBus.fire(this, ...)`
 call, which fires the custom DOM event using the event bus. The `this.utils`
