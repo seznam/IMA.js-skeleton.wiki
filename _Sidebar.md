@@ -11,7 +11,4 @@
 
 [Part 6 - Final polish](Tutorial,-part-6)
 
-
-***
-
 #### Migration Guide
