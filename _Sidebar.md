@@ -7,6 +7,6 @@
 6. [Final polish](Tutorial,-part-6)
 
 #### Documentation
-- [Controller lifecycle](Docs,-Controller-lifecycle)
+- [Controller lifecycle](Controller-lifecycle)
 
 #### Migration Guide
