@@ -31,9 +31,9 @@ its view.
 
 Callback used to configure the meta attribute manager. The method is
 called after the the controller's state has been patched with the all
-loaded resources from the `load()` method and the view has been rendered.
+loaded resources from the [`load()`](#load-serverclient) method and the view has been rendered.
 
-- **loadedResources** - A plain object representing a map of resource names to resources loaded by the `load()` method. This is the same object as the one passed to the `setState()` method.
+- **loadedResources** - A plain object representing a map of resource names to resources loaded by the [`load()`](#load-serverclient) method. This is the same object as the one passed to the `setState()` method.
 - **metaManager** - Meta attributes manager instance to configure.
 - **router** - The current application router.
 - **dictionary** - The current localization dictionary
@@ -43,7 +43,7 @@ loaded resources from the `load()` method and the view has been rendered.
 
 Callback for activating the controller when the **route updated** to one of those that are associated with the controller or the controller is **revived** at the client side.
 
-This method is the last method invoked during controller initialization. `activate()` is called after all the promises returned from the `load()` method have been resolved and the controller has configured the meta manager. 
+This method is the last method invoked during controller initialization. `activate()` is called after all the promises returned from the [`load()`](#load-serverclient) method have been resolved and the controller has configured the meta manager. 
 
 When reviving the state from the **server side** all promises are resolved and meta values set, therefore the controller state is fully complete.
 
@@ -55,10 +55,10 @@ Callback for updating the controller after a route update. This method
 is invoked if the current route has the `onlyUpdate = true` flag set and the current controller and view match those used by the previously active route, or, the `onlyUpdate` option of the current route is a callback and returned `true`.
 
 The method must return an object with the same semantics as the result
-of the `load()` method. The controller's state will only be
+of the [`load()`](#load-serverclient) method. The controller's state will only be
 patched by the returned object instead of replacing it completely.
 
-The other controller lifecycle callbacks (`init()`, `load()`, `activate()`, `deactivate()`, `destroy()`) are not call in case this method is used.
+The other controller lifecycle callbacks ([`init()`](#init--serverclient), [`load()`](#load-serverclient), [`activate()`](#activate--client), [`deactivate()`](#deactivate--client), [`destroy()`](#destroy--client)) are not call in case this method is used.
 
 ## `deactivate()` *@ client*
 
@@ -66,16 +66,16 @@ Callback for deactivating the controller. This is the first
 method invoked during controller deinitialization. This usually happens
 when the user navigates to a different URL.
 
-This method is the lifecycle counterpart of the `activate()` method. When the `activate()` method has not been called `deactivate()` won't be called either. 
+This method is the lifecycle counterpart of the [`activate()`](#activate--client) method. When the [`activate()`](#activate--client) method has not been called `deactivate()` won't be called either. 
 
 The controller should deregister listeners and release all
-resources obtained in the `activate()` method.
+resources obtained in the [`activate()`](#activate--client) method.
 
 ## `destroy()` *@ client*
 
 Finalization callback, called when the controller is being discarded by the application. This usually happens when the user navigates to a different URL.
 
-This method is the lifecycle counterpart of the `init()` method.
+This method is the lifecycle counterpart of the [`init()`](#init--serverclient) method.
 
-The controller should release all resources obtained in the `init()` method. The controller must release any resources that might not be released automatically when the controller's instance
+The controller should release all resources obtained in the [`init()`](#init--serverclient) method. The controller must release any resources that might not be released automatically when the controller's instance
 is destroyed by the garbage collector.
