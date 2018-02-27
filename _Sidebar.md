@@ -6,4 +6,7 @@
 5. [Writing posts](Tutorial,-part-5)
 6. [Final polish](Tutorial,-part-6)
 
+#### Documentation
+- [Controller lifecycle](Docs,-Controller-lifecycle)
+
 #### Migration Guide
