@@ -8,5 +8,6 @@
 
 #### Documentation
 - [Controller lifecycle](Controller-lifecycle)
+- [Extensions](Extensions)
 
 #### Migration Guide
