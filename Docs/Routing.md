@@ -23,7 +23,7 @@ export let init = (ns, oc, config) => {
 
 ### 1. Route name
 
-First argument passed to the `add()` method is **unique route name**. This name is then used when creating a link.
+First argument passed to the `add()` method is **unique route name**. This name is then used when [creating a link](#linking-to-routes).
 
 ### 2. Route path and parameters
 
