@@ -25,12 +25,13 @@ the error page. The error page that will be used depends on the status
 code of the error.Callback the controller uses to request the resources it needs to render
 its view.
 
-## `setMetaParams(loadedResources, metaManager, router, dictionary, settings)` *@ server/client*
+## `setMetaParams()` *@ server/client*
 
 Callback used to configure the meta attribute manager. The method is
 called after the the controller's state has been patched with the all
 loaded resources from the [`load()`](#load-serverclient) method and the view has been rendered.
 
+`setMetaParams()` method receives following arguments:
 - **loadedResources** - A plain object representing a map of resource names to resources loaded by the [`load()`](#load-serverclient) method. This is the same object as the one passed to the `setState()` method.
 - **metaManager** - Meta attributes manager instance to configure.
 - **router** - The current application router.
@@ -47,7 +48,7 @@ When reviving the state from the **server side** all promises are resolved and 
 
 This method is a good place to register any React and DOM event listeners. The controller may start receiving event bus event after this method completes.
 
-## `update(prevState)` *@ client*
+## `update()` *@ client*
 
 Callback for updating the controller after a route update. This method
 is invoked if the current route has the `onlyUpdate = true` flag set and the current controller and view match those used by the previously active route, or, the `onlyUpdate` option of the current route is a callback and returned `true`.
@@ -57,6 +58,8 @@ of the [`load()`](#load-serverclient) method. The controller's state will only b
 patched by the returned object instead of replacing it completely.
 
 The other controller lifecycle callbacks ([`init()`](#init--serverclient), [`load()`](#load-serverclient), [`activate()`](#activate--client), [`deactivate()`](#deactivate--client), [`destroy()`](#destroy--client)) are not call in case this method is used.
+
+`update()` method receives argument **prevParams**; an object containing previous route parameters. 
 
 ## `deactivate()` *@ client*
 
