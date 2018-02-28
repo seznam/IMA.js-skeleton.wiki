@@ -42,12 +42,38 @@ app/
 ```
 
 In the extension file should be plain `class` extending 
-`ima/extension/AbstractExtension` with the same methods as you'd use in the controller 
-*(See [Controller lifecycle](Controller-lifecycle))*. In addition 
-you should implement `getAllowedStateKeys()` method which returns
-array of keys the extension is allowed to change in controller's state.
+`ima/extension/AbstractExtension` with the same methods as you'd use in the controller. In addition you should implement `getAllowedStateKeys()` method which returns array of keys the extension is allowed to change in controller's state.
+
+> **Note:** List and description of controller methods can be seen in [Controller lifecycle](Controller-lifecycle).
+
+```javascript
+// app/component/gallery/GalleryExtension.js
+import AbstractExtension from 'ima/extension/AbstractExtension';
+
+export default class GalleryExtension extends AbstractExtension {
+
+  load() {
+    // Where the magic happens...
+  }
+}
+```
 
 All extensions to be used on a page must be added to the current controller
 via `addExtension()` method before the controller is initialized (Good 
 place for that is the `init()` method). After that, the extensions will go 
 through the same lifecycle as the controller.
+
+> **Note:** Controller and extension methods are called in a series but the controller methods are called first.
+
+```javascript
+import AbstractController from 'ima/controller/AbstractController';
+import GalleryExtension from 'app/component/gallery/GalleryExtension';
+
+export default class PostController extends AbstractController {
+  
+  init() {
+    this.addExtension(GalleryExtension);
+  }
+}
+
+```

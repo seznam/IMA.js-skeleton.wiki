@@ -37,7 +37,11 @@ The `userId` and `orderId` parameters are then accessible in `OrderController` v
 
 ```javascript
 // app/page/order/OrderController.js
+import AbstractController from 'ima/controller/AbstractController';
+
 class OrderController extends AbstractController {
+
+    // ... Probably construct() with userService and orderSerivce dependencies
 
     load() {
         let userPromise = this._userService.getUser(this.params.userId);
@@ -99,6 +103,8 @@ Linking in **Controllers** requires a few more steps but still is manageble. Fir
 > **Note:** For more info about Dependency Injection see [Object Container](Object-Container).
 
 ```javascript
+import AbstractController from 'ima/controller/AbstractController';
+
 export default class DetailController extends AbstractController {
 
     static get $dependencies() {
