@@ -42,8 +42,7 @@ app/
 ```
 
 In the extension file should be plain `class` extending 
-`ima/extension/AbstractExtension`. Inside the file you 
-can use the same methods as you'd use in the controller 
+`ima/extension/AbstractExtension` with the same methods as you'd use in the controller 
 *(See [Controller lifecycle](Controller-lifecycle))*. In addition 
 you should implement `getAllowedStateKeys()` method which returns
 array of keys the extension is allowed to change in controller's state.
