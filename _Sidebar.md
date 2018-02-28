@@ -7,6 +7,7 @@
 6. [Final polish](Tutorial,-part-6)
 
 #### Documentation
+- [Routing](Routing)
 - [Controller lifecycle](Controller-lifecycle)
 - [Extensions](Extensions)
 
