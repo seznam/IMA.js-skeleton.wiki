@@ -82,7 +82,7 @@ The last parameter are options for the route.
 
 Creating links is done via the `link()` method on Router. Inside the **Views** and **Components** you can use helper function `this.link()` inherited from `ima/page/AbstractComponent` or `ima/page/AbstractPureComponent`. 
 
-> **Note** Under the hood the `this.link()` is only alias for `this.utils.$Router.link()`.
+> **Note:** Under the hood, `this.link()` is only alias for `this.utils.$Router.link()`.
 
 ```jsx
 render() {
