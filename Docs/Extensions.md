@@ -8,7 +8,7 @@ using its `getAllowedStateKeys()` method.
 
 ## Why use extensions
 
-Best case to use extension is component that 
+Best case to use extension is a component that 
 requires interception of controller lifecycle events and/or loading external 
 data.
 
