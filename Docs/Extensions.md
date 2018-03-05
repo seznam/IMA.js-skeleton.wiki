@@ -60,7 +60,7 @@ export default class GalleryExtension extends AbstractExtension {
 
 All extensions to be used on a page must be added to the current controller
 via `addExtension()` method before the controller is initialized (Good 
-place for that is the `init()` method). After that, the extensions will go 
+place for that is the [`init()`](Controller-lifecycle#init--serverclient) method). After that, the extensions will go 
 through the same lifecycle as the controller.
 
 > **Note:** Controller and extension methods are called in a series but the controller methods are called first.
