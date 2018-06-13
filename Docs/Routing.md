@@ -55,11 +55,11 @@ class OrderController extends AbstractController {
 }
 ```
 
-Parameters can also be marked as optional by appending question mark `?`.
+Parameters can also be marked as optional by placing question mark `?` after the color.
 > **Note:** Optional parameters can be placed only after the last slash. Doing otherwise can cause unexpected behavior.
 
 ```javascript
-router.add('user-detail', '/profile/:userId?', UserController, UserView);
+router.add('user-detail', '/profile/:?userId', UserController, UserView);
 ```
 
 ### 3. Controller and View
