@@ -55,7 +55,7 @@ class OrderController extends AbstractController {
 }
 ```
 
-Parameters can also be marked as optional by placing question mark `?` after the color.
+Parameters can also be marked as optional by placing question mark `?` after the colon `:`.
 > **Note:** Optional parameters can be placed only after the last slash. Doing otherwise can cause unexpected behavior.
 
 ```javascript
