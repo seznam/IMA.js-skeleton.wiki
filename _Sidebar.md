@@ -7,6 +7,7 @@
 6. [Final polish](Tutorial,-part-6)
 
 #### Documentation
+- [Object Container](Object-Container)
 - [Routing](Routing)
 - [Controller lifecycle](Controller-lifecycle)
 - [Extensions](Extensions)
