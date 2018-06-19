@@ -1,3 +1,13 @@
+- [Manually registering dependencies](#manually-registering-dependencies)
+    1. [Bind](#1-bind)
+    2. [Constant](#2-constant)
+    3. [Inject](#3-inject)
+    4. [Provide](#4-provide)
+- [Obtaining dependencies](#obtaining-dependencies)
+    1. [Dependency Injection](#1-dependency-injection)
+    2. [Get](#2-get)
+    3. [Create](#3-create)
+
 The Object Container (OC) is an enhanced dependency injector with support 
 for aliases and constants. It is sophisticated and registers everything it comes across but only if it actually matters. For example it registers only **Controllers** and **Views** that you use in `app/config/routes.js`. 
 
@@ -39,7 +49,7 @@ export let init = (ns, oc, config) => {
 
 Below is list of methods that the OC provides to register your dependencies.
 
-> **Note:** Every method return the OC itself so you can chain them together.
+> **Note:** Every method returns the OC itself so you can chain them together.
 
 ### 1. Bind
 
@@ -58,7 +68,8 @@ dependencies are provided.
 ```javascript
 // app/config/bind.js
 //
-// Binding custom router implementation and UserAgent class from IMA.js user-agent plugin
+// Binding custom router implementation and 
+// UserAgent class from IMA.js user-agent plugin
 
 import { UserAgent } from '@ima/plugin-useragent';
 import { CustomRouter } from 'app/your-custom-overrides/Router';
@@ -70,7 +81,9 @@ export let init = (ns, oc, config) => {
 
     // Alias with dependencies
     // Override of the IMA.js router implementation
-    oc.bind('$Router', CustomRouter, ['$PageManager', '$RouteFactory', '$Dispatcher', Window]);
+    oc.bind('$Router', CustomRouter, [
+            '$PageManager', '$RouteFactory', '$Dispatcher', Window
+    ]);
 
     // ...
 }
@@ -81,7 +94,7 @@ internal component.
 
 ### 2. Constant
 
-Defines a new constant registered with this object container. Note that
+Defines a new constant registered within the OC. Note that
 this is the only way of passing `string` values to constructors
 because the object container treats strings as class, interface, alias
 or constant names. Once the constant is defined it cannot be redefined.
@@ -111,7 +124,8 @@ dependencies into constructor unless custom dependencies are provided.
 ```javascript
 // app/config/bind.js
 //
-// Injecting the rest client. Notice how we used the REST_API_ROOT_URL constant
+// Injecting the rest client. 
+// Notice how we used the REST_API_ROOT_URL constant
 
 import Cache from 'ima/cache/Cache';
 import HttpAgent from 'ima/http/HttpAgent';
@@ -119,12 +133,9 @@ import SimpleRestClient from 'app/rest-client-impl/SimpleRestClient';
 import LinkGenerator from 'app/rest-client-impl/LinkGenerator';
 
 export let init = (ns, oc, config) => {
-    oc.inject(
-        SimpleRestClient,
-        [
-            HttpAgent, Cache, 'REST_API_ROOT_URL', LinkGenerator
-        ]
-    );
+    oc.inject(SimpleRestClient, [
+        HttpAgent, Cache, 'REST_API_ROOT_URL', LinkGenerator
+    ]);
 }
 ```
 
@@ -174,7 +185,8 @@ Apart from defining dependencies manually in `app/config/bind.js` can every clas
 ```javascript
 // app/page/order/OrderController.js
 //
-// OrderController is discovered by the OC because it's registered in app/config/routes.js
+// OrderController is discovered by the OC
+// because it's registered in app/config/routes.js
 
 import AbstractController from 'ima/controller/AbstractController';
 import OrderService from 'app/model/order/OrderService.js';
