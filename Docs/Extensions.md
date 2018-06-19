@@ -1,6 +1,8 @@
 - [Why use extensions](#why-use-extensions)
 - [How to use extensions](#how-to-use-extensions)
 
+----
+
 Extensions provide means of extending the page controllers with additional
 managed state and logic. An extension has access to the current route 
 parameters, can specify the resources to load when the page is loading or 
