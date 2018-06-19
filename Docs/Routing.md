@@ -1,3 +1,12 @@
+- [Setting up Router](#setting-up-router)
+    1. [Route name](#1-route-name)
+    2. [Route path and parameters](#2-route-path-and-parameters)
+    3. [Controller and View](#3-controller-and-view)
+    4. [Options](#4-options)
+- [Linking to routes](#linking-to-routes)
+
+----
+
 Routing is an essential part of every application that displays multiple pages. It allows to develop each part of an application separately and add new parts instantly. As it happens to be in MVC frameworks, each route targets specific controller which takes control over what happens next after a route is matched.
 
 ## Setting up Router
