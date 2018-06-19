@@ -2,7 +2,7 @@ Routing is an essential part of every application that displays multiple pages. 
 
 ## Setting up Router
 
-All routes in IMA.js are registered inside the `init` function in `app/config/routes.js`.
+All routes in IMA.js are registered inside the `init` function in `app/config/routes.js`. Same `init` function can be found in `app/config/bind.js`. See [Object Container](Object-Container#2-get) documentation for more information about the `oc.get()` function.
 
 ```javascript
 import RouteNames from 'ima/router/RouteNames';
