@@ -70,17 +70,23 @@ Next 2 parameters are controller and view class. When a route is matched the ass
 
 The last parameter are options for the route.
 
-@todo
-
 ```javascript
 {
     onlyUpdate: false,
     autoScroll: true,
     allowSPA: true,
     documentView: null,
-    managedRootView: null
+    managedRootView: null,
+    viewAdapter: null
 }
 ```
+
+- `onlyUpdate` **{boolean | Function}** - When only the parameters of the current route change an [`update` method](Controller-lifecycle#update--client) of the active controller will be invoked instead of re-instantiating the controller and view. The `update` method receives `prevParams` object containing - as the name suggests - previous route parameters. If you provide function to the `onlyUpdate` option; it receives 2 arguments (instances of previous **controller** and **view**) and it should return **boolean**. 
+- `autoScroll` **{boolean}** - Flag that signals whether the page should be scrolled to the top when the navigation occurs.
+- `allowSPA` **{boolean}** - This flag can be used to make the route be always served from the server and never using the SPA even if the server is overloaded. This is useful for routes that use different document views (specified by the `documentView` option), for example for rendering the content of iframes.
+- `documentView` **{?AbstractDocumentView}**
+- `managedRootView` **{?function(new: React.Component)}**
+- `viewAdapter` **{?function(new: React.Component)}**
 
 ## Linking to routes
 
@@ -90,9 +96,10 @@ Creating links is done via the `link()` method on Router. Inside the **Views** a
 
 ```jsx
 render() {
+    const { user, order } = this.props;
     const orderLink = this.link('order-detail', {
-        userId: this.props.user.id,
-        orderId: this.props.order.id
+        userId: user.id,
+        orderId: order.id
     });
     return <a href={orderLink}>View order</a>
 }
