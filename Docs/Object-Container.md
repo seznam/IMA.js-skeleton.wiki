@@ -268,7 +268,7 @@ useful inside the `app/config/bind.js` and `app/config/routes.js`
 
 ## Other methods
 
-### `has()`
+### `has()`
 
 Returns `true` if the specified object, class or resource isregistered 
 within the OC.
