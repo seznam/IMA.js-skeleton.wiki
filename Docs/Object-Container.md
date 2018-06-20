@@ -9,7 +9,7 @@
     3. [`create()`](#3-create)
 - [Other methods](#other-methods)
     - [`has()`](#has)
-    - [`getConstructorOf()`](#getConstructorOf)
+    - [`getConstructorOf()`](#getconstructorof)
 
 ----
 
