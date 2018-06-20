@@ -39,7 +39,7 @@ app/config/routes.js
 
 Since the OC cannot discover everything and doesn't know about interfaces you can register your dependencies in a file `app/config/bind.js`.
 This file contains a function that receives the namespace register 
-*(depecated)*, OC instance and a config object.
+*(deprecated)*, OC instance and a config object.
 
 ```javascript
 // app/config/bind.js
