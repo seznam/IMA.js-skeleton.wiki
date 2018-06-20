@@ -1,12 +1,15 @@
 - [Manually registering dependencies](#manually-registering-dependencies)
-    1. [Bind](#1-bind)
-    2. [Constant](#2-constant)
-    3. [Inject](#3-inject)
-    4. [Provide](#4-provide)
+    1. [`bind()`](#1-bind)
+    2. [`constant()`](#2-constant)
+    3. [`inject()`](#3-inject)
+    4. [`provide()`](#4-provide)
 - [Obtaining dependencies](#obtaining-dependencies)
     1. [Dependency Injection](#1-dependency-injection)
-    2. [Get](#2-get)
-    3. [Create](#3-create)
+    2. [`get()`](#2-get)
+    3. [`create()`](#3-create)
+- [Other methods](#other-methods)
+    - [`has()`](#has)
+    - [`getConstructorOf()`](#getConstructorOf)
 
 ----
 
@@ -260,4 +263,22 @@ oc.create(
 );
 ```
 
-The last two method are not used as much as the first one but can be useful inside the `app/config/bind.js` and `app/config/routes.js`
+The last two method are not used as much as the first one but can be 
+useful inside the `app/config/bind.js` and `app/config/routes.js`
+
+## Other methods
+
+### `has()`
+
+Returns `true` if the specified object, class or resource isregistered 
+within the OC.
+
+```javascript
+if (oc.has('UserAgent') && oc.get('UserAgent').isMobile()) {
+    // Register conditional stuff here...
+}
+```
+
+### `getConstructorOf()`
+
+Returns the class constructor function of the specified class or alias.
