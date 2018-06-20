@@ -64,7 +64,7 @@ the function as a dependency.
 Also note that the same class or function may be bound to several
 aliases and each may use different dependencies.
 
-The alias will use the default dependencies bound for the class if no
+The alias will use the current dependencies bound to the class if no
 dependencies are provided.
 
 ```javascript
