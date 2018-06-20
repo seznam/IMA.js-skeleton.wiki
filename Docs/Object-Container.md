@@ -98,7 +98,7 @@ internal component.
 
 Defines a new constant registered within the OC. Note that
 this is the only way of passing `string` values to constructors
-because the object container treats strings as class, interface, alias
+because the OC treats strings as class, interface, alias
 or constant names. Once the constant is defined it cannot be redefined.
 
 ```javascript
