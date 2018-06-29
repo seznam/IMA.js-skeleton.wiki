@@ -23,7 +23,7 @@ You can find the core library at
 while the server can be found at
 [https://github.com/seznam/IMA.js-server](https://github.com/seznam/IMA.js-server).
 
-## Instalation
+## Installation
 
 To install the IMA.js application development stack, start by cloning this git
 repository:
