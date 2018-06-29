@@ -7,7 +7,7 @@
 6. [Final polish](Tutorial,-part-6)
 
 #### [Documentation](Documentation)
-- [Instalation & Build](Instalation-&-Build)
+- [Installation & Build](Installation-&-Build)
 - [Configuration](Configuration)
 - [Object Container](Object-Container)
 - [Routing](Routing)
