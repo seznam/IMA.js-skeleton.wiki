@@ -56,7 +56,7 @@ A small digression from the conventional MCV structure. Extensions are like
 controllers for components without a need to register them under a specific
 route. They provide a lot of flexibility in managing the state and loading data.
 
-### Jump to:
+#### Jump to:
 - [Why use extensions](Extensions#why-use-extensions)
 - [How to use extensions](Extensions#how-to-use-extensions)
 
