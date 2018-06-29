@@ -67,8 +67,8 @@ You can run your application using the following command:
 npm run start
 ```
 
-Your application is running at [`http://localhost:3001/`](http://localhost:3001/)
-(unless configured otherwise) now!
+Your application is now running at [`http://localhost:3001/`](http://localhost:3001/)
+(unless configured otherwise).
 
 ### Building for SPA deployment
 
