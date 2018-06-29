@@ -1,0 +1,64 @@
+![IMA.js logo](https://imajs.io/static/img/imajs-logo.png)
+
+Welcome to the documentation of the IMA.js framework. If you've missed our 
+tutorial, go ahead and [read it through](Tutorial,-part-1). It's great to catch 
+a glimpse of how to work with the application.
+
+In the documentation you'll find an in depth look to every part of the IMA.js 
+framework. If you're not searching for specific information or you're reeding
+this for the first time, it's good to stick to the order of the pages. Many 
+things refer to each other and we've tried to organize the page so you don't
+have to jump from one to the other.
+
+Also, a lot of features is emphasized in examples and notes below examples. 
+Take some time and read them carefully.
+
+----
+
+## [Configuration](Configuration)
+
+Overview of how to configure you application, build system and more. 
+Configuration is a key feature you should comprehend before anything else 
+because It lays a solid foundation for gaining next knowledge.
+
+## [Object Container](Object-Container)
+
+Registering things in Object Container is part of configuration but that's not 
+everything the Object Container can do. Learn how to define you dependencies,
+aliases, implementations and constants and how to retrieve them wherever you
+need them.
+
+#### Jump to:
+- [Manually registering dependencies](Object-Container#manually-registering-dependencies)
+- [Obtaining dependencies](Object-Container#obtaining-dependencies)
+
+## [Routing](Routing)
+
+Routing is also part of the configuration topic but it deserves a separate 
+page. On this page you'll learn how to set-up a router and how to create links 
+to the routes you'll register.
+
+#### Jump to:
+- [Setting up Router](Routing#setting-up-router)
+- [Linking to routes](Routing#linking-to-routes)
+
+## [Controller lifecycle](Controller-lifecycle)
+
+Controller lifecycle page will tell you about a journey every 
+controller goes on when a specific route activates. Understanding this will
+make you a master of controlling your application and managing it's state. 
+SEO and MetaManager is an integral part of controllers so be sure to check out
+that page too.
+
+## [Extensions](Extensions)
+
+A small digression from the conventional MCV structure. Extensions are like 
+controllers for components without a need to register them under a specific
+route. They provide a lot of flexibility in managing the state and loading data.
+
+### Jump to:
+- [Why use extensions](Extensions#why-use-extensions)
+- [How to use extensions](Extensions#how-to-use-extensions)
+
+## [SEO & MetaManager](#)
+
