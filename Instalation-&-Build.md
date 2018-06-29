@@ -1,14 +1,14 @@
 To install the IMA.js application development stack, start by cloning this git
 repository:
 
-```
+```console
 git clone https://github.com/seznam/IMA.js-skeleton.git
 ```
 
 Switch to the cloned `IMA.js-skeleton` directory and run the following commands
 to set-up your application:
 
-```
+```console
 npm install
 npm run app:hello
 npm run dev
@@ -27,7 +27,7 @@ You also may want to install the [`gulp`](http://gulpjs.com/) tool globally in
 order to access all the available tools, examples and commands (you may need to
 use `sudo` on a UNIX-like system):
 
-```
+```console
 npm install -g gulp
 ```
 
@@ -47,14 +47,14 @@ similar to the dev enviroment.
 To install the IMA.js application, start by cloning your application git
 repository on your production server:
 
-```
+```console
 git clone https://github.com/seznam/IMA.js-skeleton.git // use your application's repository
 ```
 
 Switch to the cloned directory and run the following commands to set-up your
 application - same as in the development mode:
 
-```
+```console
 npm install
 npm run build
 ```
@@ -63,7 +63,7 @@ Now your server is ready for running the built IMA.js application.
 
 You can run your application using the following command:
 
-```
+```console
 npm run start
 ```
 
@@ -75,7 +75,7 @@ Your application is now running at [`http://localhost:3001/`](http://localhost:3
 It is also possible to deploy your IMA.js application as an SPA (single-page
 application). To do that, run the following command to build your application:
 
-```
+```console
 npm run build:spa
 ```
 
