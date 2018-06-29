@@ -15,11 +15,27 @@ Take some time and read them carefully.
 
 ----
 
+## [Installation & Build](Installation-&-Build)
+
+First you'll need to install the IMA.js framework and learn how
+to run it in a development and production environment. This page will also 
+introduce you to the application structure.
+
+#### Jump to:
+- [Overview](Installation-&-Build#overview)
+- [Installation](Installation-&-Build#installation)
+- [Application structure](Installation-&-Build#application-structure)
+- [Production use](Installation-&-Build#production-use)
+
 ## [Configuration](Configuration)
 
 Overview of how to configure you application, build system and more. 
 Configuration is a key feature you should comprehend before anything else 
 because It lays a solid foundation for gaining next knowledge.
+
+#### Jump to:
+- [Build and environment configuration](Configuration#build-and-environment-configuration)
+- [Application configuration](Configuration#application-configuration)
 
 ## [Object Container](Object-Container)
 
