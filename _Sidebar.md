@@ -12,6 +12,6 @@
 - [Routing](Routing)
 - [Controller lifecycle](Controller-lifecycle)
 - [Extensions](Extensions)
-- [SEO & MetaManager](#)
+- [SEO & MetaManager](SEO-&-MetaManager)
 
 #### Migration Guide
