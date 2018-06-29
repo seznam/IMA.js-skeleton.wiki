@@ -47,7 +47,7 @@ to the routes you'll register.
 Controller lifecycle page will tell you about a journey every 
 controller goes on when a specific route activates. Understanding this will
 make you a master of controlling your application and managing it's state. 
-SEO and MetaManager is an integral part of controllers so be sure to check out
+[SEO and MetaManager](SEO-&-MetaManager) is an integral part of controllers so be sure to check out
 that page too.
 
 ## [Extensions](Extensions)
@@ -60,5 +60,5 @@ route. They provide a lot of flexibility in managing the state and loading data.
 - [Why use extensions](Extensions#why-use-extensions)
 - [How to use extensions](Extensions#how-to-use-extensions)
 
-## [SEO & MetaManager](#)
+## [SEO & MetaManager](SEO-&-MetaManager)
 
