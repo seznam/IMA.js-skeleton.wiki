@@ -76,5 +76,22 @@ route. They provide a lot of flexibility in managing the state and loading data.
 - [Why use extensions](Extensions#why-use-extensions)
 - [How to use extensions](Extensions#how-to-use-extensions)
 
+## [Rendering process](Rendering-process)
+
+A detailed explanation of what where and why the IMA.js renders, how to perform 
+tricks like persistent components or where to set the application context.
+Learning the rendering process is a prerequisite before reading the 
+[View & Components](Vies-&-Components) page.
+
+#### Jump to:
+- [DocumentView](Rendering-process#documentview)
+- [ViewAdapter](Rendering-process#viewadapter)
+- [ManagedRootView](Rendering-process#managedrootview)
+
+## [View & Components](Views-&-Components)
+
+Comming soon
+
 ## [SEO & MetaManager](SEO-&-MetaManager)
 
+Comming soon
