@@ -120,7 +120,7 @@ export default (ns, oc, config) => {
 
 The **ManagedRootView** is just another wrapper before rendering the actual 
 controller view. Remember when we told you that the **ViewAdapter** is 
-rendering the actual View? We lied `¯\\_(ツ)_/¯`
+rendering the actual View? We lied `¯\_(ツ)_/¯`.
 
 If you're wondering what is the ManagedRootView good for, it's for creating 
 components that persist through the life of SPA and are not unmounted when the 
