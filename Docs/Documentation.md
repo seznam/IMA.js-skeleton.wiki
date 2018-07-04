@@ -66,6 +66,15 @@ make you a master of controlling your application and managing it's state.
 [SEO and MetaManager](SEO-&-MetaManager) is an integral part of controllers so be sure to check out
 that page too.
 
+#### Jump to:
+- [`init()`](Controller-lifecycle#init--serverclient)
+- [`load()`](Controller-lifecycle#load-serverclient)
+- [`setMetaParams()`](Controller-lifecycle#setmetaparams--serverclient)
+- [`activate()`](Controller-lifecycle#activate--client)
+- [`update()`](Controller-lifecycle#update--client)
+- [`deactivate()`](Controller-lifecycle#deactivate--client)
+- [`destroy()`](Controller-lifecycle#destroy--client)
+
 ## [Extensions](Extensions)
 
 A small digression from the conventional MCV structure. Extensions are like 
