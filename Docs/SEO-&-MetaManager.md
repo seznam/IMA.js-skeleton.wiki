@@ -104,7 +104,7 @@ Adds information to the MetaManager to be later used in
         const { order } = loadedResources;
         const orderDetailLink = router.link('order-detail', {
             orderId: order.id,
-            sortItem: null // doesn't have to be here, just explicitly null-ing query params
+            sortItems: null // doesn't have to be here, just explicitly null-ing query params
         });
 
         metaManager.setLink('canonical', orderDetailLink);
