@@ -10,7 +10,7 @@ page and you are provided with everything you need *(current state, MetaManager,
 router, dictionary and settings)*.
 
 MetaManager is then used in [DocumentView](Rendering-process#documentview) to
-set `<title/>`, `<meta/>` and `<link/> tags.
+set `<title/>`, `<meta/>` and `<link/>` tags.
 
 ## Setting and obtaining information from the MetaManager
 
