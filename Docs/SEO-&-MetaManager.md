@@ -49,7 +49,7 @@ Sets the page title...
 
 ### `setMetaName()` - `getMetaName()` - `getMetaNames()`
 
-Sets the information to be used in `<meta name="..." content="..."/>.
+Sets the information to be used in `<meta name="..." content="..."/>`.
 
 ```javascript
 // app/page/BaseController.js
@@ -73,7 +73,7 @@ argument of `setMetaName()` otherwise the contents won't be updated.
 ### `setMetaProperty()` - `getMetaProperty()` - `setMetaProperties()`
 
 These methods are similar to the two above except that these are used for 
-`<meta property="..." content="..."/>.
+`<meta property="..." content="..."/>`.
 
 ```javascript
 // app/page/ArticleController.js
