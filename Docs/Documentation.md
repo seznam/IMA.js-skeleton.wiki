@@ -99,8 +99,15 @@ Learning the rendering process is a prerequisite before reading the
 
 ## [View & Components](Views-&-Components)
 
-Comming soon
+Coming soon
 
 ## [SEO & MetaManager](SEO-&-MetaManager)
 
-Comming soon
+MetaManager is a handy tool to manage meta information that usually changes 
+with every page. You don't have to pass meta information through the state or 
+view variables. Handle your SEO like a PRO!
+
+#### Jump to:
+- [Setting and obtaining information from the MetaManager](SEO-&-MetaManager#setting-and-obtaining-information-from-the-metamanager)
+- [Automatically displaying all information](SEO-&-MetaManager#automatically-displaying-all-information)
+
