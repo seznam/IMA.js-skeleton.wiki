@@ -5,12 +5,12 @@
 
 If you've read the [Controller lifecycle](Controller-lifecycle) page you've 
 probably come along the [`setMetaParams`](Controller-lifecycle#setmetaparams--serverclient)
-method. This method is dedicated to set the meta information for a specific
+method. This method is dedicated to set meta information for a specific
 page and you are provided with everything you need *(current state, MetaManager, 
 router, dictionary and settings)*.
 
 MetaManager is then used in [DocumentView](Rendering-process#documentview) to
-set `<title/>`, `<meta/>` and other tags.
+set `<title/>`, `<meta/>` and `<link/>` tags.
 
 ## Setting and obtaining information from the MetaManager
 
@@ -49,7 +49,7 @@ Sets the page title...
 
 ### `setMetaName()` - `getMetaName()` - `getMetaNames()`
 
-Sets the information to be used in `<meta name="..." content="..."/>.
+Sets the information to be used in `<meta name="..." content="..."/>`.
 
 ```javascript
 // app/page/BaseController.js
@@ -68,12 +68,12 @@ Sets the information to be used in `<meta name="..." content="..."/>.
 ```
 
 > **Note:** The `name` attribute of the `<meta/>` tag should match the 1st 
-argument of `setMetaName()` otherwise the contents won't be updated.
+argument of the `setMetaName()` method otherwise the contents won't be updated.
 
 ### `setMetaProperty()` - `getMetaProperty()` - `setMetaProperties()`
 
 These methods are similar to the two above except that these are used for 
-`<meta property="..." content="..."/>.
+`<meta property="..." content="..."/>`.
 
 ```javascript
 // app/page/ArticleController.js
@@ -90,7 +90,7 @@ These methods are similar to the two above except that these are used for
 ```
 
 > **Note:** Again, the `property` attribute of the `<meta>` tag should match the 1st 
-argument of `setMetaProperty()` otherwise the contents won't be updated.
+argument of the `setMetaProperty()` method otherwise the contents won't be updated.
 
 ### `setLink()` - `getLink()` - `getLinks()`
 
@@ -104,7 +104,7 @@ Adds information to the MetaManager to be later used in
         const { order } = loadedResources;
         const orderDetailLink = router.link('order-detail', {
             orderId: order.id,
-            sortItem: null // doesn't have to be here, just explicitly null-ing query params
+            sortItems: null // doesn't have to be here, just explicitly null-ing query params
         });
 
         metaManager.setLink('canonical', orderDetailLink);
