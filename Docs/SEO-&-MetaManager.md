@@ -5,7 +5,7 @@
 
 If you've read the [Controller lifecycle](Controller-lifecycle) page you've 
 probably come along the [`setMetaParams`](Controller-lifecycle#setmetaparams--serverclient)
-method. This method is dedicated to set the meta information for a specific
+method. This method is dedicated to set meta information for a specific
 page and you are provided with everything you need *(current state, MetaManager, 
 router, dictionary and settings)*.
 
