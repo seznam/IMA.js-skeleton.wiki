@@ -68,7 +68,7 @@ Sets the information to be used in `<meta name="..." content="..."/>`.
 ```
 
 > **Note:** The `name` attribute of the `<meta/>` tag should match the 1st 
-argument of `setMetaName()` otherwise the contents won't be updated.
+argument of the `setMetaName()` method otherwise the contents won't be updated.
 
 ### `setMetaProperty()` - `getMetaProperty()` - `setMetaProperties()`
 
@@ -90,7 +90,7 @@ These methods are similar to the two above except that these are used for
 ```
 
 > **Note:** Again, the `property` attribute of the `<meta>` tag should match the 1st 
-argument of `setMetaProperty()` otherwise the contents won't be updated.
+argument of the `setMetaProperty()` method otherwise the contents won't be updated.
 
 ### `setLink()` - `getLink()` - `getLinks()`
 
