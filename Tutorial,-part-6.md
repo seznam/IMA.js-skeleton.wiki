@@ -59,7 +59,7 @@ validation methods we'll add to the component class:
 
 ```javascript
 _validateAuthor() {
-  let isValid = !!this.refs.author.value;
+  let isValid = !!this.authorInput;
   if (this.state.authorValid !== isValid) {
     this.setState({
       authorValid: isValid
@@ -70,7 +70,7 @@ _validateAuthor() {
 }
 
 _validateContent() {
-  let isValid = !!this.refs.content.value;
+  let isValid = !!this.contentInput;
   if (this.state.contentValid !== isValid) {
     this.setState({
       contentValid: isValid
@@ -614,7 +614,7 @@ And to finish up, update the dependencies of our `MockHttpAgent` to the
 following:
 
 ```javascript
-['$SuperAgentProxy', '$Cache', '$CookieStorage', config.$Http, '$Window', PostGenerator]
+['$HttpAgentProxy', '$Cache', '$CookieStorage', config.$Http, '$Window', PostGenerator]
 ```
 
 Refresh your browser and we'll see a new post being added every few seconds
