@@ -134,13 +134,13 @@ const { metaManager } = this.props;
 // ...
 <head>
     {metaManager.getMetaNames().map(name => (
-        <meta name={name} content={metaManager.getMetaName(name)} />
+        <meta key={name} name={name} content={metaManager.getMetaName(name)} />
     ))}
     {metaManager.getMetaProperties().map(property => (
-        <meta property={property} content={metaManager.getMetaProperty(property)} />
+        <meta key={property} property={property} content={metaManager.getMetaProperty(property)} />
     ))}
     {metaManager.getLinks().map(relation => (
-        <link rel={relation} href={metaManager.getLink(relation)} />
+        <link key={relation} rel={relation} href={metaManager.getLink(relation)} />
     ))}
 </head>
 ```
