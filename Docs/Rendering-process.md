@@ -13,7 +13,7 @@ followed by **ViewAdapter** and **ManagedRootView**.
 DocumentView is the root of your application's html markup and a mounting point
 for all the views. It's only rendered at the server-side and then send to the 
 client with the application state inlined as a string. The application state is 
-then revived and re-rendered.
+then revived and your application re-rendered.
 
 DocumentView component can be found in `app/component/document/DocumentView.jsx`
 and is registered in a file `app/config/settings.js` in property 
