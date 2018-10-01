@@ -154,3 +154,7 @@ Note that events distributed using the Dispatcher are useful only in very
 specific use-cases, so the Dispatcher logs a warning to the console if there
 are no listeners registered for the fired event in order to notify you of
 possible typos in event names.
+
+## Built-in events
+
+

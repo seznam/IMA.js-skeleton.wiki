@@ -99,7 +99,26 @@ Learning the rendering process is a prerequisite before reading the
 
 ## [View & Components](Views-&-Components)
 
-Coming soon
+Overview how the rendering process continues down to the smallest part of your
+application. Learn what happens with the View when route changes and how to
+organize your Views.
+
+#### Jump to:
+- [Organizing Views](Views-&-Components#organizing-views)
+- [Rendering Views](Views-&-Components#rendering-views)
+- [Route parameters in View](Views-&-Components#route-parameters-in-view)
+- [Communication between Views and Controllers](Views-&-Components#communication-between-views-and-controllers)
+
+## [Events](Events)
+
+EventBus and Dispatcher are great utilities that make working with events really
+simple. This page also describes events used by IMA.js to communicate with your
+application.
+
+#### Jump to:
+- [EventBus](Events#eventbus)
+- [Dispatcher](Events#dispatcher)
+- [Built-in events](Events#built-in-events)
 
 ## [SEO & MetaManager](SEO-&-MetaManager)
 
