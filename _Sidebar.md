@@ -15,6 +15,7 @@
 - [Extensions](Extensions)
 - [Rendering process](Rendering-process)
 - [Views & Components](Views-&-Components)
+- [Events](Events)
 - [SEO & MetaManager](SEO-&-MetaManager)
 
 #### Migration Guide
