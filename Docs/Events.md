@@ -214,7 +214,7 @@ following data:
 {
     // The state object derived from the oldState and patchState
     newState,
-	// The current state
+    // The current state
     oldState,
     // The data that were passed to the `setState` method
     patchState
