@@ -1,3 +1,10 @@
+- [EventBus](Events#eventbus)
+- [Dispatcher](Events#dispatcher)
+- [Built-in events](Events#built-in-events)
+- [Page Manager Handlers](Events#page-manager-handlers)
+
+----
+
 Major part of development in JavaScript relies on events. It's easy solution to
 notify distant instances or React elements scattered across the DOM tree.
 
@@ -138,17 +145,23 @@ onImageClick(event) {
 // app/component/lightbox/Lightbox.jsx
 
 componentDidMount() {
-	this.utils.$Dispatcher.listen('showLightbox', this.onLightboxShot, this);
+	this.utils.$Dispatcher.listen('showLightbox', this.onLightboxShow, this);
 }
 
 componentWillUnmount() {
-	this.utils.$Dispatcher.unlisten('showLightbox', this.onLightboxShot, this);
+	this.utils.$Dispatcher.unlisten('showLightbox', this.onLightboxShow, this);
 }
 
-onLightboxShot(data) {
+onLightboxShow(data) {
 	// ...
 }
 ```
+
+> **Note:** Lightbox component can be mounted anywhere in the DOM tree and it
+will still receive the `showLightbox` event when it's fired.
+
+> **Note:** A great place to
+mount components like Lightbox is [ManagedRootView](Rendering-process#managedrootview).
 
 Note that events distributed using the Dispatcher are useful only in very
 specific use-cases, so the Dispatcher logs a warning to the console if there
@@ -157,4 +170,63 @@ possible typos in event names.
 
 ## Built-in events
 
+IMA.js fires a few events that let you know that something has happened under
+the hood.
 
+### `BEFORE_HANDLE_ROUTE`
+
+This event is fired after the router matches new url to a registered route and
+before the page change starts. The data passed with the event look like this:
+```javascript
+{
+    // the new Route instance
+    route,
+    // new URL parameters
+    params,
+    // the path portion of the new URL (a route definition is matched against this)
+    path,
+    // route options extended of options provided to the function
+    // that triggered the routing
+    options, 
+    // an action object describing what triggered the routing
+    // if a PopStateEvent triggered the routing the action object will
+    // look like this { type: 'popstate', event: PopStateEvent }
+    // otherwise the event will be MouseEvent (e.g. clicked on a link)
+    // and type will be either 'redirect' or 'click'
+    action
+}
+```
+
+### `AFTER_HANDLE_ROUTE`
+
+This event is contrary to the `BEFORE_HANDLE_ROUTE`. It's fired with the same
+data but after the page was changed.
+
+> **Note:** The `AFTER_HANDLE_ROUTE` event will be fired regardless if promises
+loaded be the new Controller are resolved.
+
+### `BEFORE_CHANGE_STATE`
+
+An event fired before the page state changes. The handler of this event receives
+following data:
+
+```javascript
+{
+    // The state object derived from the oldState and patchState
+    newState,
+	// The current state
+    oldState,
+    // The data that were passed to the `setState` method
+    patchState
+}
+```
+
+> **Note:** You can mutate the `newState` object if you wish. Mutating 
+`oldState` and `patchState` will have no effect.
+
+### `AFTER_CHANGE_STATE`
+
+An event fired after the page state changes. The data passed with this event 
+contain only the `newState` object.
+
+## Page Manager Handlers

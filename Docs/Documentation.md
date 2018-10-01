@@ -106,7 +106,6 @@ organize your Views.
 #### Jump to:
 - [Organizing Views](Views-&-Components#organizing-views)
 - [Rendering Views](Views-&-Components#rendering-views)
-- [Route parameters in View](Views-&-Components#route-parameters-in-view)
 - [Communication between Views and Controllers](Views-&-Components#communication-between-views-and-controllers)
 
 ## [Events](Events)
@@ -119,6 +118,7 @@ application.
 - [EventBus](Events#eventbus)
 - [Dispatcher](Events#dispatcher)
 - [Built-in events](Events#built-in-events)
+- [Page Manager Handlers](Events#page-manager-handlers)
 
 ## [SEO & MetaManager](SEO-&-MetaManager)
 
