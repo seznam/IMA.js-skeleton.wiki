@@ -34,7 +34,7 @@ app/page/component/
 
 Views are just a React components that receive page state as props, that means you
 can freely use internal component state and any React lifecycle methods as you
-wish.
+wish. 
 
 An element that is returned from the `render` method is appended to the 
 `ManagedRootView`, `ViewAdapter` and then `DocumentView` on the **server side**
@@ -48,7 +48,29 @@ View receives new props (page state) and should react to them accordingly.
 - ...the current view is different from the new one then the rendered view is
 replaced with a newly rendered view.
 
-## Communication between Controllers and Views
+### Route parameters in View
+
+In ideal case Views should only display data loaded in Controller and not even
+care about route parameters. But as nothing is ever ideal we've added [`params`
+object](Routing#2-route-path-and-parameters) to the View props for you.
+
+```
+// app/config/routes.js
+router.add('user-detail', '/user/:userId', UserController, UserView);
+router.add('user-edit', '/user/:userId/edit', UserEditController, UserEditView);
+
+// app/page/user-detail/UserView.jsx
+const { userId } = this.props.params;
+
+const userLink = this.link('user-edit', { userId });
+<a href = { userLink }>
+```
+
+This example ensures that the link to `user-edit` page is functional 
+immediately when a user navigates to `user-detail` page. Otherwise the link would
+be functional only after the user-loading promise has been resolved.
+
+## Communication between Views and Controllers
 
 It's clear that data obtained in a Controller are passed down to a View and thus
 affecting how the rendered View looks and what it displays. A problem arises when

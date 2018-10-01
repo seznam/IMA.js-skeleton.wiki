@@ -32,7 +32,7 @@ export let init = (ns, oc, config) => {
 
 ### 1. Route name
 
-First argument passed to the `add()` method is **unique route name**. This name is then used when [creating a link](#linking-to-routes).
+First argument passed to the `add()` method is **unique route name**. You will use this name when you'll be [creating a link](#linking-to-routes).
 
 ### 2. Route path and parameters
 
@@ -73,7 +73,7 @@ router.add('user-detail', '/profile/:?userId', UserController, UserView);
 
 ### 3. Controller and View
 
-Next 2 parameters are controller and view class. When a route is matched the assigned controller goes through its full [lifecycle](Controller-lifecycle) and renders the [view](Views).
+Next 2 parameters are controller and view class. When a route is matched the assigned Controller goes through its full [lifecycle](Controller-lifecycle) and renders the [View](Views-&-Components).
 
 ### 4. Options
 
