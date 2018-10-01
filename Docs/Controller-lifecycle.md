@@ -32,8 +32,7 @@ adding the resolved resource to the controller's state.
 
 Any returned promise that gets **rejected** will redirect the application to
 the error page. The error page that will be used depends on the status
-code of the error.Callback the controller uses to request the resources it needs to render
-its view.
+code of the error.
 
 ## `setMetaParams()` *@ server/client*
 
