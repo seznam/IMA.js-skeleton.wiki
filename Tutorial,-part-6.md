@@ -59,7 +59,7 @@ validation methods we'll add to the component class:
 
 ```javascript
 _validateAuthor() {
-  let isValid = !!this.authorInput;
+  let isValid = !!this.authorInput.value;
   if (this.state.authorValid !== isValid) {
     this.setState({
       authorValid: isValid
@@ -70,7 +70,7 @@ _validateAuthor() {
 }
 
 _validateContent() {
-  let isValid = !!this.contentInput;
+  let isValid = !!this.contentInput.value;
   if (this.state.contentValid !== isValid) {
     this.setState({
       contentValid: isValid
