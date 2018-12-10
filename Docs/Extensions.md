@@ -96,7 +96,7 @@ load() {
         userGroupName,
     } = this.getState();
 
-    const galleyPromise = userPromise.then(user => {
+    const galleryPromise = userPromise.then(user => {
         // Calling this.getState() here would still give us unresolved promises.
         return this._galleryService.loadByUserName(user.name);
     });
