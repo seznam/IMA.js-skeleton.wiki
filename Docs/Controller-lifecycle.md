@@ -16,19 +16,18 @@ This is the first method that gets called in the lifecycle chain. Init method is
 
 ## `load()` *@ server/client*
 
-Callback the controller uses to request all resources it needs to render its view.
+Callback the controller uses to load all resources it needs to render a view.
 
 The method must return a plain flat object that will be used to set the state of the controller. The field names of the object identify the resources being fetched and prepared, each value must be either the resource (e.g. view configuration or a value retrieved synchronously) or a `Promise` that will resolve to the resource.
 
 `Promise`s are handled differently when rendering on the server side or the client side.
 
-- At the **server side**, the IMA will wait for all the promises to resolve, replaces the promises with the resolved values and sets the resulting object as the controller's state. Even though promises are resolved in parallel it's a good practice to keep their number on minimum because their resolution is blocking sending the response to the client.
+- At the **server side**, the IMA will wait for all the promises to resolve, then replace the promises with the resolved values and sets the resulting object as the controller's state. Even though promises are resolved in parallel it's a good practice to keep their number on minimum because their resolution is blocking sending the response to the client.
 
 - At the **client side**, the IMA will first set the controller's state to
 an object containing only the fields of the returned object that were
 **not promises**. IMA will then update the controller's state every time a
-promise of the returned object resolves. IMA will update the state by
-adding the resolved resource to the controller's state.
+promise of the returned object resolves.
 
 Any returned promise that gets **rejected** will redirect the application to
 the error page. The error page that will be used depends on the status
