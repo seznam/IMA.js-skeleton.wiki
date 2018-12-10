@@ -68,8 +68,6 @@ via `addExtension()` method before the controller is initialized (Good
 place for that is the [`init()`](Controller-lifecycle#init--serverclient) method). After that, the extensions will go 
 through the same lifecycle as the controller.
 
-> **Note:** Controller and extension methods are called in a series but the controller methods are called first.
-
 ```javascript
 import AbstractController from 'ima/controller/AbstractController';
 import GalleryExtension from 'app/component/gallery/GalleryExtension';
@@ -82,3 +80,32 @@ export default class PostController extends AbstractController {
 }
 
 ```
+
+## Passing partial state from controllers
+
+During any lifecycle phase of the page the controller's lifecycle method is called first and then the same method is called on every extension reqistered in the controller. Order of the extensions is crutial and the same as in which the extensions were registered.
+
+Since [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) you can access the state loaded in controller and previous extensions (hence the crutiality of extensions order). Bear in mind that the accessed state may contain unresolved promises that need to be treated differently.
+
+```javascript
+// app/component/gallery/GalleryExtension.js
+
+load() {
+    const { 
+        user: userPromise, // needs to be chained with .then()
+        userGroupName,
+    } = this.getState();
+
+    const galleyPromise = userPromise.then(user => {
+        // Calling this.getState() here would still give us unresolved promises.
+        return this._galleryService.loadByUserName(user.name);
+    });
+
+    return {
+        gallery: galleryPromise
+    };
+}
+```
+
+
+
