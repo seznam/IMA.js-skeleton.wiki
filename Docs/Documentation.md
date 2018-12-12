@@ -95,6 +95,7 @@ route. They provide a lot of flexibility in managing the state and loading data.
 #### Jump to:
 - [Why use extensions](Extensions#why-use-extensions)
 - [How to use extensions](Extensions#how-to-use-extensions)
+- [Passing partial state from controllers](#passing-partial-state-from-controllers)
 
 ## [Rendering process](Rendering-process)
 
