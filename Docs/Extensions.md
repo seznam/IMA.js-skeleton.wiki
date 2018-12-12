@@ -85,7 +85,7 @@ export default class PostController extends AbstractController {
 
 During any lifecycle phase of the page the controller's lifecycle method is called first and then the same method is called on every extension reqistered in the controller. Order of the extensions is crutial and the same as in which the extensions were registered.
 
-Since [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) you can access the state loaded in controller and previous extensions (hence the crutiality of extensions order). Bear in mind that the accessed state may contain unresolved promises that need to be treated differently.
+Since [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) you can access the state loaded in controller and preceding extensions (hence the crutiality of extensions order). Bear in mind that the accessed state may contain unresolved promises that need to be treated differently.
 
 ```javascript
 // app/component/gallery/GalleryExtension.js
