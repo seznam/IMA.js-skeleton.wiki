@@ -11,11 +11,13 @@
 - [Configuration](Configuration)
 - [Object Container](Object-Container)
 - [Routing](Routing)
+- [PageManager](Page-Manager)
 - [Controller lifecycle](Controller-lifecycle)
 - [Extensions](Extensions)
 - [Rendering process](Rendering-process)
 - [Views & Components](Views-&-Components)
 - [Events](Events)
 - [SEO & MetaManager](SEO-&-MetaManager)
+- [Errors](Errors)
 
 #### Migration Guide
