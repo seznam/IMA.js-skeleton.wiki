@@ -6,22 +6,22 @@ If the new matched route has [`onlyUpdate` option](https://github.com/seznam/IMA
 
 In every other case the manager goes through it's full process:
 
-### 1. Unload previous controller and extensions
+#### 1. Unload previous controller and extensions
 
 To make room for the new, manager has to get rid of the old controller and extensions. First calls [`deactivate` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#deactivate--client) on every extension registered in the old controller and then the same method on the controller itself.
 Same process follows with [`destroy` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#destroy--client).
 
-### 2. Clear state and unmount view
+#### 2. Clear state and unmount view
 
 After unloading controller and extensions the page state is cleared and view (starting from [ManagedRootView](https://github.com/seznam/IMA.js-skeleton/wiki/Rendering-process#managedrootview)) is unmounted. However if the [DocumentView](https://github.com/seznam/IMA.js-skeleton/wiki/Rendering-process#documentview), [ViewAdapter](https://github.com/seznam/IMA.js-skeleton/wiki/Rendering-process#viewadapter) and [ManagedRootView](https://github.com/seznam/IMA.js-skeleton/wiki/Rendering-process#managedrootview) are the same for the new route the view is cleared rather then unmounted. This way you can achieve component persistency.
 
-### 3. Loading new controller and extensions
+#### 3. Loading new controller and extensions
 
 After the manager is done with clearing previous resource it initialises the new ones. First the [`init` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#init--serverclient) is called on controller then on every extension (Extension may [be initialised](https://github.com/seznam/IMA.js-skeleton/wiki/Extensions#how-to-use-extensions) during the controllers `init` method call).
 
 When the initialisation is complete manager starts loading resources via `load` method of the controller and extensions. For detailed explanation see the [`load` method documentation](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#load-serverclient).
 
-### 4. Rendering new view
+#### 4. Rendering new view
 
 After the `load` method has been called a view for the controller is rendered. It doesn't matter if all promises returned by the `load` method have been resolved. The process of handling promises is described in the [`load` method documentation](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#load-serverclient).  Following rendering process is described on a page [Rendering process](https://github.com/seznam/IMA.js-skeleton/wiki/Rendering-process) and [View & Components](https://github.com/seznam/IMA.js-skeleton/wiki/Views-&-Components).
 
