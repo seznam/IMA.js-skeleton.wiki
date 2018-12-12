@@ -58,6 +58,17 @@ to the routes you'll register.
 - [Setting up Router](Routing#setting-up-router)
 - [Linking to routes](Routing#linking-to-routes)
 
+## [Page Manager](Page-Manager)
+
+Page Manager is an essential part of IMA.js. It's something like a puppeteer that manipulates with pages and views. Once a router matches URL to one of route's path the page manager takes care of the rest.
+
+#### Jump to:
+- [Managing process](#managing-process)
+- [Intervene into the process](#intervene-into-the-process)
+    - [PageManagerHandlers](#pagemanagerhandlers)
+- [Registering PageManagerHandlers](#registering-pagemanagerhandlers)
+- [PageNavigationHandler](#pagenavigationhandler)
+
 ## [Controller lifecycle](Controller-lifecycle)
 
 Controller lifecycle page will tell you about a journey every 
