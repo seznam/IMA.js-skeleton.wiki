@@ -1,7 +1,6 @@
 - [EventBus](Events#eventbus)
 - [Dispatcher](Events#dispatcher)
 - [Built-in events](Events#built-in-events)
-- [Page Manager Handlers](Events#page-manager-handlers)
 
 ----
 
@@ -228,5 +227,3 @@ following data:
 
 An event fired after the page state changes. The data passed with this event 
 contain only the `newState` object.
-
-## Page Manager Handlers
