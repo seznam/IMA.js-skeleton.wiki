@@ -1,3 +1,10 @@
+- [Managing process](#managing-process)
+- [Intervene into the process](#intervene-into-the-process)
+    - [PageManagerHandlers](#pagemanagerhandlers)
+- [Registering PageManagerHandlers](#registering-pagemanagerhandlers)
+- [PageNavigationHandler](#pagenavigationhandler)
+----
+
 Page Manager is an essential part of IMA.js. It's something like a puppeteer that manipulates with pages and views. Once a router matches URL to one of route's path the page manager takes care of the rest.
 
 ## Managing process
