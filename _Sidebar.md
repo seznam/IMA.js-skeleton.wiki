@@ -20,4 +20,4 @@
 - [SEO & MetaManager](SEO-&-MetaManager)
 - [Errors](Errors)
 
-#### Migration Guide
+#### [Migration Guide](https://github.com/seznam/IMA.js-core/wiki)
