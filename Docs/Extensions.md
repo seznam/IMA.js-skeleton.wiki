@@ -1,5 +1,6 @@
 - [Why use extensions](#why-use-extensions)
 - [How to use extensions](#how-to-use-extensions)
+- [Passing partial state from controllers](#passing-partial-state-from-controllers)
 
 ----
 
