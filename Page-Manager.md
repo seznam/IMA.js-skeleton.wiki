@@ -2,7 +2,7 @@ Page Manager is an essential part of IMA.js. It's something like a puppeteer tha
 
 ## Managing process
 
-If the new matched route has [`onlyUpdate` option](https://github.com/seznam/IMA.js-skeleton/wiki/Routing#4-options) set to `true` and the controller and view hasn't changed changed the route transition is dispatched only through [`update` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#update--client) of the controller.
+If the new matched route has [`onlyUpdate` option](https://github.com/seznam/IMA.js-skeleton/wiki/Routing#4-options) set to `true` and the controller and view hasn't changed the route transition is dispatched only through [`update` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#update--client) of the controller.
 
 In every other case the manager goes through it's full process:
 
@@ -17,7 +17,7 @@ After unloading controller and extensions the page state is cleared and view (st
 
 #### 3. Loading new controller and extensions
 
-After the manager is done with clearing previous resource it initialises the new ones. First the [`init` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#init--serverclient) is called on controller then on every extension (Extension may [be initialised](https://github.com/seznam/IMA.js-skeleton/wiki/Extensions#how-to-use-extensions) during the controllers `init` method call).
+After the manager is done with clearing previous resource it initialises the new ones. First the [`init` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#init--serverclient) is called on controller then on every extension (Extensions may [be initialised](https://github.com/seznam/IMA.js-skeleton/wiki/Extensions#how-to-use-extensions) during the controllers `init` method call).
 
 When the initialisation is complete manager starts loading resources via `load` method of the controller and extensions. For detailed explanation see the [`load` method documentation](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#load-serverclient).
 
@@ -31,34 +31,79 @@ It's possible for you to intervene into the process before it starts and after i
 
 ### PageManagerHandlers
 
-PageManagerHandler is a simpler class that extends `ima/page/handler/PageHandler` and contains 4 methods:
+PageManagerHandler is a simpler class that extends `ima/page/handler/PageHandler`. It can specify obtain dependencies through [dependency injection](https://github.com/seznam/IMA.js-skeleton/wiki/Object-Container#1-dependency-injection). Each handler should contain 4 methods:
 
 #### `init()`
 For purpose of initialising.
 
 #### `handlePreManagedState()`
-This method is called before the page manager start tanking any action. It receives 3 arguments `managedPage`, `nextManagedPage` and `action`. Each of the "managed page" arguments has following shape: 
+This method is called before the page manager start taking any action. It receives 3 arguments `managedPage`, `nextManagedPage` and `action`. `managedPage` holds information about current page, `nextManagedPage` about following page. Each of the "managed page" arguments has following shape: 
 ```javascript
 {{
-    controller: ?(string|function(new: Controller)),
-    controllerInstance: ?Controller,
-    decoratedController: ?Controller,
-    view: ?React.Component,
-    viewInstance: ?React.Element,
-    route: ?Route,
-    options: ?RouteOptions,
-    params: ?Object<string, string>,
+    controller: ?(string|function(new: Controller)), // controller class
+    controllerInstance: ?Controller, // instantiated controller
+    decoratedController: ?Controller, // controller decorator created from controller instance
+    view: ?React.Component, // view class/component
+    viewInstance: ?React.Element, // instantiated view
+    route: ?Route, // matched route that leads to the controller
+    options: ?RouteOptions, // route options
+    params: ?Object<string, string>, // route parameters and their values 
     state: {
-        activated: boolean
+        activated: boolean // if the page has been activated
     }
 }}
 ```
-and finally the action is an object describing what triggered the routing if a `PopStateEvent` triggered the routing the action object will look like this `{ type: 'popstate', event: PopStateEvent }` otherwise the `event` property will contain `MouseEvent` (e.g. clicked on a link) and `type` property will have value `'redirect'` or `'click'`.
+and finally the action is an object describing what triggered the routing. If a `PopStateEvent` triggered the routing the action object will look like this `{ type: 'popstate', event: PopStateEvent }` otherwise the `event` property will contain `MouseEvent` (e.g. clicked on a link) and `type` property will have value `'redirect'` or `'click'`.
 
 #### `handlePostManagedState()`
 
-`TODO`
+This method is a counterpart to `handlePreManagedState()` method. It's called after page transition is finished. It receives similar arguments (`managedPage`, `previousManagedPage` and `action`). `previousManagedPage` holds information about previous page.
+
+> **Note:** `handlePreManagedState()` and `handlePostManagedState()` methods can interrupt transition process by throwing an error. The thrown error should be instance of [`GenericError`](https://github.com/seznam/IMA.js-skeleton/wiki/Errors) with a status code specified. That way the router can handle thrown error accordingly.
 
 #### `destroy()`
 For purpose of destructing
+
+## Registering PageManagerHandlers
+
+PageManagerHandlers have their own registry **PageHandlerRegistry**. Every handler you create should be registered as a dependency of this registry.
+
+```javascript
+// app/config/bind.js
+import PageHandlerRegistry from 'ima/page/handler/PageHandlerRegistry';
+import Window from 'ima/window/Window';
+
+import MyOwnHandler from 'app/handler/MyOwnHandler';
+
+export let init = (ns, oc, config) => {
+    // ...
+
+    if (oc.get(Window).isClient()) { // register different handlers for client and server
+        oc.inject(PageHandlerRegistry, [MyOwnHandler]);
+    } else {
+        oc.inject(PageHandlerRegistry, []);
+    }
+};
+```
+
+## PageNavigationHandler
+
+With introduction of PageManagerHandlers in [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) we've moved some functionality to predefined handler [**PageNavigationHandler**](https://github.com/seznam/IMA.js-core/blob/08b45eb3c0119e2943fb92f10f787e7890eb3f06/page/handler/PageNavigationHandler.js). This handler takes care of saving scroll position, restoring scroll position and settings browser's address bar URL. You're free to extend it, override it whatever else you want.
+
+PageNavigationHandler is registered by default, but when you register your own handlers you need to specify PageNavigationHandler as well.
+
+```javascript
+import PageHandlerRegistry from 'ima/page/handler/PageHandlerRegistry';
+import PageNavigationHandler from 'ima/page/handler/PageNavigationHandler';
+
+import MyOwnHandler from 'app/handler/MyOwnHandler';
+
+export let init = (ns, oc, config) => {
+    // ...
+    oc.inject(PageHandlerRegistry, [PageNavigationHandler, MyOwnHandler]);
+};
+```
+
+
+
 
