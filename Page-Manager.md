@@ -31,7 +31,7 @@ It's possible for you to intervene into the process before it starts and after i
 
 ### PageManagerHandlers
 
-PageManagerHandler is a simpler class that extends `ima/page/handler/PageHandler`. It can specify obtain dependencies through [dependency injection](https://github.com/seznam/IMA.js-skeleton/wiki/Object-Container#1-dependency-injection). Each handler should contain 4 methods:
+PageManagerHandler is a simple class that extends `ima/page/handler/PageHandler`. It can specify obtain dependencies through [dependency injection](https://github.com/seznam/IMA.js-skeleton/wiki/Object-Container#1-dependency-injection). Each handler should contain 4 methods:
 
 #### `init()`
 For purpose of initialising.
@@ -66,7 +66,7 @@ For purpose of destructing
 
 ## Registering PageManagerHandlers
 
-PageManagerHandlers have their own registry **PageHandlerRegistry**. Every handler you create should be registered as a dependency of this registry.
+PageManagerHandlers have their own registry **PageHandlerRegistry**. Every handler you create should be registered as a dependency of this registry. 
 
 ```javascript
 // app/config/bind.js
@@ -85,6 +85,8 @@ export let init = (ns, oc, config) => {
     }
 };
 ```
+
+> **Note:** Handlers are executed in series and each one waits for the previous one to complete its task.
 
 ## PageNavigationHandler
 
