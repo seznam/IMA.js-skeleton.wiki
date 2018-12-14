@@ -60,7 +60,7 @@ This method is called before the page manager start taking any action. It receiv
     }
 }}
 ```
-and finally the action is an object describing what triggered the routing. If a `PopStateEvent` triggered the routing the action object will look like this `{ type: 'popstate', event: PopStateEvent }` otherwise the `event` property will contain `MouseEvent` (e.g. clicked on a link) and `type` property will have value `'redirect'` or `'click'`.
+and finally the action is an object describing what triggered the routing. If a `PopStateEvent` triggered the routing the action object will look like this `{ type: 'popstate', event: PopStateEvent }` otherwise the `event` property will contain `MouseEvent` (e.g. clicked on a link) and `type` property will have value `'redirect'`, `'click'` or `'error'`.
 
 #### `handlePostManagedState()`
 
