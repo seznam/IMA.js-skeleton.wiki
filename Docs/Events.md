@@ -191,7 +191,7 @@ before the page change starts. The data passed with the event look like this:
     // if a PopStateEvent triggered the routing the action object will
     // look like this { type: 'popstate', event: PopStateEvent }
     // otherwise the event will be MouseEvent (e.g. clicked on a link)
-    // and type will be either 'redirect' or 'click'
+    // and type will be either 'redirect', 'click' or 'error'.
     action
 }
 ```
