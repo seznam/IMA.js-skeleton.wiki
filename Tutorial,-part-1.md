@@ -65,13 +65,7 @@ npm run app:hello
 ```
 
 To finish our setup, we will start a development server that will allow us to
-see our application in action. The dev server will also start running our tests
-in the headless [PhantomJS](http://phantomjs.org/) browser, you should see the
-tests passing in the console output.
-
-You may want to switch to using a different browser(s) to run the tests, if you
-require a feature unsupported by PhantomJS and you are familiar enough with the
-karma test runner, by editing the `karma.conf.js` configuration file.
+see our application in action.
 
 But enough talk, let's start the development server:
 
@@ -122,8 +116,7 @@ they do.
 
 All files that are specific to our application are located in the `app`,
 directory. The `package.json` file provides the `npm`  tool with information
-about the dependencies of our application, `karma.conf.js` configures the
-karma test runner, `gulpConfig.js` configures our gulp tasks, and, finally,
+about the dependencies of our application, `gulpConfig.js` configures our gulp tasks, and, finally,
 the `gulpfile.js` loads the tasks we can run using the `gulp` tool.
 
 You may have also noticed the `doc`, `build` and `server` directories. The
