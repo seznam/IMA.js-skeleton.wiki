@@ -7,6 +7,8 @@
 
 Page Manager is an essential part of IMA.js. It's something like a puppeteer that manipulates with pages and views. Once a router matches URL to one of route's path the page manager takes care of the rest.
 
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-PageManager.png)
+
 ## Managing process
 
 If the new matched route has [`onlyUpdate` option](https://github.com/seznam/IMA.js-skeleton/wiki/Routing#4-options) set to `true` and the controller and view hasn't changed the route transition is dispatched only through [`update` method](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#update--client) of the controller.
