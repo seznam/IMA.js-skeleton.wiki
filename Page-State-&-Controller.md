@@ -1,6 +1,7 @@
 
-- [Initial page state](#init--serverclient)
-- [Partial state]()
+- [Get & Set](#get-set)
+- [Initial page state](#initial-page-state)
+- [Partial state](#partial-state)
 
 ----
 ![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-PageStateManager.png)
@@ -10,7 +11,7 @@ Core of each application is the data the app is working with. The data needs to 
 A **PageStateManager** class is used for managing **page state** and is in tight cooperation with **PageManager**.
 PageManager need state manager to collect initial state from Controller and registered extension, and to be informed about every state change that happens inside Controller or Extension.
 
-## get & set
+## Get & Set
 
 As we've mentioned before, IMA.js state management is inspired by React. In every Controller and Extension you can call `this.setState(patchObject)` method that will update page state and trigger new rendering of a View. Counterpart to `setState` is `getState`. This method return current state that is shared among controller and all its registered extensions.
 
