@@ -12,6 +12,7 @@
 - [Object Container](Object-Container)
 - [Routing](Routing)
 - [Page Manager](Page-Manager)
+- [Page State & Controller](Page-State-&-Controller)
 - [Controller lifecycle](Controller-lifecycle)
 - [Extensions](Extensions)
 - [Rendering process](Rendering-process)
