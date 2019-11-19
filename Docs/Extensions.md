@@ -12,6 +12,8 @@ page just like an ordinary controller, except that the modifications are
 restricted to the state fields which the extension explicitly specifies 
 using its `getAllowedStateKeys()` method.
 
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-Extension.png)
+
 ## Why use extensions
 
 Best case to use extension is a component that 
