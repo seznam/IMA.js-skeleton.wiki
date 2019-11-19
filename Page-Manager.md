@@ -38,7 +38,7 @@ It's possible for you to intervene into the process before it starts and after i
 
 ### PageManagerHandlers
 
-PageManagerHandler is a simple class that extends `ima/page/handler/PageHandler`. It can specify obtain dependencies through [dependency injection](https://github.com/seznam/IMA.js-skeleton/wiki/Object-Container#1-dependency-injection). Each handler should contain 4 methods:
+PageManagerHandler is a simple class that extends `ima/page/handler/PageHandler`. It can obtain dependencies through [dependency injection](https://github.com/seznam/IMA.js-skeleton/wiki/Object-Container#1-dependency-injection). Each handler should contain 4 methods:
 
 #### `init()`
 For purpose of initialising.
@@ -60,7 +60,7 @@ This method is called before the page manager start taking any action. It receiv
     }
 }}
 ```
-and finally the action is an object describing what triggered the routing. If a `PopStateEvent` triggered the routing the action object will look like this `{ type: 'popstate', event: PopStateEvent }` otherwise the `event` property will contain `MouseEvent` (e.g. clicked on a link) and `type` property will have value `'redirect'`, `'click'` or `'error'`.
+and finally the `action` is an object describing what triggered the routing. If a `PopStateEvent` triggered the routing the action object will look like this: `{ type: 'popstate', event: PopStateEvent }` otherwise the `event` property will contain `MouseEvent` (e.g. clicked on a link) and `type` property will have value `'redirect'`, `'click'` or `'error'`.
 
 #### `handlePostManagedState()`
 
