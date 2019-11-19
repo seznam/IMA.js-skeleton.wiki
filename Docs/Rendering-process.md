@@ -8,6 +8,8 @@ The rendering process goes through many points you can customize or take
 advantage of. First thing IMA.js will want to render is a **DocumentView** 
 followed by **ViewAdapter** and **ManagedRootView**.
 
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-Rendering.png)
+
 ## DocumentView
 
 DocumentView is the root of your application's html markup and a mounting point
