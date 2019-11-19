@@ -9,6 +9,8 @@
 
 Routing is an essential part of every application that displays multiple pages. It allows to develop each part of an application separately and add new parts instantly. As it happens to be in MVC frameworks, each route targets specific controller which takes control over what happens next after a route is matched.
 
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-Router.png)
+
 ## Setting up Router
 
 All routes in IMA.js are registered inside the `init` function in `app/config/routes.js`. Same `init` function can be found in `app/config/bind.js`. See [Object Container](Object-Container#2-get) documentation for more information about the `oc.get()` function.
