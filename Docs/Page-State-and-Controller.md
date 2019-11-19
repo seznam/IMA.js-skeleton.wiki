@@ -2,7 +2,7 @@
 
 ----
 
-![Diagram](./img/Diagram.png)
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-PageStateManager.png)
 
 Core of each application is the data the app is working with. The data need to be managed in some manner and user needs to be able to manipulate with the data during application run. IMA.js adopted a React style of state management.
 
