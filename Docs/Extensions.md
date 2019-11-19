@@ -74,9 +74,16 @@ import AbstractController from 'ima/controller/AbstractController';
 import GalleryExtension from 'app/component/gallery/GalleryExtension';
 
 export default class PostController extends AbstractController {
-  
+  static get $dependencies() {
+    return [GalleryExtension, // ... ]
+  }
+
+  constructor(galleryExtension, // ...) {
+    this._galleryExtension = galleryExtension;
+  }
+
   init() {
-    this.addExtension(GalleryExtension);
+    this.addExtension(this._galleryExtension);
   }
 }
 
