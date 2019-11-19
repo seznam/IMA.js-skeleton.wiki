@@ -9,6 +9,8 @@ a constructor of Controller and View is given as a 3rd and 4th argument.
 Controller takes care of loading and managing the data while View is a
 presentation for the data loaded by the Controller.
 
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-View.png)
+
 ## Organizing Views
 
 A good spot to place a view file is next to a controller file - that is:
