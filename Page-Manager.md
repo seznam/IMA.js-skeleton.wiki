@@ -97,7 +97,7 @@ export let init = (ns, oc, config) => {
 
 ## PageNavigationHandler
 
-With introduction of PageManagerHandlers in [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) we've moved some functionality to predefined handler [**PageNavigationHandler**](https://github.com/seznam/IMA.js-core/blob/08b45eb3c0119e2943fb92f10f787e7890eb3f06/page/handler/PageNavigationHandler.js). This handler takes care of saving scroll position, restoring scroll position and settings browser's address bar URL. You're free to extend it, override it whatever else you want.
+With introduction of PageManagerHandlers in [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) we've moved some functionality to predefined handler [**PageNavigationHandler**](https://github.com/seznam/IMA.js-core/blob/08b45eb3c0119e2943fb92f10f787e7890eb3f06/page/handler/PageNavigationHandler.js). This handler takes care of saving scroll position, restoring scroll position and settings browser's address bar URL. You're free to extend it, override it or whatever else you want.
 
 PageNavigationHandler is registered by default, but when you register your own handlers you need to specify PageNavigationHandler as well.
 
