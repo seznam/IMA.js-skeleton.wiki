@@ -3,6 +3,7 @@
 - [Passing partial state from controllers](#passing-partial-state-from-controllers)
 
 ----
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-Extension.png)
 
 Extensions provide means of extending the page controllers with additional
 managed state and logic. An extension has access to the current route 
@@ -11,8 +12,6 @@ being updated, may intercept event bus events and modify the state of the
 page just like an ordinary controller, except that the modifications are 
 restricted to the state fields which the extension explicitly specifies 
 using its `getAllowedStateKeys()` method.
-
-![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-Extension.png)
 
 ## Why use extensions
 
