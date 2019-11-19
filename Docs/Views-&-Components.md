@@ -3,13 +3,12 @@
 - [Communication between Views and Controllers](Views-&-Components#communication-between-views-and-controllers)
 
 ----
+![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-View.png)
 
 As you may have noticed when a [route is registered](Routing#3-controller-and-view),
 a constructor of Controller and View is given as a 3rd and 4th argument.
 Controller takes care of loading and managing the data while View is a
 presentation for the data loaded by the Controller.
-
-![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-View.png)
 
 ## Organizing Views
 
