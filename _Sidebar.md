@@ -19,6 +19,7 @@
 - [Views & Components](Views-&-Components)
 - [Events](Events)
 - [SEO & MetaManager](SEO-&-MetaManager)
+- [Dictionary (i18n & l10n)](Dictionary-(i18n-&-l10n))
 - [Errors](Errors)
 
 #### [Migration Guide](https://github.com/seznam/IMA.js-core/wiki)
