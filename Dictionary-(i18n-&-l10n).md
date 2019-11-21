@@ -19,6 +19,8 @@ let languages = {
 };
 ```
 
+> **Note**: File name is used as a namespace for strings it defines. String defined under key `submit` in file `uploadFormCS.json` will be accessible under `uploadForm.submit`.
+
 We also need to specify what language is the app using. This is done dynamically depending on current URL. You can customize URL to language mapping in environment settings. Key-value pairs are used for configuring the languages used with specific hosts or starting paths.
  - **Key** has to start with '//' instead of a protocol, and you can define the root path. Optional parameter ":language" could be defined at the end to display language in the URL.
  - **Value** is a language to use when the key is matched by the current URL. If the ":language" parameter is used, the language specified in this value is used as the default language when the path part specifying the language is not present in the current URL.
