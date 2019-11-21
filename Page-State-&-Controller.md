@@ -13,7 +13,7 @@ PageManager need state manager to collect initial state from Controller and regi
 
 ## Get & Set
 
-As we've mentioned before, IMA.js state management is inspired by React. In every Controller and Extension you can call `this.setState(patchObject)` method that will update page state and trigger new rendering of a View. Counterpart to `setState` is `getState`. This method return current state that is shared among controller and all its registered extensions.
+As we've mentioned before, IMA.js state management is inspired by React. In every Controller and Extension you can call `this.setState(patchObject)` method that will update page state and trigger new rendering of a View. Counterpart to `setState` is `getState`. This method returns current state that is shared among controller and all its registered extensions.
 
 ```javascript
 // app/page/home/HomeController.js
@@ -26,12 +26,14 @@ onVisibilityToggle() {
 ```
 
 ## Initial page state
-First additions to page state are set when `load` method of a Controller returns an object of resources. These resources may be plain data or (un)resolved promises. Promises are handled differently on server vs. client. This behaviour is described in Controller's [`load` method documentation](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#load-serverclient).
+First additions to page state are set when `load` method of a Controller and Extensions returns an object of resources. These resources may be plain data or (un)resolved promises. Promises are handled differently on server vs. client. This behaviour is described in Controller's [`load` method documentation](https://github.com/seznam/IMA.js-skeleton/wiki/Controller-lifecycle#load-serverclient). 
 
 ## Partial state
 Since Extensions also have a word in loading resources it may be necessary to share resources between Controller and Extensions. Here comes partial state into play. It allows you to call `getState` method in `load` method of an Extension. Received state consists of states collected from loaded Controller and Extensions loaded prior to the current Extension.
 
-> **Note**: Promises in received state will not be resolved. Therefore you need to chain promises or use `async/await`. 
+> **Note**: Promises in received state will not be resolved. Therefore you need to chain promises or use `async/await`.
+
+> **Note**: If you'll use `async/await` execution will not be parallel relative to other promises. 
 
 ```javascript
 // app/page/home/HomeController.js
