@@ -69,6 +69,15 @@ Page Manager is an essential part of IMA.js. It's something like a puppeteer tha
 - [Registering PageManagerHandlers](#registering-pagemanagerhandlers)
 - [PageNavigationHandler](#pagenavigationhandler)
 
+## [Page State & Controller](Page-State-%26-Controller)
+
+Core of each application is the data the app is working with. **PageStateManager** provides state management during application run and takes care of distributing data to controller and its registered extensions.
+
+### Jump to:
+- [Get & Set](Page-State-%26-Controller#get-set)
+- [Initial page state](Page-State-%26-Controller#initial-page-state)
+- [Partial state](Page-State-%26-Controller#partial-state)
+
 ## [Controller lifecycle](Controller-lifecycle)
 
 Controller lifecycle page will tell you about a journey every 
@@ -143,10 +152,10 @@ view variables. Handle your SEO like a PRO!
 - [Setting and obtaining information from the MetaManager](SEO-&-MetaManager#setting-and-obtaining-information-from-the-metamanager)
 - [Automatically displaying all information](SEO-&-MetaManager#automatically-displaying-all-information)
 
-## Dictionary (i18n & l10n)
+## [Dictionary (i18n & l10n)](Dictionary-(i18n-&-l10n))
 
 Internationalisation and localisation in IMA.js with parameters replacement, pluralisation and other neat features according to ICU.
 
 #### Jump to:
-- [Configuration](#configuration)
-- [Usage](#usage)
+- [Configuration](Dictionary-(i18n-&-l10n)#configuration)
+- [Usage](Dictionary-(i18n-&-l10n)#usage)
