@@ -96,6 +96,8 @@ During any lifecycle phase of the page the controller's lifecycle method is call
 
 Since [v16](https://github.com/seznam/IMA.js-core/releases/tag/0.16.0) you can access the state loaded in controller and preceding extensions (hence the crutiality of extensions order). Bear in mind that the accessed state may contain unresolved promises that need to be treated differently.
 
+Addition of `async/await` functionality in **v17** can lead to dramatic performance drop if not used well. Keep in mind that every `await` in Controller's or Extension's `load` method will delay execution of next `load` method until the asynchronous operation finishes.
+
 ```javascript
 // app/component/gallery/GalleryExtension.js
 
