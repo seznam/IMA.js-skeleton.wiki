@@ -10,7 +10,7 @@ a constructor of Controller and View is given as a 3rd and 4th argument.
 Controller takes care of loading and managing the data while View is a
 presentation for the data loaded by the Controller.
 
-## Organizing Views
+## Organizing Views and Components
 
 A good spot to place a view file is next to a controller file - that is:
 ```
@@ -84,3 +84,73 @@ affecting how the rendered View looks and what it displays. A problem arises whe
 a View wants to tell Controller to load or change something. The solution to this
 are event handling utils [**EventBus**](Events#eventbus) and 
 [**Dispatcher**](Events#dispatcher).
+
+## Utilities shared across Views and Components
+
+At some point you'll come to a situation when it'd be nice to have a function or set of functions shared between multiple components. Great example would be custom link generation, page elements manipulation (modal, lightbox) or adverts and analytics.
+
+These cases are covered by **ComponentUtils** that allow you to register classes (utilities) that are then shared across every View and Component. Utilities are instantiated through [OC](Object-Container) therefore you can get access to other utilities or IMA.js components.
+
+Example Utility class would look like this. Simple class with [dependency injection](Object-Container#1-dependency-injection).
+
+```javascript
+// app/helper/LightboxHelper.js
+import Router from 'ima/router/Router';
+
+export default class LightboxHelper {
+  static get $dependencies() {
+    return [Router];
+  }
+
+  showLightbox(content) {
+    ...
+  }
+}
+```
+
+Then to register the utility class:
+
+```javascript
+// app/config/bind.js
+import ComponentUtils from 'ima/page/renderer/ComponentUtils';
+import LightboxHelper from 'app/helper/LightboxHelper';
+import AnalyticsUtils from 'app/helper/AnalyticsUtils';
+
+export default (ns, oc, config) => {
+  const ComponentUtils = oc.get(ComponentUtils); // or oc.get('$ComponentUtils');
+
+  ComponentUtils.register('Lightbox', LightboxHelper);
+  // OR to register multiple utilities at once
+  ComponentUtils.register({
+    Lightbox: LightboxHelper,
+    AnalyticsUtils
+  });
+};
+```
+
+Finally, what'd be the point to register these classes if we were not to use them... All of the utilities are present in `utils` property on **AbstractComponent**.
+
+```javascript
+// app/component/gallery/Gallery.jsx
+import AbstractComponent from 'ima/page/AbstractComponent';
+
+export default class Gallery extends AbstractComponent {
+
+  onPhotoClick(photoId) {
+    const { Lightbox } = this.utils;
+
+    Lightbox.showLightbox(...);
+  }
+}
+```
+
+For some heavy-used utilities we've created a shortcut methods in **AbstractComponent**.
+
+- **`link`**`(name, params)` = [**Router.link()**](https://github.com/seznam/IMA.js-skeleton/wiki/Routing#linking-to-routes)
+- **`localize`**`(key, params` = [**Dictionary.get()**](Dictionary-(i18n-&-l10n)#usage)
+- **`fire`**`(eventName, data)` = [**EventBus.fire()**](Events#eventbus)
+- **`listen`**`(eventTarget, eventName, listener)` = [**EventBus.listen()**](Events#eventbus)
+- **`unlisten`**`(eventTarget, eventName, listener)` = [**EventBus.unlisten()**](Events#eventbus)
+
+One special case would be `cssClasses` shortcut which is by default alias for [**classnames**](https://www.npmjs.com/package/classnames) package. You can overwrite this behaviour by registering you own helper in ComponentUtils under `$CssClasses` alias.
+- **`cssClasses`**`(classRules, includeComponentClassName` = `this.utils.$CssClasses()`
