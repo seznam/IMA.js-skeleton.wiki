@@ -166,6 +166,7 @@ Then the `MapManagedRootView` can be used in `app/config/setting.js`
 (property `managedRootView`) or in [route options](Routing#4-options) the same 
 way as **DocumentView** or **ViewAdapter**.
 
+As you may have notices `MapManagedRootView` extends `BlankManagedRootView` which is also the default **ManagedRootView** when you don't specify your own. `render()` method of **BlankManagedRootView** simply renders View for current route with props containing current page state. 
 
 Now when you know how a big part of the rendering process goes it's time to
 have a look subsequent [View and Component](Views-&-Components) rendering.
