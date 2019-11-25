@@ -119,6 +119,7 @@ organize your Views.
 - [Organizing Views](Views-&-Components#organizing-views)
 - [Rendering Views](Views-&-Components#rendering-views)
 - [Communication between Views and Controllers](Views-&-Components#communication-between-views-and-controllers)
+- [Utilities shared across Views and Components](Views-&-Components#utilities-shared-across-views-and-components)
 
 ## [Events](Events)
 
@@ -142,3 +143,10 @@ view variables. Handle your SEO like a PRO!
 - [Setting and obtaining information from the MetaManager](SEO-&-MetaManager#setting-and-obtaining-information-from-the-metamanager)
 - [Automatically displaying all information](SEO-&-MetaManager#automatically-displaying-all-information)
 
+## Dictionary (i18n & l10n)
+
+Internationalisation and localisation in IMA.js with parameters replacement, pluralisation and other neat features according to ICU.
+
+#### Jump to:
+- [Configuration](#configuration)
+- [Usage](#usage)
