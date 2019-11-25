@@ -1,5 +1,5 @@
-- [Configuration](#configuration)
-- [Usage](#usage)
+- [Configuration](Dictionary-(i18n-&-l10n)#configuration)
+- [Usage](Dictionary-(i18n-&-l10n)#usage)
 ----
 
 Dictionary in IMA.js app serves many purposes. Simplest of them is keeping text strings out of component markup. More advanced one would be internationalisation and in-text replacements.
