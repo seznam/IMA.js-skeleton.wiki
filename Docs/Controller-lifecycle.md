@@ -26,7 +26,7 @@ The method must return a plain flat object that will be used to set the state of
 
 - At the **server side**, the IMA will wait for all the promises to resolve, then replace the promises with the resolved values and sets the resulting object as the controller's state. Even though promises are resolved in parallel it's a good practice to keep their number on minimum because their resolution is blocking sending the response to the client.
 
-- At the **client side**, the IMA will first set the controller's state to
+- At the **client side**, the IMA.js will first set the controller's state to
 an object containing only the fields of the returned object that were
 **not promises**. IMA will then update the controller's state every time a
 promise of the returned object resolves.
@@ -34,6 +34,51 @@ promise of the returned object resolves.
 Any returned promise that gets **rejected** will redirect the application to
 the error page. The error page that will be used depends on the status
 code of the error.
+
+Since **v17** you can use `async/await` instead of promises. This means the `load` method will have **async** prefix and resources will be loaded synchronously using **await** keyword. 
+
+```javascript
+async load() {
+  const user = await this._userService.getById(this.params.userId);
+  const comments = await this._commentService.list({ userId: user.id });
+
+  return {
+    user,
+    comments
+  };
+}
+```
+
+This functionality has its pros and cons. Main contradiction would be synchronous loading and thus response time increase. A lot of requests can happen independently on each other and save some of the response time. In this case it's better to combine promises and `async/await` to achieve best performance.
+
+```javascript
+async load() {
+  const userPromise = this._userService.getById(this.params.userId); // load parallel to article and comments
+  const article = await this._articleService.get(this.params.articleUrl);
+  let comments = [];
+
+  if (article.commentsCount && article.commentsAllowed) {
+    comments = await this._commentService.list({ articleId: article.id });
+  }
+  
+  return { article, comments, user: userPromise };
+}
+```
+
+A benefit to using **async/await** is simplicity and better handling of data. Imagine you have a request that loads 2 resources and you want to add these resources to page state. When using promises this would be impossible as promises must return single value and we're returning the promise itself not the resolved value.
+
+```javascript
+async load() {
+  const checkoutData = await this._checkoutService.getByCookie();
+  const { items, payment, shipping } = checkoutData;
+  
+  return {
+    cartItems: items,
+    paymentDetails: payment,
+    shippingDetail: shipping
+  };
+}
+```
 
 ## `setMetaParams()` *@ server/client*
 
