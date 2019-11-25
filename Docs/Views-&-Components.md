@@ -1,6 +1,7 @@
 - [Organizing Views](Views-&-Components#organizing-views)
 - [Rendering Views](Views-&-Components#rendering-views)
 - [Communication between Views and Controllers](Views-&-Components#communication-between-views-and-controllers)
+- [Utilities shared across Views and Components](Views-&-Components#utilities-shared-across-views-and-components)
 
 ----
 ![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-View.png)
