@@ -27,17 +27,17 @@ inherited from `ima/page/AbstractComponent`.
 ```javascript
 // app/component/expandable/ExpandLink.jsx
 
-onSearch(event) {
-	const { expandableId } = this.props;
-	this.fire('expand', { expandableId });
+onClick(event) {
+  const { expandableId } = this.props;
+  this.fire('expand', { expandableId }); // this will be stopped by ExpandableWrapper
 }
 
 render() {
-	return (
-		<button onClick = { event => this.onExpand(event) }>
-			{ this.props.children }
-		</button>
-	);
+  return (
+    <button onClick = { event => this.onClick(event) }>
+      { this.props.children }
+    </button>
+  );
 }
 ```
 
@@ -73,14 +73,14 @@ _expandWrapper(event) {
 }
 
 render() {
-	return (
-		<div className = 'expandWrapper'>
-			// ...
-			<ExpandLink expandableId = { this.expandableId }>
-				See more
-			</ExpandLink>
-		</div>
-	)
+  return (
+    <div className = 'expandWrapper'>
+      // ... ExpandLink can be nested any level deep. Otherwise we could use simple props callback
+      <ExpandLink expandableId = { this.expandableId }>
+        See more
+      </ExpandLink>
+    </div>
+  );
 }
 
 ```
@@ -98,6 +98,15 @@ The first argument passed into the controller's event listener method will be
 the event data, **not the event object itself**, as manipulating the event object
 once it reaches the controller is pointless.
 
+```javascript
+// app/page/article/ArticleController.js
+
+onExpand({ expandableId }) {
+  // Event never reaches this point because we issued
+  // event.stopPropagation() in ExpandableWrapper.jsx
+}
+```
+
 ## Dispatcher
 The obvious limitation of the `ima/event/EventBus` API is that it only allows
 to create events that propagate up the tree of the UI components. The common
@@ -106,19 +115,18 @@ from the controller to the UI is using the `app/event/Dispatcher` API.
 
 Accessing Dispatcher in Controllers is easy with [Dependency Injection](Object-Container#1-dependency-injection).
 
-To access Dispatcher from Views and Components you should register it
-under `$Utils` constant in `app/config/bind.js`.
+To access Dispatcher from Views and Components you should register it in [ComponentUtils](Views-&-Components#utilities-shared-across-views-and-components).
 
 ```javascript
 // app/config/bind.js
 import Dispatcher from 'ima/event/Dispatcher';
 
 export let init = (ns, oc, config) => {
-	// ...
-	oc.constant('$Utils', {
-		$Dispatcher: oc.get(Dispatcher),
-		// ...
-	});
+  const ComponentUtils = oc.get('$ComponentUtils');
+
+  ComponentUtils.register({
+    $Dispatcher: Dispatcher
+  });
 }
 ```
 
@@ -170,9 +178,9 @@ possible typos in event names.
 ## Built-in events
 
 IMA.js fires a few events that let you know that something has happened under
-the hood.
+the hood. You can listen to these events using **Dispatcher**'s listen method.
 
-### `BEFORE_HANDLE_ROUTE`
+### RouterEvents.`BEFORE_HANDLE_ROUTE`
 
 This event is fired after the router matches new url to a registered route and
 before the page change starts. The data passed with the event look like this:
@@ -196,7 +204,7 @@ before the page change starts. The data passed with the event look like this:
 }
 ```
 
-### `AFTER_HANDLE_ROUTE`
+### RouterEvents.`AFTER_HANDLE_ROUTE`
 
 This event is contrary to the `BEFORE_HANDLE_ROUTE`. It's fired with the same
 data but after the page was changed.
@@ -204,7 +212,7 @@ data but after the page was changed.
 > **Note:** The `AFTER_HANDLE_ROUTE` event will be fired regardless if promises
 loaded be the new Controller are resolved.
 
-### `BEFORE_CHANGE_STATE`
+### StateEvents.`BEFORE_CHANGE_STATE`
 
 An event fired before the page state changes. The handler of this event receives
 following data:
@@ -223,7 +231,23 @@ following data:
 > **Note:** You can mutate the `newState` object if you wish. Mutating 
 `oldState` and `patchState` will have no effect.
 
-### `AFTER_CHANGE_STATE`
+### StateEvents.`AFTER_CHANGE_STATE`
 
 An event fired after the page state changes. The data passed with this event 
 contain only the `newState` object.
+
+### RendererEvents.`MOUNTED`
+
+PageRenderer fires this event after current page view is mounted to the DOM. Event's data contain `{ type: String }` Where type can be one of constants located in `@ima/core/page/renderer/Types`.
+
+### RendererEvents.`UPDATED`
+
+PageRenderer fires this event after current state is updated in the DOM. Event's data contain `{ state: Object<string, *>}`.
+
+### RendererEvents.`UNMOUNTED`
+
+PageRenderer fires this event after current view is unmounted from the DOM. Event's data contain `{ type: String }` Where type can be one of constants located in `@ima/core/page/renderer/Types`.
+
+### RendererEvents.`ERROR`
+
+PageRenderer fires this event when there is no _viewContainer in _renderToDOM method. Event's data contain `{ message: string }`.
