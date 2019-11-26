@@ -63,11 +63,11 @@ to the routes you'll register.
 Page Manager is an essential part of IMA.js. It's something like a puppeteer that manipulates with pages and views. Once a router matches URL to one of route's path the page manager takes care of the rest.
 
 #### Jump to:
-- [Managing process](#managing-process)
-- [Intervene into the process](#intervene-into-the-process)
-    - [PageManagerHandlers](#pagemanagerhandlers)
-- [Registering PageManagerHandlers](#registering-pagemanagerhandlers)
-- [PageNavigationHandler](#pagenavigationhandler)
+- [Managing process](Page-Manager#managing-process)
+- [Intervene into the process](Page-Manager#intervene-into-the-process)
+    - [PageManagerHandlers](Page-Manager#pagemanagerhandlers)
+- [Registering PageManagerHandlers](Page-Manager#registering-pagemanagerhandlers)
+- [PageNavigationHandler](Page-Manager#pagenavigationhandler)
 
 ## [Page State & Controller](Page-State-%26-Controller)
 
@@ -140,7 +140,6 @@ application.
 - [EventBus](EventBus,-Dispatcher-&-Events#eventbus)
 - [Dispatcher](EventBus,-Dispatcher-&-Events#dispatcher)
 - [Built-in events](EventBus,-Dispatcher-&-Events#built-in-events)
-- [Page Manager Handlers](EventBus,-Dispatcher-&-Events#page-manager-handlers)
 
 ## [SEO & MetaManager](SEO-&-MetaManager)
 
