@@ -117,6 +117,12 @@ export default (ns, oc, config) => {
 } 
 ```
 
+### React Context
+
+As we have mentioned above, **ViewAdapter** is the place to define React Context. Since **v17** IMA.js uses new React Context API. The context value contains property `$Utils` with all registered utils from **ComponentUtils**.
+
+Context is defined in separate file and its **Provider** is rendered in **ViewAdapter**. Then the Context is used in **AbstractComponent** in [`static get contextType()`](https://reactjs.org/docs/context.html#classcontexttype).
+
 ## ManagedRootView
 
 The **ManagedRootView** is just another wrapper before rendering the actual 
