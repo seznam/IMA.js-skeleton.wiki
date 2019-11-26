@@ -17,7 +17,7 @@
 - [Extensions](Extensions)
 - [Rendering process](Rendering-process)
 - [Views & Components](Views-&-Components)
-- [Events](Events)
+- [EventBus, Dispatcher & Events](EventBus,-Dispatcher-&-Events)
 - [SEO & MetaManager](SEO-&-MetaManager)
 - [Dictionary (i18n & l10n)](Dictionary-(i18n-&-l10n))
 - [Errors](Errors)
