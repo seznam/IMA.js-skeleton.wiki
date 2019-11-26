@@ -1,6 +1,7 @@
-- [DocumentView](#documentview)
-- [ViewAdapter](#viewadapter)
-- [ManagedRootView](#managedrootview)
+- [DocumentView](Rendering-process#documentview)
+- [ViewAdapter](Rendering-process#viewadapter)
+  - [React Context](Rendering-process#react-context)
+- [ManagedRootView](Rendering-process#managedrootview)
 
 ----
 ![Diagram](https://github.com/seznam/IMA.js-skeleton/wiki/Docs/img/Diagram-Rendering.png)
