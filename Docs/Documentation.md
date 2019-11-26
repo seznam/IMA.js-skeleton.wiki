@@ -116,6 +116,7 @@ Learning the rendering process is a prerequisite before reading the
 #### Jump to:
 - [DocumentView](Rendering-process#documentview)
 - [ViewAdapter](Rendering-process#viewadapter)
+  - [React Context](Rendering-process#react-context)
 - [ManagedRootView](Rendering-process#managedrootview)
 
 ## [View & Components](Views-&-Components)
